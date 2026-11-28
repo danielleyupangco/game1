@@ -960,6 +960,10 @@ Everything else is a question of hygiene and reheating, not of the food itself.
 | Ripe papaya | safe | Ripe papaya is fine and a good source of vitamin C and folate. |
 | Green (unripe) papaya | caution | Contains latex/papain. Small amounts cooked in tinola are widely eaten; avoid large quantities raw. |
 | Pineapple | safe | The bromelain-causes-miscarriage claim is a myth at any realistic quantity. |
+| Ripe mango | safe | **Actively good.** Vitamin C, folate, fibre, and vitamin A as beta-carotene — the plant form, which is not the form behind the liver warning. Sweet, so mind the portion, not the fruit. |
+| Green (unripe) mango | safe | Fine on its own. Sour, not dangerous — unlike green papaya, there is no latex issue. It is the bagoong beside it that carries the caution. |
+| Dried mango | caution | Concentrated sugar, often with more added. A handful is a dessert, not a serving of fruit. |
+| Mango shake / fresh mango juice | caution | The mango is not the problem. **The ice and the milk are** — fine made at home, a question from a stall. |
 | Malunggay (moringa) | safe | Excellent source of iron, calcium and vitamin C. Commonly eaten throughout pregnancy. |
 | Salabat (ginger tea) | safe | Genuinely helps nausea. Caffeine-free. |
 | Milk tea | caution | Caffeine plus a large sugar load. Counts towards the 200mg daily caffeine limit. |
@@ -1099,7 +1103,7 @@ merely permitted — the omega-3s matter for brain development.
 | Champorado | safe | Cooked. Contains cocoa — minor caffeine. |
 | Dark chocolate | caution | Contains caffeine; counts towards the limit in quantity. |
 | Milk chocolate | safe | Caffeine is negligible. |
-| Mangga't bagoong | caution | Raw green mango is fine; the bagoong is the salt and hygiene question. |
+| Mangga't bagoong | caution | **The mango is fine; the bagoong is the question** — salt and hygiene. Cooked (ginisang) bagoong over a raw spoonful. |
 | Sorbetes (dirty ice cream) | caution | Depends on the vendor's milk and storage. |
 | Siomai / siopao | safe | Steamed through. Eat hot. |
 | Instant noodles | safe | Cooked. Very high sodium, low nutrition. |
@@ -2337,6 +2341,7 @@ people who love them.
 | Stepping over a rope causes cord entanglement | Myth | Cord position is unrelated. |
 | Reaching overhead causes cord wrapping | Myth | Very common advice, and untrue. |
 | Don't cut hair during pregnancy | Myth | Cut it. |
+| Mango is "too heating" / causes miscarriage | Myth | Eaten throughout pregnancy across Asia. The only real caveats are sugar and how it was washed and cut. |
 | Papaya causes miscarriage | **Partly** | *Ripe* papaya is safe and good. *Unripe* papaya contains latex and is worth limiting. The pamahiin is over-broad, not baseless. |
 | Pineapple causes miscarriage | Myth | Would require an implausible quantity. |
 | Raising arms above the head is dangerous | Myth | It is not. |

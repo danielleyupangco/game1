@@ -153,7 +153,9 @@ export function extractFoods() {
       category = heading[1].replace(/ and /g, ' & ');
       continue;
     }
-    const row = /^\|\s*(.+?)\s*\|\s*(safe|caution|avoid)\s*\|\s*(.+?)\s*\|$/.exec(line);
+    // The status cell may be emphasised (**safe**); tolerate it, because a row
+    // whose status does not match is silently dropped rather than flagged.
+    const row = /^\|\s*(.+?)\s*\|\s*\**(safe|caution|avoid)\**\s*\|\s*(.+?)\s*\|$/.exec(line);
     if (row) {
       foods.push({
         name: inline(row[1]),
@@ -166,6 +168,21 @@ export function extractFoods() {
   }
 
   if (foods.length < 120) throw new Error(`Expected 120+ foods, extracted ${foods.length}`);
+
+  // A row that fails the pattern above is dropped without a sound, which has
+  // happened: a bolded status cell. Re-scan with a deliberately loose test --
+  // second cell, letters only -- and insist every status row made it through.
+  const STATUS = new Set(['safe', 'caution', 'avoid']);
+  const looseRows = section.split('\n').filter((line) => {
+    const cells = line.split('|');
+    if (cells.length !== 5 || !line.startsWith('|')) return false;
+    return STATUS.has(cells[2].replace(/[^a-z]/gi, '').toLowerCase());
+  }).length;
+  if (looseRows !== foods.length) {
+    throw new Error(
+      `Food guide: ${looseRows} rows look like food rows but ${foods.length} extracted` +
+      ' \u2014 one was dropped, check the status cell formatting');
+  }
   return foods;
 }
 
