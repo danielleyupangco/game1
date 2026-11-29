@@ -156,14 +156,23 @@ to-do that does not happen.
       taken the TSH measures the dose, not the thyroid; a low number means the
       dose comes down. **The stop decision is postpartum**, on a test taken off
       the tablet at about six weeks. *From the 31 Oct prescription.*
-- [ ] **TPO antibodies — now the single most useful test outstanding.** The
-      27 November ultrasound found a normal, uniform, normal-sized gland with no
-      nodules, which **leans towards this not being autoimmune** and so towards
-      the tablet being temporary. **It does not settle it** — an
-      antibody-positive gland can look normal. The antibodies do settle it, and
-      **the draw is on 29 November.** Ask whether they were already taken on
-      31 October; if not, add them.
-- [ ] **Ask whether free T4 was drawn on 31 October.** This
+- [x] **~~TPO antibodies.~~ Done 27 November — NEGATIVE.** Not autoimmune. The
+      tablet is very likely temporary and usually stopped after delivery, with a
+      recheck at about six weeks postpartum.
+- [x] **~~Free T4.~~ Done 27 November — 1.23, normal.** Rules out
+      over-treatment.
+- [x] **~~Repeat TSH.~~ Done 27 November — 2.400, normal**, down from 5.13.
+      Below both the 4.0 limit and the 2.5 target.
+- [ ] **Tell Dr. Ang-Golangco whether the tablet has actually been taken since
+      1 November.** **This is now the only open thyroid question.** She will
+      read 2.400 as a treated number unless told otherwise — and if it was
+      stopped, that same number means the thyroid corrected itself and the
+      tablet was probably never needed. Two very different conclusions from one
+      result, and only one person can say which.
+- [ ] **Next thyroid bloods: the week after Christmas**, before midgestation on
+      2 January. Then at least once around 30 weeks (13 March). **Note the draw
+      was at 14w6d, the tail of the hCG dip** — TSH tends to climb as hCG falls,
+      so 2.400 is a good number rather than a finished one.
       is the test that says whether the tablet is for this pregnancy or for
       good: TPO positive means autoimmune and long-term, TPO negative means it
       is often stopped after delivery. If they were not drawn, request them with
@@ -286,6 +295,93 @@ explains — but nothing in the real good news rests on it. **Two things came ou
 rather than being closed by it:** the eight-day dating disagreement, and the NT
 scan that was not measured and now has a three-week window. Both are at the top
 of the list above.
+
+---
+
+## 27 November 2026 — Thyroid bloods · 14w6d · **TSH normal, and TPO negative**
+
+**Makati Medical Center, Pathology.** Ordered by **Dr. Nerissa Ang-Golangco**,
+drawn 10:18, released 12:05. Same morning as both ultrasounds. **26 days after
+starting the tablet — effectively the four-week recheck ATA asks for.**
+
+| Test | Result | Reference | |
+| --- | --- | --- | --- |
+| **TSH** | **2.400** uIU/mL | 0.270 – 4.200 | **Normal — mid-range** |
+| **Free T4** | **1.23** ng/dL | 0.925 – 1.678 | **Normal** |
+| **Anti-TPO** | **<8.00** IU/mL | Less than 8 | **Negative** |
+
+*(The asterisk beside the TPO result means the value fell below what the
+analyser can quantify. That is what a clean negative looks like, not a problem
+with the test.)*
+
+### TSH 5.13 → 2.40
+
+**A 53% fall, and it has cleared every line that mattered.** Below the 4.0
+first-trimester limit, below the 2.5 target set for people on treatment, and
+sitting mid-range rather than scraping in.
+
+**Free T4 at 1.23 does the other half of the job: it rules out over-treatment.**
+Too much levothyroxine pushes free T4 up and TSH down. Neither happened. The
+picture is of a thyroid doing exactly what it should.
+
+### The one thing that decides what this means
+
+**Whether the tablet has been taken since 1 November.** The handbook does not
+know, and the number reads completely differently either way.
+
+| If | Then |
+| --- | --- |
+| **Taken as prescribed** | **50mcg is the right dose.** It did the whole job in four weeks, with no overshoot. Nothing to change. |
+| **Stopped, as considered on 9 November** | **The thyroid normalised on its own**, which means the tablet was very likely never needed — and the reasoning that the 5.13 was transient strain was right. |
+
+**This is the only open question left on the thyroid, and only Dani can answer
+it.** Dr. Ang-Golangco needs the answer too, because she will read 2.40 as a
+treated number unless told otherwise.
+
+### Anti-TPO negative — the question that has been open since September
+
+**This is the result that has been chased since the 18 September panel, and it
+came back negative.**
+
+**What it rules out: Hashimoto's.** This is not autoimmune thyroid disease. The
+gland is not under attack, and there is no process here that gets worse with
+time. **The normal ultrasound the same day said the same thing from the other
+direction**, and the two agree.
+
+**What it means practically:**
+
+- **The tablet is very likely temporary.** Levothyroxine started in pregnancy in
+  an antibody-negative woman is usually stopped after delivery, with TSH and
+  free T4 rechecked at about six weeks. Not guaranteed — in one cohort 11 of 39
+  who stopped had to restart — but that is the expected path.
+- **It makes the original decision to treat the contested one**, as the
+  31 October entry flagged. ATA 2017 says treatment *may be considered* at a TSH
+  of 4.0 or above, which 5.13 cleared; other bodies set the bar at 10 for
+  antibody-negative women. **Dani's instinct to question it was reasonable, and
+  the antibody result is why that can now be said rather than guessed.**
+- **Postpartum thyroiditis is much less likely.** It is strongly associated with
+  TPO positivity, and she is negative.
+
+### One honest caveat before anyone celebrates too hard
+
+**The draw was at 14w6d, which is at the tail of the hCG dip, not past it.**
+
+hCG stimulates the thyroid directly and holds TSH down, bottoming out around
+**weeks 8–14**. A sample taken at 14w6d is at the very edge of that window, so
+**some of this 2.40 may be borrowed rather than earned.** As hCG falls through
+the second trimester, TSH tends to climb back, while demand rises at the same
+time.
+
+**So 2.40 is a good number, not a finished one.** This is exactly why the
+monitoring runs to term instead of stopping at one clean result.
+
+### Next
+
+**Four weeks on is 25 December**, which is Christmas Day — so realistically the
+week after, and before **midgestation on 2 January**. Then at least once around
+**30 weeks, 13 March**. Any dose change restarts the four-week clock.
+
+*Source: Makati Medical Center Department of Pathology and Laboratories, Lab No. 26807613, released 27 November 2026 12:05. Reference ranges as printed on the report. Verified 2026-11-29. Confidence: high on the results and on what TPO-negativity rules out; the hCG caveat is physiology applied to the draw date; which of the two readings above is correct depends on a fact only Dani holds.*
 
 ---
 
