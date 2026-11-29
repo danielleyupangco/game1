@@ -1618,6 +1618,68 @@ risky. Walking is ideal in Manila — indoors, in a mall, when it is too hot.
 she cannot finish a sentence, ease off. This replaces heart-rate targets, which
 are unreliable in pregnancy.
 
+### Twenty workouts to follow
+
+**The routines above need no internet and no equipment.** These are for when you
+want someone counting you through it.
+
+> **Read this before clicking.** These were gathered from search on
+> **29 November 2026**. **The app's build environment blocks every one of these
+> sites, so none could be opened and checked from here** — the descriptions come
+> from search listings, not from reading the pages. Expect some to have moved,
+> and expect some to want payment. **Where a link disappoints, the written
+> routines above are the fallback that always works.**
+
+#### Structured plans, free, one per trimester
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Darebee Prenatal 1](https://darebee.com/plans/prenatal-first-trimester.html) | Weeks 1–12 | 3 active days a week, 4 rest |
+| [Darebee Prenatal 2](https://darebee.com/plans/prenatal-second-trimester.html) | **Weeks 13–26 — yours now** | Low-impact cardio, stretching, full body, yoga. 4 active days |
+| [Darebee Prenatal 3](https://darebee.com/plans/prenatal-third-trimester.html) | Weeks 27–40 | Gentle movement and mobility. 3 active days |
+| [Darebee prenatal collection](https://darebee.com/collections/prenatal-workouts.html) | All | Sorted by focus, mobility, breathwork, low-impact cardio |
+
+#### Yoga
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Yoga with Adriene — Prenatal](https://do.yogawithadriene.com/prenatal-yoga) | All three | Six videos, one practice per trimester. **Paid** |
+| [Ekhart — pregnancy yoga programme](https://www.ekhartyoga.com/programs/129/pregnancy-yoga-program) | All three | Full programme. Subscription |
+| [Ekhart — first trimester playlist](https://ekhartyoga.com/playlists/44172/pregnancy-yoga-first-trimester) | 1st | Playlist, sorted by trimester |
+| [YogaWorks prenatal](https://app.yogaworks.com/prenatal) | All three | 30-min 1st, 45-min 2nd, 30-min 3rd. Listed as free |
+| [Happiest Baby — free prenatal yoga roundup](https://www.happiestbaby.com/blogs/pregnancy/prenatal-yoga-videos) | All three | Collects free videos by trimester, plus sleep and back pain |
+
+#### Strength and low-impact cardio
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [NourishMoveLove — 10 best prenatal workouts](https://www.nourishmovelove.com/10-best-prenatal-pregnancy-workouts/) | All three | The most-cited free set |
+| [NourishMoveLove — low-impact cardio](https://www.nourishmovelove.com/bodyweight-workout-low-impact-cardio/) | All three | 15 min, bodyweight, no jumping |
+| [Happiest Baby — pregnancy workouts](https://www.happiestbaby.com/blogs/pregnancy/pregnancy-workouts) | All three | Includes a short Bollywood-style dance routine |
+| [PureWow — 30-minute any-trimester workout](https://www.purewow.com/wellness/pregnancy-workouts) | All three | One session, no equipment |
+
+#### Modifications, Pilates, and what to change as you grow
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Fitness Blender — modifications by trimester](https://fitnessblender.com/wellness-videos/pregnancy-exercise-modifications-by-trimester-workout-safely-and-effectively-while-pregnant) | All three | How to adapt a normal workout rather than replace it |
+| [Nuffield Health — Back and Bumps](https://www.nuffieldhealth.com/fitback-and-bumps) | All three | Guided, clinician-built |
+| [Marie Claire — pregnancy Pilates roundup](https://www.marieclaire.co.uk/life/health-fitness/best-pregnancy-pilates-youtube-workouts) | All three | Free Pilates, sorted by trimester |
+| [The Every Mom — best pregnancy workouts](https://theeverymom.com/best-pregnancy-workouts-on-youtube/) | All three | Roundup of free video channels |
+| [Hinge Health — second trimester movement](https://www.hingehealth.com/gb/en/resources/articles/second-trimester-exercise/) | **2nd — yours** | What changes now, and why |
+
+#### The boring ones that matter most
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [NHS — exercise in pregnancy](https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-exercise/) | All three | The baseline guidance. Free, no sign-up |
+| [Tommy's — pelvic floor exercises](https://www.tommys.org/pregnancy-information/im-pregnant/exercise-pregnancy/pelvic-floor-exercises) | **All three, daily** | **The single highest-value exercise in pregnancy**, and the one most skipped. A caesarean does not spare the pelvic floor |
+| [NourishMoveLove — second trimester plan](https://www.nourishmovelove.com/web-stories/second-trimester-workout-plan/) | **2nd — yours** | A week's structure rather than one session |
+
+**If you only do one thing from this page, do the pelvic floor exercises.** Ten
+slow holds and ten quick squeezes, three to five times a day. They take two
+minutes, they need no kit, and they are the ones with the clearest payoff.
+
 ### What to avoid, by trimester
 
 | Trimester | Avoid |
@@ -1693,68 +1755,6 @@ Shorter holds, wider base, more support. Everything can be done holding a chair.
 | Side-lying with pillow support | 2 min | Left side, pillow between knees and under the bump. |
 | Seated figure-four | 30s each | |
 | Breathing for labour | 2 min | Four in, eight out. This is the pattern for early labour. |
-
-### Twenty workouts to follow
-
-**The routines above need no internet and no equipment.** These are for when you
-want someone counting you through it.
-
-> **Read this before clicking.** These were gathered from search on
-> **29 November 2026**. **The app's build environment blocks every one of these
-> sites, so none could be opened and checked from here** — the descriptions come
-> from search listings, not from reading the pages. Expect some to have moved,
-> and expect some to want payment. **Where a link disappoints, the written
-> routines above are the fallback that always works.**
-
-#### Structured plans, free, one per trimester
-
-| Workout | Stage | |
-| --- | --- | --- |
-| [Darebee Prenatal 1](https://darebee.com/plans/prenatal-first-trimester.html) | Weeks 1–12 | 3 active days a week, 4 rest |
-| [Darebee Prenatal 2](https://darebee.com/plans/prenatal-second-trimester.html) | **Weeks 13–26 — yours now** | Low-impact cardio, stretching, full body, yoga. 4 active days |
-| [Darebee Prenatal 3](https://darebee.com/plans/prenatal-third-trimester.html) | Weeks 27–40 | Gentle movement and mobility. 3 active days |
-| [Darebee prenatal collection](https://darebee.com/collections/prenatal-workouts.html) | All | Sorted by focus, mobility, breathwork, low-impact cardio |
-
-#### Yoga
-
-| Workout | Stage | |
-| --- | --- | --- |
-| [Yoga with Adriene — Prenatal](https://do.yogawithadriene.com/prenatal-yoga) | All three | Six videos, one practice per trimester. **Paid** |
-| [Ekhart — pregnancy yoga programme](https://www.ekhartyoga.com/programs/129/pregnancy-yoga-program) | All three | Full programme. Subscription |
-| [Ekhart — first trimester playlist](https://ekhartyoga.com/playlists/44172/pregnancy-yoga-first-trimester) | 1st | Playlist, sorted by trimester |
-| [YogaWorks prenatal](https://app.yogaworks.com/prenatal) | All three | 30-min 1st, 45-min 2nd, 30-min 3rd. Listed as free |
-| [Happiest Baby — free prenatal yoga roundup](https://www.happiestbaby.com/blogs/pregnancy/prenatal-yoga-videos) | All three | Collects free videos by trimester, plus sleep and back pain |
-
-#### Strength and low-impact cardio
-
-| Workout | Stage | |
-| --- | --- | --- |
-| [NourishMoveLove — 10 best prenatal workouts](https://www.nourishmovelove.com/10-best-prenatal-pregnancy-workouts/) | All three | The most-cited free set |
-| [NourishMoveLove — low-impact cardio](https://www.nourishmovelove.com/bodyweight-workout-low-impact-cardio/) | All three | 15 min, bodyweight, no jumping |
-| [Happiest Baby — pregnancy workouts](https://www.happiestbaby.com/blogs/pregnancy/pregnancy-workouts) | All three | Includes a short Bollywood-style dance routine |
-| [PureWow — 30-minute any-trimester workout](https://www.purewow.com/wellness/pregnancy-workouts) | All three | One session, no equipment |
-
-#### Modifications, Pilates, and what to change as you grow
-
-| Workout | Stage | |
-| --- | --- | --- |
-| [Fitness Blender — modifications by trimester](https://fitnessblender.com/wellness-videos/pregnancy-exercise-modifications-by-trimester-workout-safely-and-effectively-while-pregnant) | All three | How to adapt a normal workout rather than replace it |
-| [Nuffield Health — Back and Bumps](https://www.nuffieldhealth.com/fitback-and-bumps) | All three | Guided, clinician-built |
-| [Marie Claire — pregnancy Pilates roundup](https://www.marieclaire.co.uk/life/health-fitness/best-pregnancy-pilates-youtube-workouts) | All three | Free Pilates, sorted by trimester |
-| [The Every Mom — best pregnancy workouts](https://theeverymom.com/best-pregnancy-workouts-on-youtube/) | All three | Roundup of free video channels |
-| [Hinge Health — second trimester movement](https://www.hingehealth.com/gb/en/resources/articles/second-trimester-exercise/) | **2nd — yours** | What changes now, and why |
-
-#### The boring ones that matter most
-
-| Workout | Stage | |
-| --- | --- | --- |
-| [NHS — exercise in pregnancy](https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-exercise/) | All three | The baseline guidance. Free, no sign-up |
-| [Tommy's — pelvic floor exercises](https://www.tommys.org/pregnancy-information/im-pregnant/exercise-pregnancy/pelvic-floor-exercises) | **All three, daily** | **The single highest-value exercise in pregnancy**, and the one most skipped. A caesarean does not spare the pelvic floor |
-| [NourishMoveLove — second trimester plan](https://www.nourishmovelove.com/web-stories/second-trimester-workout-plan/) | **2nd — yours** | A week's structure rather than one session |
-
-**If you only do one thing from this page, do the pelvic floor exercises.** Ten
-slow holds and ten quick squeezes, three to five times a day. They take two
-minutes, they need no kit, and they are the ones with the clearest payoff.
 
 ### The November walk
 
@@ -2418,6 +2418,74 @@ people who love them.
 **If something feels wrong, call. Nothing below is a reason to wait and see
 whether it passes.**
 
+### Call immediately, at any stage
+
+- Heavy vaginal bleeding, or bleeding with cramping
+- Severe abdominal pain that does not ease
+- Severe headache that will not lift
+- Vision changes — blurring, spots, flashing lights
+- Sudden swelling of the face, hands or feet
+- Fever above 38°C
+- Fainting, or severe dizziness
+- Chest pain or difficulty breathing
+- Pain, redness or swelling in one calf (possible DVT)
+- Thoughts of harming herself or the baby
+
+**Severe headache + vision changes + sudden swelling together** is the
+pre-eclampsia pattern. Any one warrants a call; together they warrant going in.
+
+### First trimester
+
+- Bleeding with cramping
+- Severe one-sided pain, with or without shoulder-tip pain — possible ectopic, which is an emergency
+- Vomiting so persistent nothing stays down for 24 hours
+- Pain or burning on urination
+- Fever
+
+### Second trimester
+
+- Bleeding
+- Regular contractions before 37 weeks
+- Fluid leaking from the vagina
+- Sudden severe swelling
+- No fetal movement after movement has been established
+- Severe back pain with fever
+
+### Third trimester
+
+- **Reduced fetal movement** — this is the one to act on quickly. Do not "wait and see" overnight
+- Regular painful contractions before 37 weeks
+- Waters breaking before 37 weeks
+- Bleeding
+- Severe headache, vision changes, or sudden swelling
+- Intense itching, especially palms and soles — possible obstetric cholestasis
+
+### Postpartum — for both of them to know
+
+- Bleeding soaking more than one pad an hour
+- Passing clots larger than a golf ball
+- Fever above 38°C
+- Severe headache or vision changes — pre-eclampsia can appear *after* birth
+- Calf pain or swelling
+- Red, painful, hot area on the breast with fever — mastitis
+- Foul-smelling discharge
+- Thoughts of harming herself or the baby — this is an emergency, not a mood
+
+> **Reduced fetal movement deserves its own emphasis.** There is no "normal
+> number" of kicks. What matters is a change from *her* baby's pattern. The
+> advice is to call, not to drink cold water and lie down and hope, and
+> certainly not to wait until morning.
+
+*Sources: ACOG "Urgent Maternal Warning Signs"; NHS pregnancy symptom guidance; RCOG reduced fetal movement guidance. Verified 2026-09-18. Confidence: high. **This list is not exhaustive** — the app should say so, and should always end with: if something feels wrong, call.*
+
+---
+
+### More on each of these
+
+**Everything above is the short version — what to do and when to ring.**
+What follows is the reasoning behind each one, for when you want it rather
+than when you need it.
+
 ### Cramping: the normal kind, and the kind that is not
 
 Mild cramping that comes and goes is one of the most common first-trimester
@@ -2733,68 +2801,6 @@ gets rechecked in the third trimester, not why a bruise in the first trimester
 is alarming.
 
 *Sources: [UT Southwestern — low platelets in pregnancy](https://utswmed.org/medblog/low-platelets-pregnancy/); [Medscape — thrombocytopenia in pregnancy](https://emedicine.medscape.com/article/272867-overview); [Frimley Health NHS — thrombocytopenia in pregnancy](https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/thrombocytopenia-pregnancy). Verified 2026-09-29. Confidence: high.*
-
-### Call immediately, at any stage
-
-- Heavy vaginal bleeding, or bleeding with cramping
-- Severe abdominal pain that does not ease
-- Severe headache that will not lift
-- Vision changes — blurring, spots, flashing lights
-- Sudden swelling of the face, hands or feet
-- Fever above 38°C
-- Fainting, or severe dizziness
-- Chest pain or difficulty breathing
-- Pain, redness or swelling in one calf (possible DVT)
-- Thoughts of harming herself or the baby
-
-**Severe headache + vision changes + sudden swelling together** is the
-pre-eclampsia pattern. Any one warrants a call; together they warrant going in.
-
-### First trimester
-
-- Bleeding with cramping
-- Severe one-sided pain, with or without shoulder-tip pain — possible ectopic, which is an emergency
-- Vomiting so persistent nothing stays down for 24 hours
-- Pain or burning on urination
-- Fever
-
-### Second trimester
-
-- Bleeding
-- Regular contractions before 37 weeks
-- Fluid leaking from the vagina
-- Sudden severe swelling
-- No fetal movement after movement has been established
-- Severe back pain with fever
-
-### Third trimester
-
-- **Reduced fetal movement** — this is the one to act on quickly. Do not "wait and see" overnight
-- Regular painful contractions before 37 weeks
-- Waters breaking before 37 weeks
-- Bleeding
-- Severe headache, vision changes, or sudden swelling
-- Intense itching, especially palms and soles — possible obstetric cholestasis
-
-### Postpartum — for both of them to know
-
-- Bleeding soaking more than one pad an hour
-- Passing clots larger than a golf ball
-- Fever above 38°C
-- Severe headache or vision changes — pre-eclampsia can appear *after* birth
-- Calf pain or swelling
-- Red, painful, hot area on the breast with fever — mastitis
-- Foul-smelling discharge
-- Thoughts of harming herself or the baby — this is an emergency, not a mood
-
-> **Reduced fetal movement deserves its own emphasis.** There is no "normal
-> number" of kicks. What matters is a change from *her* baby's pattern. The
-> advice is to call, not to drink cold water and lie down and hope, and
-> certainly not to wait until morning.
-
-*Sources: ACOG "Urgent Maternal Warning Signs"; NHS pregnancy symptom guidance; RCOG reduced fetal movement guidance. Verified 2026-09-18. Confidence: high. **This list is not exhaustive** — the app should say so, and should always end with: if something feels wrong, call.*
-
----
 
 ## 13. Birth day — dates and signs
 

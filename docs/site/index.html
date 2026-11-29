@@ -440,18 +440,18 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .card-h{font-family:var(--display);font-size:1.15rem;margin:0 0 .7rem;
   letter-spacing:-.01em;color:var(--fg)}
 
-.wtnow-big{font-family:var(--display);font-size:2.1rem;line-height:1.05;
+.hw-big{font-family:var(--display);font-size:2.1rem;line-height:1.05;
   letter-spacing:-.02em;color:var(--blush-deep)}
-.wtnow-sub{margin-top:.25rem;font-size:.93rem;color:var(--fg)}
-.wtnow-rule{margin-top:.55rem;font-size:.85rem;color:var(--fg-mute)}
-.wttable{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.6rem}
-.wttable summary{cursor:pointer;font-size:.88rem;color:var(--fg-mute)}
-.wtt{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.86rem}
-.wtt th{text-align:left;font-weight:700;color:var(--fg-mute);font-size:.72rem;
+.hw-sub{margin-top:.25rem;font-size:.93rem;color:var(--fg)}
+.hw-rule{margin-top:1.5rem;font-size:.85rem;color:var(--fg-mute)}
+.hw-table{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.6rem}
+.hw-table summary{cursor:pointer;font-size:.88rem;color:var(--fg-mute)}
+.hw-t{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.86rem}
+.hw-t th{text-align:left;font-weight:700;color:var(--fg-mute);font-size:.72rem;
   text-transform:uppercase;letter-spacing:.06em;padding:.3rem .4rem}
-.wtt td{padding:.32rem .4rem;border-top:1px solid var(--line)}
-.wtt tr.is-now{background:var(--blush)}
-.wtt tr.is-now td{font-weight:700;color:var(--blush-deep)}
+.hw-t td{padding:.32rem .4rem;border-top:1px solid var(--line)}
+.hw-t tr.is-now{background:var(--blush)}
+.hw-t tr.is-now td{font-weight:700;color:var(--blush-deep)}
 
 .pray h3{font-family:var(--display);font-size:1.05rem;margin:0 0 .5rem;
   color:var(--sage-deep);font-weight:500}
@@ -489,6 +489,50 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .chk-plain{margin:0 0 .5rem;font-size:.95rem;line-height:1.5;color:var(--fg)}
 .chk details summary{cursor:pointer;font-size:.82rem;color:var(--powder-deep)}
 .chk details[open] summary{margin-bottom:.5rem}
+
+/* ---- warmer, bigger, more colour --------------------------------------- */
+.hero{background:linear-gradient(145deg,#FDEFE4 0%,#F8DEE2 55%,#EFE2F0 100%);
+  border:0;border-radius:22px;padding:1.25rem 1.15rem 1.1rem;display:block;
+  box-shadow:0 10px 30px -18px rgba(140,79,79,.45)}
+.hero-top{display:block}
+.hero .hero-now{font-family:var(--display);font-size:2.35rem;line-height:1.02;
+  letter-spacing:-.025em;color:#6B3550}
+.hero .hero-meta{color:#8C4F6B;font-size:.92rem;margin-top:.15rem;opacity:.95}
+.hero-bar{margin:.95rem 0 .55rem;height:9px;border-radius:999px;
+  background:rgba(140,79,79,.16);overflow:hidden}
+.hero-bar span{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#E8A0A8,#C97B93 70%,#A86A8E);
+  transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hero-foot{display:flex;justify-content:space-between;align-items:baseline;
+  gap:.6rem;font-size:.86rem;color:#8C4F6B}
+.hero-foot b{font-size:1rem;color:#6B3550}
+
+.hw{display:block}
+.hw-bar{position:relative;display:block;width:100%;height:8px;border-radius:999px;margin:.75rem 0 .3rem;
+  background:linear-gradient(90deg,#F4D9D9,#CDE0D0 50%,#F4D9D9)}
+.hw-bar-fill{position:absolute;inset:0;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(74,74,74,.06)}
+.hw-bar-lo,.hw-bar-hi{position:absolute;top:11px;font-size:.72rem;color:var(--fg-mute)}
+.hw-bar-lo{left:0}
+.hw-bar-hi{right:0}
+
+.card{border-radius:20px}
+.card-h{font-size:1.2rem}
+.view-title{letter-spacing:-.02em}
+
+/* trimester colour, carried through the week grid */
+.rail .wk[data-tri="1"]{background:#FDF0E6;border-color:#F0D9C4}
+.rail .wk[data-tri="2"]{background:#EAF3EC;border-color:#CDE0D0}
+.rail .wk[data-tri="3"]{background:#EDF1F7;border-color:#CFE0EC}
+.rail .wk.is-now{background:#8C4F4F;border-color:#8C4F4F;color:#fff;
+  transform:scale(1.08);box-shadow:0 6px 14px -6px rgba(140,79,79,.6)}
+.rail .wk{transition:transform .15s ease, box-shadow .15s ease}
+.rail .wk:active{transform:scale(.94)}
+
+.moredetail{margin-top:1rem;border-top:1px solid var(--line);padding-top:.75rem}
+.moredetail summary{cursor:pointer;font-family:var(--display);font-size:1rem;
+  color:var(--powder-deep)}
+.moredetail[open] summary{margin-bottom:.6rem}
 </style>
 
 <header class="top">
@@ -514,13 +558,14 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 <main>
 <section class="view" id="view-home">
   <div class="hero">
-    <div>
+    <div class="hero-top">
       <div class="hero-now" id="now-week">&nbsp;</div>
       <div class="hero-meta" id="now-meta">&nbsp;</div>
     </div>
-    <div class="hero-right">
-      <div class="hero-count" id="now-count">&nbsp;</div>
-      <div class="hero-meta">until 22 May 2027</div>
+    <div class="hero-bar"><span id="now-bar"></span></div>
+    <div class="hero-foot">
+      <span id="now-day">&nbsp;</span>
+      <span><b id="now-count">&nbsp;</b> until 22 May</span>
     </div>
   </div>
 
@@ -556,6 +601,20 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 <section class="view" id="view-move" hidden><h2 class="view-title">Move</h2><p class="lede">Written routines first &mdash; they need no internet. Links below them, for when you want someone counting you through it.</p><div class="prose"><blockquote><p><strong>Get clearance from Dra. Villafria before starting any routine.</strong> This applies to every routine below and should appear as a persistent banner on the Move screen, not a one-time dismissal.</p></blockquote>
 <p>The general guidance is 150 minutes of moderate activity a week in an uncomplicated pregnancy, and that staying active is beneficial rather than risky. Walking is ideal in Manila — indoors, in a mall, when it is too hot.</p>
 <p><strong>The talk test:</strong> if Dani can hold a conversation, the intensity is right. If she cannot finish a sentence, ease off. This replaces heart-rate targets, which are unreliable in pregnancy.</p>
+<h3>Twenty workouts to follow</h3>
+<p><strong>The routines above need no internet and no equipment.</strong> These are for when you want someone counting you through it.</p>
+<blockquote><p><strong>Read this before clicking.</strong> These were gathered from search on <strong>29 November 2026</strong>. <strong>The app's build environment blocks every one of these sites, so none could be opened and checked from here</strong> — the descriptions come from search listings, not from reading the pages. Expect some to have moved, and expect some to want payment. <strong>Where a link disappoints, the written routines above are the fallback that always works.</strong></p></blockquote>
+<h4>Structured plans, free, one per trimester</h4>
+<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://darebee.com/plans/prenatal-first-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 1</a></td><td>Weeks 1–12</td><td>3 active days a week, 4 rest</td></tr><tr><td><a href="https://darebee.com/plans/prenatal-second-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 2</a></td><td><strong>Weeks 13–26 — yours now</strong></td><td>Low-impact cardio, stretching, full body, yoga. 4 active days</td></tr><tr><td><a href="https://darebee.com/plans/prenatal-third-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 3</a></td><td>Weeks 27–40</td><td>Gentle movement and mobility. 3 active days</td></tr><tr><td><a href="https://darebee.com/collections/prenatal-workouts.html" target="_blank" rel="noopener">Darebee prenatal collection</a></td><td>All</td><td>Sorted by focus, mobility, breathwork, low-impact cardio</td></tr></tbody></table></div>
+<h4>Yoga</h4>
+<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://do.yogawithadriene.com/prenatal-yoga" target="_blank" rel="noopener">Yoga with Adriene — Prenatal</a></td><td>All three</td><td>Six videos, one practice per trimester. <strong>Paid</strong></td></tr><tr><td><a href="https://www.ekhartyoga.com/programs/129/pregnancy-yoga-program" target="_blank" rel="noopener">Ekhart — pregnancy yoga programme</a></td><td>All three</td><td>Full programme. Subscription</td></tr><tr><td><a href="https://ekhartyoga.com/playlists/44172/pregnancy-yoga-first-trimester" target="_blank" rel="noopener">Ekhart — first trimester playlist</a></td><td>1st</td><td>Playlist, sorted by trimester</td></tr><tr><td><a href="https://app.yogaworks.com/prenatal" target="_blank" rel="noopener">YogaWorks prenatal</a></td><td>All three</td><td>30-min 1st, 45-min 2nd, 30-min 3rd. Listed as free</td></tr><tr><td><a href="https://www.happiestbaby.com/blogs/pregnancy/prenatal-yoga-videos" target="_blank" rel="noopener">Happiest Baby — free prenatal yoga roundup</a></td><td>All three</td><td>Collects free videos by trimester, plus sleep and back pain</td></tr></tbody></table></div>
+<h4>Strength and low-impact cardio</h4>
+<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://www.nourishmovelove.com/10-best-prenatal-pregnancy-workouts/" target="_blank" rel="noopener">NourishMoveLove — 10 best prenatal workouts</a></td><td>All three</td><td>The most-cited free set</td></tr><tr><td><a href="https://www.nourishmovelove.com/bodyweight-workout-low-impact-cardio/" target="_blank" rel="noopener">NourishMoveLove — low-impact cardio</a></td><td>All three</td><td>15 min, bodyweight, no jumping</td></tr><tr><td><a href="https://www.happiestbaby.com/blogs/pregnancy/pregnancy-workouts" target="_blank" rel="noopener">Happiest Baby — pregnancy workouts</a></td><td>All three</td><td>Includes a short Bollywood-style dance routine</td></tr><tr><td><a href="https://www.purewow.com/wellness/pregnancy-workouts" target="_blank" rel="noopener">PureWow — 30-minute any-trimester workout</a></td><td>All three</td><td>One session, no equipment</td></tr></tbody></table></div>
+<h4>Modifications, Pilates, and what to change as you grow</h4>
+<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://fitnessblender.com/wellness-videos/pregnancy-exercise-modifications-by-trimester-workout-safely-and-effectively-while-pregnant" target="_blank" rel="noopener">Fitness Blender — modifications by trimester</a></td><td>All three</td><td>How to adapt a normal workout rather than replace it</td></tr><tr><td><a href="https://www.nuffieldhealth.com/fitback-and-bumps" target="_blank" rel="noopener">Nuffield Health — Back and Bumps</a></td><td>All three</td><td>Guided, clinician-built</td></tr><tr><td><a href="https://www.marieclaire.co.uk/life/health-fitness/best-pregnancy-pilates-youtube-workouts" target="_blank" rel="noopener">Marie Claire — pregnancy Pilates roundup</a></td><td>All three</td><td>Free Pilates, sorted by trimester</td></tr><tr><td><a href="https://theeverymom.com/best-pregnancy-workouts-on-youtube/" target="_blank" rel="noopener">The Every Mom — best pregnancy workouts</a></td><td>All three</td><td>Roundup of free video channels</td></tr><tr><td><a href="https://www.hingehealth.com/gb/en/resources/articles/second-trimester-exercise/" target="_blank" rel="noopener">Hinge Health — second trimester movement</a></td><td><strong>2nd — yours</strong></td><td>What changes now, and why</td></tr></tbody></table></div>
+<h4>The boring ones that matter most</h4>
+<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-exercise/" target="_blank" rel="noopener">NHS — exercise in pregnancy</a></td><td>All three</td><td>The baseline guidance. Free, no sign-up</td></tr><tr><td><a href="https://www.tommys.org/pregnancy-information/im-pregnant/exercise-pregnancy/pelvic-floor-exercises" target="_blank" rel="noopener">Tommy's — pelvic floor exercises</a></td><td><strong>All three, daily</strong></td><td><strong>The single highest-value exercise in pregnancy</strong>, and the one most skipped. A caesarean does not spare the pelvic floor</td></tr><tr><td><a href="https://www.nourishmovelove.com/web-stories/second-trimester-workout-plan/" target="_blank" rel="noopener">NourishMoveLove — second trimester plan</a></td><td><strong>2nd — yours</strong></td><td>A week's structure rather than one session</td></tr></tbody></table></div>
+<p><strong>If you only do one thing from this page, do the pelvic floor exercises.</strong> Ten slow holds and ten quick squeezes, three to five times a day. They take two minutes, they need no kit, and they are the ones with the clearest payoff.</p>
 <h3>What to avoid, by trimester</h3>
 <div class="tw"><table><thead><tr><th>Trimester</th><th>Avoid</th></tr></thead><tbody><tr><td>First</td><td>Overheating. Hot yoga, saunas. Contact sports. New high-intensity training.</td></tr><tr><td>Second</td><td><strong>Lying flat on the back for extended periods from ~16 weeks</strong> — the uterus compresses the vena cava. Deep twists. Anything with a fall risk.</td></tr><tr><td>Third</td><td>Deep backbends, deep squats if pelvic pressure is high, inversions, anything requiring sudden balance.</td></tr></tbody></table></div>
 <p>Stop immediately and call for: vaginal bleeding, regular painful contractions, fluid leaking, dizziness, chest pain, calf pain or swelling, or headache.</p>
@@ -572,20 +631,6 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 <div class="tw"><table><thead><tr><th>Move</th><th>Hold</th><th>Cue</th></tr></thead><tbody><tr><td>Supported cat–cow</td><td>60s</td><td>Hands on a chair or the wall if the floor is awkward.</td></tr><tr><td>Birth ball hip circles</td><td>90s</td><td>Sitting on the ball, slow circles.</td></tr><tr><td>Supported squat</td><td>20s × 3</td><td>Hold a chair. Only as deep as comfortable.</td></tr><tr><td>Wide-leg standing side stretch</td><td>30s each</td><td></td></tr><tr><td>Pelvic floor: slow lifts</td><td>10 reps</td><td>Lift and hold 5s, full release between. The release matters as much as the lift.</td></tr><tr><td>Calf stretch</td><td>30s each</td><td>Cramp prevention.</td></tr></tbody></table></div>
 <h3>Night routine — third trimester (7 minutes)</h3>
 <div class="tw"><table><thead><tr><th>Move</th><th>Hold</th><th>Cue</th></tr></thead><tbody><tr><td>Legs up the wall, or on a chair</td><td>3 min</td><td>Stop if breathless.</td></tr><tr><td>Side-lying with pillow support</td><td>2 min</td><td>Left side, pillow between knees and under the bump.</td></tr><tr><td>Seated figure-four</td><td>30s each</td><td></td></tr><tr><td>Breathing for labour</td><td>2 min</td><td>Four in, eight out. This is the pattern for early labour.</td></tr></tbody></table></div>
-<h3>Twenty workouts to follow</h3>
-<p><strong>The routines above need no internet and no equipment.</strong> These are for when you want someone counting you through it.</p>
-<blockquote><p><strong>Read this before clicking.</strong> These were gathered from search on <strong>29 November 2026</strong>. <strong>The app's build environment blocks every one of these sites, so none could be opened and checked from here</strong> — the descriptions come from search listings, not from reading the pages. Expect some to have moved, and expect some to want payment. <strong>Where a link disappoints, the written routines above are the fallback that always works.</strong></p></blockquote>
-<h4>Structured plans, free, one per trimester</h4>
-<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://darebee.com/plans/prenatal-first-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 1</a></td><td>Weeks 1–12</td><td>3 active days a week, 4 rest</td></tr><tr><td><a href="https://darebee.com/plans/prenatal-second-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 2</a></td><td><strong>Weeks 13–26 — yours now</strong></td><td>Low-impact cardio, stretching, full body, yoga. 4 active days</td></tr><tr><td><a href="https://darebee.com/plans/prenatal-third-trimester.html" target="_blank" rel="noopener">Darebee Prenatal 3</a></td><td>Weeks 27–40</td><td>Gentle movement and mobility. 3 active days</td></tr><tr><td><a href="https://darebee.com/collections/prenatal-workouts.html" target="_blank" rel="noopener">Darebee prenatal collection</a></td><td>All</td><td>Sorted by focus, mobility, breathwork, low-impact cardio</td></tr></tbody></table></div>
-<h4>Yoga</h4>
-<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://do.yogawithadriene.com/prenatal-yoga" target="_blank" rel="noopener">Yoga with Adriene — Prenatal</a></td><td>All three</td><td>Six videos, one practice per trimester. <strong>Paid</strong></td></tr><tr><td><a href="https://www.ekhartyoga.com/programs/129/pregnancy-yoga-program" target="_blank" rel="noopener">Ekhart — pregnancy yoga programme</a></td><td>All three</td><td>Full programme. Subscription</td></tr><tr><td><a href="https://ekhartyoga.com/playlists/44172/pregnancy-yoga-first-trimester" target="_blank" rel="noopener">Ekhart — first trimester playlist</a></td><td>1st</td><td>Playlist, sorted by trimester</td></tr><tr><td><a href="https://app.yogaworks.com/prenatal" target="_blank" rel="noopener">YogaWorks prenatal</a></td><td>All three</td><td>30-min 1st, 45-min 2nd, 30-min 3rd. Listed as free</td></tr><tr><td><a href="https://www.happiestbaby.com/blogs/pregnancy/prenatal-yoga-videos" target="_blank" rel="noopener">Happiest Baby — free prenatal yoga roundup</a></td><td>All three</td><td>Collects free videos by trimester, plus sleep and back pain</td></tr></tbody></table></div>
-<h4>Strength and low-impact cardio</h4>
-<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://www.nourishmovelove.com/10-best-prenatal-pregnancy-workouts/" target="_blank" rel="noopener">NourishMoveLove — 10 best prenatal workouts</a></td><td>All three</td><td>The most-cited free set</td></tr><tr><td><a href="https://www.nourishmovelove.com/bodyweight-workout-low-impact-cardio/" target="_blank" rel="noopener">NourishMoveLove — low-impact cardio</a></td><td>All three</td><td>15 min, bodyweight, no jumping</td></tr><tr><td><a href="https://www.happiestbaby.com/blogs/pregnancy/pregnancy-workouts" target="_blank" rel="noopener">Happiest Baby — pregnancy workouts</a></td><td>All three</td><td>Includes a short Bollywood-style dance routine</td></tr><tr><td><a href="https://www.purewow.com/wellness/pregnancy-workouts" target="_blank" rel="noopener">PureWow — 30-minute any-trimester workout</a></td><td>All three</td><td>One session, no equipment</td></tr></tbody></table></div>
-<h4>Modifications, Pilates, and what to change as you grow</h4>
-<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://fitnessblender.com/wellness-videos/pregnancy-exercise-modifications-by-trimester-workout-safely-and-effectively-while-pregnant" target="_blank" rel="noopener">Fitness Blender — modifications by trimester</a></td><td>All three</td><td>How to adapt a normal workout rather than replace it</td></tr><tr><td><a href="https://www.nuffieldhealth.com/fitback-and-bumps" target="_blank" rel="noopener">Nuffield Health — Back and Bumps</a></td><td>All three</td><td>Guided, clinician-built</td></tr><tr><td><a href="https://www.marieclaire.co.uk/life/health-fitness/best-pregnancy-pilates-youtube-workouts" target="_blank" rel="noopener">Marie Claire — pregnancy Pilates roundup</a></td><td>All three</td><td>Free Pilates, sorted by trimester</td></tr><tr><td><a href="https://theeverymom.com/best-pregnancy-workouts-on-youtube/" target="_blank" rel="noopener">The Every Mom — best pregnancy workouts</a></td><td>All three</td><td>Roundup of free video channels</td></tr><tr><td><a href="https://www.hingehealth.com/gb/en/resources/articles/second-trimester-exercise/" target="_blank" rel="noopener">Hinge Health — second trimester movement</a></td><td><strong>2nd — yours</strong></td><td>What changes now, and why</td></tr></tbody></table></div>
-<h4>The boring ones that matter most</h4>
-<div class="tw"><table><thead><tr><th>Workout</th><th>Stage</th><th></th></tr></thead><tbody><tr><td><a href="https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-exercise/" target="_blank" rel="noopener">NHS — exercise in pregnancy</a></td><td>All three</td><td>The baseline guidance. Free, no sign-up</td></tr><tr><td><a href="https://www.tommys.org/pregnancy-information/im-pregnant/exercise-pregnancy/pelvic-floor-exercises" target="_blank" rel="noopener">Tommy's — pelvic floor exercises</a></td><td><strong>All three, daily</strong></td><td><strong>The single highest-value exercise in pregnancy</strong>, and the one most skipped. A caesarean does not spare the pelvic floor</td></tr><tr><td><a href="https://www.nourishmovelove.com/web-stories/second-trimester-workout-plan/" target="_blank" rel="noopener">NourishMoveLove — second trimester plan</a></td><td><strong>2nd — yours</strong></td><td>A week's structure rather than one session</td></tr></tbody></table></div>
-<p><strong>If you only do one thing from this page, do the pelvic floor exercises.</strong> Ten slow holds and ten quick squeezes, three to five times a day. They take two minutes, they need no kit, and they are the ones with the clearest payoff.</p>
 <h3>The November walk</h3>
 <p>Dani is walking a marathon event in November 2026. Across that month she moves from <strong>week 11 to week 16</strong>, so the exact event date matters — early November is still the first trimester, late November is comfortably the second.</p>
 <blockquote><p><strong>Ask Dra. Villafria first, specifically about the subchorionic hemorrhage</strong> found on 18 September. The evidence does not support routine activity restriction for a small SCH, but this is her call to make, not the app's.</p></blockquote>
@@ -690,7 +735,23 @@ She feeds and returns to sleep. That halves her waking time.</pre>
     <button class="subtab" role="tab" data-sub="b-plan" aria-selected="false">The plan</button>
     <button class="subtab" role="tab" data-sub="b-date" aria-selected="false">The date &amp; signs</button>
   </div>
-  <div class="prose subview" id="b-flags"><p><strong>If something feels wrong, call. Nothing below is a reason to wait and see whether it passes.</strong></p>
+  <div class="subview" id="b-flags"><div class="prose"><p><strong>If something feels wrong, call. Nothing below is a reason to wait and see whether it passes.</strong></p>
+<h3>Call immediately, at any stage</h3>
+<ul><li>Heavy vaginal bleeding, or bleeding with cramping</li><li>Severe abdominal pain that does not ease</li><li>Severe headache that will not lift</li><li>Vision changes — blurring, spots, flashing lights</li><li>Sudden swelling of the face, hands or feet</li><li>Fever above 38°C</li><li>Fainting, or severe dizziness</li><li>Chest pain or difficulty breathing</li><li>Pain, redness or swelling in one calf (possible DVT)</li><li>Thoughts of harming herself or the baby</li></ul>
+<p><strong>Severe headache + vision changes + sudden swelling together</strong> is the pre-eclampsia pattern. Any one warrants a call; together they warrant going in.</p>
+<h3>First trimester</h3>
+<ul><li>Bleeding with cramping</li><li>Severe one-sided pain, with or without shoulder-tip pain — possible ectopic, which is an emergency</li><li>Vomiting so persistent nothing stays down for 24 hours</li><li>Pain or burning on urination</li><li>Fever</li></ul>
+<h3>Second trimester</h3>
+<ul><li>Bleeding</li><li>Regular contractions before 37 weeks</li><li>Fluid leaking from the vagina</li><li>Sudden severe swelling</li><li>No fetal movement after movement has been established</li><li>Severe back pain with fever</li></ul>
+<h3>Third trimester</h3>
+<ul><li><strong>Reduced fetal movement</strong> — this is the one to act on quickly. Do not &quot;wait and see&quot; overnight</li><li>Regular painful contractions before 37 weeks</li><li>Waters breaking before 37 weeks</li><li>Bleeding</li><li>Severe headache, vision changes, or sudden swelling</li><li>Intense itching, especially palms and soles — possible obstetric cholestasis</li></ul>
+<h3>Postpartum — for both of them to know</h3>
+<ul><li>Bleeding soaking more than one pad an hour</li><li>Passing clots larger than a golf ball</li><li>Fever above 38°C</li><li>Severe headache or vision changes — pre-eclampsia can appear <em>after</em> birth</li><li>Calf pain or swelling</li><li>Red, painful, hot area on the breast with fever — mastitis</li><li>Foul-smelling discharge</li><li>Thoughts of harming herself or the baby — this is an emergency, not a mood</li></ul>
+<blockquote><p><strong>Reduced fetal movement deserves its own emphasis.</strong> There is no &quot;normal number&quot; of kicks. What matters is a change from <em>her</em> baby's pattern. The advice is to call, not to drink cold water and lie down and hope, and certainly not to wait until morning.</p></blockquote>
+<p><em>Sources: ACOG &quot;Urgent Maternal Warning Signs&quot;; NHS pregnancy symptom guidance; RCOG reduced fetal movement guidance. Verified 2026-09-18. Confidence: high. <strong>This list is not exhaustive</strong> — the app should say so, and should always end with: if something feels wrong, call.</em></p>
+<hr>
+</div><details class="moredetail"><summary>More on each of these</summary><div class="prose">
+<p><strong>Everything above is the short version — what to do and when to ring.</strong> What follows is the reasoning behind each one, for when you want it rather than when you need it.</p>
 <h3>Cramping: the normal kind, and the kind that is not</h3>
 <p>Mild cramping that comes and goes is one of the most common first-trimester experiences, and on its own it is not a warning sign. Several ordinary things cause it at once:</p>
 <ul><li><strong>The uterus is growing.</strong> It is a muscle that has to roughly double in size, and the ligaments holding it pull as it does. Twinges swap sides because the pull is not symmetrical.</li><li><strong>The corpus luteum.</strong> The ovary that released the egg carries a cyst that makes the hormone holding the pregnancy up until the placenta takes over. It can be a couple of centimetres across and ache on that one side.</li><li><strong>Progesterone has slowed the bowel.</strong> Trapped wind and constipation produce cramps that feel identical to uterine ones. This is a bigger cause than most people expect.</li><li><strong>A full bladder</strong>, which presses directly on the uterus.</li><li><strong>A subchorionic hemorrhage</strong>, where one is present.</li></ul>
@@ -755,21 +816,7 @@ She feeds and returns to sleep. That halves her waking time.</pre>
 <p>Bruising is a question about <strong>platelets</strong>, the cells that let blood clot. Normal is <strong>150–450</strong> (×10⁹/L). Nothing else on a booking panel speaks to it — serology, HbA1c, urinalysis and the infection screen say nothing about clotting at all.</p>
 <p><strong>Low platelets in pregnancy are usually benign.</strong> <em>Gestational thrombocytopenia</em> affects roughly 5–11% of pregnancies, accounts for most low counts found in pregnancy, and is typically mild. Spontaneous bleeding is rare above 50, and serious bleeding is very rare in gestational thrombocytopenia at all. Below 100 usually earns a haematology opinion.</p>
 <p>Two practical reasons the count matters beyond the bruise: <strong>an epidural needs a platelet count</strong>, so it will be checked before delivery regardless; and <strong>low platelets are one component of HELLP</strong>, a serious late-pregnancy complication that arrives with pre-eclampsia rather than on its own — which is why the number gets rechecked in the third trimester, not why a bruise in the first trimester is alarming.</p>
-<p><em>Sources: <a href="https://utswmed.org/medblog/low-platelets-pregnancy/" target="_blank" rel="noopener">UT Southwestern — low platelets in pregnancy</a>; <a href="https://emedicine.medscape.com/article/272867-overview" target="_blank" rel="noopener">Medscape — thrombocytopenia in pregnancy</a>; <a href="https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/thrombocytopenia-pregnancy" target="_blank" rel="noopener">Frimley Health NHS — thrombocytopenia in pregnancy</a>. Verified 2026-09-29. Confidence: high.</em></p>
-<h3>Call immediately, at any stage</h3>
-<ul><li>Heavy vaginal bleeding, or bleeding with cramping</li><li>Severe abdominal pain that does not ease</li><li>Severe headache that will not lift</li><li>Vision changes — blurring, spots, flashing lights</li><li>Sudden swelling of the face, hands or feet</li><li>Fever above 38°C</li><li>Fainting, or severe dizziness</li><li>Chest pain or difficulty breathing</li><li>Pain, redness or swelling in one calf (possible DVT)</li><li>Thoughts of harming herself or the baby</li></ul>
-<p><strong>Severe headache + vision changes + sudden swelling together</strong> is the pre-eclampsia pattern. Any one warrants a call; together they warrant going in.</p>
-<h3>First trimester</h3>
-<ul><li>Bleeding with cramping</li><li>Severe one-sided pain, with or without shoulder-tip pain — possible ectopic, which is an emergency</li><li>Vomiting so persistent nothing stays down for 24 hours</li><li>Pain or burning on urination</li><li>Fever</li></ul>
-<h3>Second trimester</h3>
-<ul><li>Bleeding</li><li>Regular contractions before 37 weeks</li><li>Fluid leaking from the vagina</li><li>Sudden severe swelling</li><li>No fetal movement after movement has been established</li><li>Severe back pain with fever</li></ul>
-<h3>Third trimester</h3>
-<ul><li><strong>Reduced fetal movement</strong> — this is the one to act on quickly. Do not &quot;wait and see&quot; overnight</li><li>Regular painful contractions before 37 weeks</li><li>Waters breaking before 37 weeks</li><li>Bleeding</li><li>Severe headache, vision changes, or sudden swelling</li><li>Intense itching, especially palms and soles — possible obstetric cholestasis</li></ul>
-<h3>Postpartum — for both of them to know</h3>
-<ul><li>Bleeding soaking more than one pad an hour</li><li>Passing clots larger than a golf ball</li><li>Fever above 38°C</li><li>Severe headache or vision changes — pre-eclampsia can appear <em>after</em> birth</li><li>Calf pain or swelling</li><li>Red, painful, hot area on the breast with fever — mastitis</li><li>Foul-smelling discharge</li><li>Thoughts of harming herself or the baby — this is an emergency, not a mood</li></ul>
-<blockquote><p><strong>Reduced fetal movement deserves its own emphasis.</strong> There is no &quot;normal number&quot; of kicks. What matters is a change from <em>her</em> baby's pattern. The advice is to call, not to drink cold water and lie down and hope, and certainly not to wait until morning.</p></blockquote>
-<p><em>Sources: ACOG &quot;Urgent Maternal Warning Signs&quot;; NHS pregnancy symptom guidance; RCOG reduced fetal movement guidance. Verified 2026-09-18. Confidence: high. <strong>This list is not exhaustive</strong> — the app should say so, and should always end with: if something feels wrong, call.</em></p>
-<hr></div>
+<p><em>Sources: <a href="https://utswmed.org/medblog/low-platelets-pregnancy/" target="_blank" rel="noopener">UT Southwestern — low platelets in pregnancy</a>; <a href="https://emedicine.medscape.com/article/272867-overview" target="_blank" rel="noopener">Medscape — thrombocytopenia in pregnancy</a>; <a href="https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/thrombocytopenia-pregnancy" target="_blank" rel="noopener">Frimley Health NHS — thrombocytopenia in pregnancy</a>. Verified 2026-09-29. Confidence: high.</em></p></div></details></div>
   <div class="prose subview" id="b-plan" hidden><p>Nothing here needs deciding before about 20 weeks, and most of it settles at 36. It is written down now so the thinking happens without pressure, and so the questions exist before anyone is in a room asking for an answer.</p>
 <h3>The thing most people get wrong</h3>
 <p><strong>This is usually not a free choice, and planning one does not guarantee it.</strong> A substantial minority of first-time mothers who plan a vaginal birth end up with a caesarean anyway — position, progress, fetal distress. Some findings decide it outright.</p>
@@ -1327,6 +1374,11 @@ $('#now-meta').textContent = now.daysToGo < 0
   ? Math.abs(now.daysToGo) + ' days past the due date'
   : 'Trimester ' + (now.weeks >= 28 ? 3 : now.weeks >= 14 ? 2 : 1);
 $('#now-count').textContent = now.daysToGo >= 0 ? now.daysToGo + ' days' : '\u2014';
+(() => {
+  const done = Math.min(Math.max(280 - now.daysToGo, 0), 280);
+  $('#now-bar').style.width = (done / 280 * 100).toFixed(1) + '%';
+  $('#now-day').textContent = 'Day ' + done + ' of 280';
+})();
 
 /* ---- the one live deadline --------------------------------------------- */
 /* This slot carries whatever is closest to running out. It counted down to the
@@ -2084,12 +2136,15 @@ function showDay(t) {
   }
 
   el.innerHTML =
-    '<div class="wtnow"><div class="wtnow-big">' + lb(wt.pre + lo) + ' – ' + lb(wt.pre + hi) + ' lb</div>' +
-    '<div class="wtnow-sub">' + one(wt.pre + lo) + ' – ' + one(wt.pre + hi) + ' kg &middot; week ' + w +
+    '<div class="hw"><div class="hw-big">' + lb(wt.pre + lo) + ' – ' + lb(wt.pre + hi) + ' lb</div>' +
+    '<div class="hw-sub">' + one(wt.pre + lo) + ' – ' + one(wt.pre + hi) + ' kg &middot; week ' + w +
     ' &middot; that is ' + one(lo) + '–' + one(hi) + 'kg gained so far</div>' +
-    '<div class="wtnow-rule">About a pound a week. Weigh in the morning, before breakfast.</div></div>' +
-    '<details class="wttable"><summary>Every week to the due date</summary>' +
-    '<table class="wtt"><thead><tr><th>Wk</th><th>Date</th><th>lb</th><th>kg</th></tr></thead><tbody>' +
+    '<div class="hw-bar"><span class="hw-bar-fill"></span>' +
+      '<span class="hw-bar-lo">' + lb(wt.pre + lo) + '</span>' +
+      '<span class="hw-bar-hi">' + lb(wt.pre + hi) + '</span></div>' +
+    '<div class="hw-rule">About a pound a week. Weigh in the morning, before breakfast.</div></div>' +
+    '<details class="hw-table"><summary>Every week to the due date</summary>' +
+    '<table class="hw-t"><thead><tr><th>Wk</th><th>Date</th><th>lb</th><th>kg</th></tr></thead><tbody>' +
     rows + '</tbody></table></details>';
 })();
 

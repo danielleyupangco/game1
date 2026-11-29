@@ -591,18 +591,18 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .card-h{font-family:var(--display);font-size:1.15rem;margin:0 0 .7rem;
   letter-spacing:-.01em;color:var(--fg)}
 
-.wtnow-big{font-family:var(--display);font-size:2.1rem;line-height:1.05;
+.hw-big{font-family:var(--display);font-size:2.1rem;line-height:1.05;
   letter-spacing:-.02em;color:var(--blush-deep)}
-.wtnow-sub{margin-top:.25rem;font-size:.93rem;color:var(--fg)}
-.wtnow-rule{margin-top:.55rem;font-size:.85rem;color:var(--fg-mute)}
-.wttable{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.6rem}
-.wttable summary{cursor:pointer;font-size:.88rem;color:var(--fg-mute)}
-.wtt{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.86rem}
-.wtt th{text-align:left;font-weight:700;color:var(--fg-mute);font-size:.72rem;
+.hw-sub{margin-top:.25rem;font-size:.93rem;color:var(--fg)}
+.hw-rule{margin-top:1.5rem;font-size:.85rem;color:var(--fg-mute)}
+.hw-table{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.6rem}
+.hw-table summary{cursor:pointer;font-size:.88rem;color:var(--fg-mute)}
+.hw-t{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.86rem}
+.hw-t th{text-align:left;font-weight:700;color:var(--fg-mute);font-size:.72rem;
   text-transform:uppercase;letter-spacing:.06em;padding:.3rem .4rem}
-.wtt td{padding:.32rem .4rem;border-top:1px solid var(--line)}
-.wtt tr.is-now{background:var(--blush)}
-.wtt tr.is-now td{font-weight:700;color:var(--blush-deep)}
+.hw-t td{padding:.32rem .4rem;border-top:1px solid var(--line)}
+.hw-t tr.is-now{background:var(--blush)}
+.hw-t tr.is-now td{font-weight:700;color:var(--blush-deep)}
 
 .pray h3{font-family:var(--display);font-size:1.05rem;margin:0 0 .5rem;
   color:var(--sage-deep);font-weight:500}
@@ -640,6 +640,50 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .chk-plain{margin:0 0 .5rem;font-size:.95rem;line-height:1.5;color:var(--fg)}
 .chk details summary{cursor:pointer;font-size:.82rem;color:var(--powder-deep)}
 .chk details[open] summary{margin-bottom:.5rem}
+
+/* ---- warmer, bigger, more colour --------------------------------------- */
+.hero{background:linear-gradient(145deg,#FDEFE4 0%,#F8DEE2 55%,#EFE2F0 100%);
+  border:0;border-radius:22px;padding:1.25rem 1.15rem 1.1rem;display:block;
+  box-shadow:0 10px 30px -18px rgba(140,79,79,.45)}
+.hero-top{display:block}
+.hero .hero-now{font-family:var(--display);font-size:2.35rem;line-height:1.02;
+  letter-spacing:-.025em;color:#6B3550}
+.hero .hero-meta{color:#8C4F6B;font-size:.92rem;margin-top:.15rem;opacity:.95}
+.hero-bar{margin:.95rem 0 .55rem;height:9px;border-radius:999px;
+  background:rgba(140,79,79,.16);overflow:hidden}
+.hero-bar span{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#E8A0A8,#C97B93 70%,#A86A8E);
+  transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hero-foot{display:flex;justify-content:space-between;align-items:baseline;
+  gap:.6rem;font-size:.86rem;color:#8C4F6B}
+.hero-foot b{font-size:1rem;color:#6B3550}
+
+.hw{display:block}
+.hw-bar{position:relative;display:block;width:100%;height:8px;border-radius:999px;margin:.75rem 0 .3rem;
+  background:linear-gradient(90deg,#F4D9D9,#CDE0D0 50%,#F4D9D9)}
+.hw-bar-fill{position:absolute;inset:0;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(74,74,74,.06)}
+.hw-bar-lo,.hw-bar-hi{position:absolute;top:11px;font-size:.72rem;color:var(--fg-mute)}
+.hw-bar-lo{left:0}
+.hw-bar-hi{right:0}
+
+.card{border-radius:20px}
+.card-h{font-size:1.2rem}
+.view-title{letter-spacing:-.02em}
+
+/* trimester colour, carried through the week grid */
+.rail .wk[data-tri="1"]{background:#FDF0E6;border-color:#F0D9C4}
+.rail .wk[data-tri="2"]{background:#EAF3EC;border-color:#CDE0D0}
+.rail .wk[data-tri="3"]{background:#EDF1F7;border-color:#CFE0EC}
+.rail .wk.is-now{background:#8C4F4F;border-color:#8C4F4F;color:#fff;
+  transform:scale(1.08);box-shadow:0 6px 14px -6px rgba(140,79,79,.6)}
+.rail .wk{transition:transform .15s ease, box-shadow .15s ease}
+.rail .wk:active{transform:scale(.94)}
+
+.moredetail{margin-top:1rem;border-top:1px solid var(--line);padding-top:.75rem}
+.moredetail summary{cursor:pointer;font-family:var(--display);font-size:1rem;
+  color:var(--powder-deep)}
+.moredetail[open] summary{margin-bottom:.6rem}
 </style>
 
 <header class="top">
@@ -660,13 +704,14 @@ ${TABS.map(([id, label], n) => `<button class="tab" role="tab" id="tab-${id}" da
 <main>
 <section class="view" id="view-home">
   <div class="hero">
-    <div>
+    <div class="hero-top">
       <div class="hero-now" id="now-week">&nbsp;</div>
       <div class="hero-meta" id="now-meta">&nbsp;</div>
     </div>
-    <div class="hero-right">
-      <div class="hero-count" id="now-count">&nbsp;</div>
-      <div class="hero-meta">until ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(EDD + 'T00:00:00Z'))}</div>
+    <div class="hero-bar"><span id="now-bar"></span></div>
+    <div class="hero-foot">
+      <span id="now-day">&nbsp;</span>
+      <span><b id="now-count">&nbsp;</b> until ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(EDD + 'T00:00:00Z'))}</span>
     </div>
   </div>
 
@@ -722,7 +767,12 @@ ${panel('birth', 'Birth', `
     <button class="subtab" role="tab" data-sub="b-plan" aria-selected="false">The plan</button>
     <button class="subtab" role="tab" data-sub="b-date" aria-selected="false">The date &amp; signs</button>
   </div>
-  <div class="prose subview" id="b-flags">${prose.redFlags}</div>
+  <div class="subview" id="b-flags">${(() => {
+    const [urgent, detail] = prose.redFlags.split('<h3>More on each of these</h3>');
+    return `<div class="prose">${urgent}</div>` + (detail
+      ? `<details class="moredetail"><summary>More on each of these</summary><div class="prose">${detail}</div></details>`
+      : '');
+  })()}</div>
   <div class="prose subview" id="b-plan" hidden>${prose.birthplan}</div>
   <div class="subview" id="b-date" hidden>
     <div id="bd-summary" class="bd-summary"></div>
@@ -808,6 +858,11 @@ $('#now-meta').textContent = now.daysToGo < 0
   ? Math.abs(now.daysToGo) + ' days past the due date'
   : 'Trimester ' + (now.weeks >= 28 ? 3 : now.weeks >= 14 ? 2 : 1);
 $('#now-count').textContent = now.daysToGo >= 0 ? now.daysToGo + ' days' : '\\u2014';
+(() => {
+  const done = Math.min(Math.max(280 - now.daysToGo, 0), 280);
+  $('#now-bar').style.width = (done / 280 * 100).toFixed(1) + '%';
+  $('#now-day').textContent = 'Day ' + done + ' of 280';
+})();
 
 /* ---- the one live deadline --------------------------------------------- */
 /* This slot carries whatever is closest to running out. It counted down to the
@@ -1565,12 +1620,15 @@ function showDay(t) {
   }
 
   el.innerHTML =
-    '<div class="wtnow"><div class="wtnow-big">' + lb(wt.pre + lo) + ' \u2013 ' + lb(wt.pre + hi) + ' lb</div>' +
-    '<div class="wtnow-sub">' + one(wt.pre + lo) + ' \u2013 ' + one(wt.pre + hi) + ' kg &middot; week ' + w +
+    '<div class="hw"><div class="hw-big">' + lb(wt.pre + lo) + ' \u2013 ' + lb(wt.pre + hi) + ' lb</div>' +
+    '<div class="hw-sub">' + one(wt.pre + lo) + ' \u2013 ' + one(wt.pre + hi) + ' kg &middot; week ' + w +
     ' &middot; that is ' + one(lo) + '\u2013' + one(hi) + 'kg gained so far</div>' +
-    '<div class="wtnow-rule">About a pound a week. Weigh in the morning, before breakfast.</div></div>' +
-    '<details class="wttable"><summary>Every week to the due date</summary>' +
-    '<table class="wtt"><thead><tr><th>Wk</th><th>Date</th><th>lb</th><th>kg</th></tr></thead><tbody>' +
+    '<div class="hw-bar"><span class="hw-bar-fill"></span>' +
+      '<span class="hw-bar-lo">' + lb(wt.pre + lo) + '</span>' +
+      '<span class="hw-bar-hi">' + lb(wt.pre + hi) + '</span></div>' +
+    '<div class="hw-rule">About a pound a week. Weigh in the morning, before breakfast.</div></div>' +
+    '<details class="hw-table"><summary>Every week to the due date</summary>' +
+    '<table class="hw-t"><thead><tr><th>Wk</th><th>Date</th><th>lb</th><th>kg</th></tr></thead><tbody>' +
     rows + '</tbody></table></details>';
 })();
 
