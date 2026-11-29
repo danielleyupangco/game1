@@ -684,6 +684,26 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .moredetail summary{cursor:pointer;font-family:var(--display);font-size:1rem;
   color:var(--powder-deep)}
 .moredetail[open] summary{margin-bottom:.6rem}
+
+.sizeart{display:flex;align-items:center;gap:1rem;padding:1rem .9rem;
+  background:linear-gradient(135deg,#FDF2E7,#F8E4E6);border-radius:16px;
+  margin:.1rem 0 .9rem}
+.sizeart svg{flex:none;display:block;overflow:visible}
+.sz{fill:#E3A08F}
+.sz .leaf{fill:#8FB39A}
+.sz .rib{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-linecap:round}
+.sz-seed,.sz-berry{fill:#C98B7A}
+.sz-plum{fill:#C2798C}
+.sz-lemon{fill:#E8B761}
+.sz-pear{fill:#A9BE7E}
+.sz-long{fill:#E9A95C}
+.sz-round{fill:#D98F7E}
+.sz-gourd{fill:#D98453}
+.sz-big{fill:#86A878}
+.sizeart-t{line-height:1.3}
+.sizeart-t b{display:block;font-family:var(--display);font-size:1.5rem;
+  color:#8C4F4F;letter-spacing:-.01em}
+.sizeart-t span{font-size:.82rem;color:var(--fg-mute)}
 </style>
 
 <header class="top">
@@ -922,6 +942,51 @@ const rails = $('#rails');
   rails.appendChild(wrap);
 });
 
+/* ---- size illustration -------------------------------------------------- */
+/* Lengths are the usual averages: crown-to-rump to week 20, crown-to-heel from
+   week 21, which is how the measurement is actually taken. The jump between
+   them is real, so the drawing scales on a gentle curve and the honest number
+   is printed beside it. */
+const SIZE_CM = {
+  4: 0.1, 5: 0.2, 6: 0.5, 7: 1.0, 8: 1.6, 9: 2.3, 10: 3.1, 11: 4.1, 12: 5.4,
+  13: 7.4, 14: 8.7, 15: 10.1, 16: 11.6, 17: 13.0, 18: 14.2, 19: 15.3, 20: 16.4,
+  21: 26.7, 22: 27.8, 23: 28.9, 24: 30.0, 25: 34.6, 26: 35.6, 27: 36.6,
+  28: 37.6, 29: 38.6, 30: 39.9, 31: 41.1, 32: 42.4, 33: 43.7, 34: 45.0,
+  35: 46.2, 36: 47.4, 37: 48.6, 38: 49.8, 39: 50.7, 40: 51.2,
+};
+
+const SHAPES = {
+  seed:   '<ellipse cx="50" cy="52" rx="16" ry="12" transform="rotate(-18 50 52)"/>',
+  berry:  '<circle cx="50" cy="56" r="26"/><path d="M50 30c2-9 8-13 15-14-1 8-6 13-15 14z" class="leaf"/>',
+  plum:   '<ellipse cx="50" cy="55" rx="28" ry="32"/><path d="M50 23c1-8 7-12 14-13-1 7-5 12-14 13z" class="leaf"/>',
+  lemon:  '<path d="M50 20c18 0 30 14 30 32S68 86 50 86 20 70 20 52 32 20 50 20z"/><path d="M50 16c3-6 9-8 14-8-2 6-7 9-14 8z" class="leaf"/>',
+  pear:   '<path d="M50 88c-16 0-26-12-26-24 0-10 7-15 10-22 3-6 4-14 16-14s13 8 16 14c3 7 10 12 10 22 0 12-10 24-26 24z"/><path d="M50 26c1-8 7-12 13-13-1 7-5 12-13 13z" class="leaf"/>',
+  long:   '<path d="M38 18c14 0 26 16 28 38 2 20-4 32-14 32S32 74 30 52C28 32 28 18 38 18z" transform="rotate(12 50 52)"/>',
+  round:  '<circle cx="50" cy="53" r="33"/><path d="M50 18c2-9 8-13 15-14-1 8-6 13-15 14z" class="leaf"/>',
+  gourd:  '<path d="M50 90c-18 0-28-13-28-26 0-12 8-17 11-26 3-8 3-18 17-18s14 10 17 18c3 9 11 14 11 26 0 13-10 26-28 26z"/><path d="M50 20c1-8 7-12 13-13-1 7-5 12-13 13z" class="leaf"/>',
+  big:    '<circle cx="50" cy="54" r="36"/><path d="M26 42c14-7 34-7 48 0" class="rib"/><path d="M24 56c16-6 36-6 52 0" class="rib"/>',
+};
+
+const shapeFor = (w) =>
+  w <= 6 ? 'seed' : w <= 9 ? 'berry' : w <= 13 ? 'plum' : w <= 16 ? 'lemon'
+  : w <= 18 ? 'pear' : w <= 21 ? 'long' : w <= 27 ? 'round'
+  : w <= 38 ? 'gourd' : 'big';
+
+function sizeArt(w) {
+  const cm = SIZE_CM[w] || 0;
+  // A cube root keeps a poppy seed visible and a pumpkin on the page.
+  const span = Math.max(0.18, Math.min(1, Math.cbrt(cm / 51.2)));
+  const px = Math.round(34 + span * 86);
+  const how = w <= 20 ? 'head to bottom' : 'head to heel';
+  const inch = (cm / 2.54).toFixed(cm < 2.5 ? 2 : 1);
+  return '<div class="sizeart">' +
+    '<svg viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true" class="sz sz-' + shapeFor(w) + '">' +
+      SHAPES[shapeFor(w)] +
+    '</svg>' +
+    '<div class="sizeart-t"><b>' + (cm < 1 ? cm.toFixed(1) : cm.toFixed(cm < 10 ? 1 : 0)) + ' cm</b>' +
+    '<span>' + inch + ' in &middot; ' + how + '</span></div></div>';
+}
+
 function showWeek(n) {
   const w = DATA.weeks.find(x => x.week === n);
   if (!w) return;
@@ -938,7 +1003,7 @@ function showWeek(n) {
       '<h3>Week ' + w.week + '</h3>' +
       '<span class="chip t' + w.trimester + '">Trimester ' + w.trimester + '</span>' +
       '<span class="size">roughly the size of ' + w.size + '</span>' +
-    '</div><dl class="fields">' +
+    '</div>' + sizeArt(w.week) + '<dl class="fields">' +
       field('Baby', w.baby) + field('You', w.you) + field('Tests', w.tests) +
       field('Nutrition', w.nutrition) + field('Stretch', w.stretch) + field('Filipino life', w.filipino) +
     '</dl></div>' + feasts;
