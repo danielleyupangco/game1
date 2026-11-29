@@ -102,7 +102,7 @@ routinely, and a drug name is not a thing to guess at.
 
 | What | Dose | For | Confidence |
 | --- | --- | --- | --- |
-| **Levothyroxine (TFOUR)** | **50mcg daily, empty stomach** | The TSH of 5.13 | **High** — prescription in hand, Dr. Ang-Golangco, 31 Oct. **Keep 4 hours clear of the prenatal** |
+| **Levothyroxine (TFOUR)** | Prescribed 50mcg daily; **actually taken 3× a week** (~21mcg/day equivalent) | The TSH of 5.13 | **High** — prescription in hand, Dr. Ang-Golangco, 31 Oct. **The prescriber has not been told the real schedule.** Keep 4 hours clear of the prenatal |
 | **Dydrogesterone** | As prescribed, until 12 weeks | Progesterone support across the luteoplacental shift | **High** — a standard, well-established choice in early pregnancy |
 | **Folic acid** | 400–600mcg daily, six more weeks | Neural tube; the tube closes around week 6 | High |
 | **Prenatal vitamin** | Daily — switching to a smaller tablet | Iron, vitamin D, iodine, B12 | **Prescribed 2 Oct and not currently being taken** — see the action list |
@@ -163,12 +163,14 @@ to-do that does not happen.
       over-treatment.
 - [x] **~~Repeat TSH.~~ Done 27 November — 2.400, normal**, down from 5.13.
       Below both the 4.0 limit and the 2.5 target.
-- [ ] **Tell Dr. Ang-Golangco whether the tablet has actually been taken since
-      1 November.** **This is now the only open thyroid question.** She will
-      read 2.400 as a treated number unless told otherwise — and if it was
-      stopped, that same number means the thyroid corrected itself and the
-      tablet was probably never needed. Two very different conclusions from one
-      result, and only one person can say which.
+- [ ] **Tell Dr. Ang-Golangco the tablet is taken 3× a week, not daily.** One
+      sentence at the next consult. **She is reading 2.400 as a 50mcg-daily
+      number**, and it is really a ~21mcg/day one — 43% of what she prescribed.
+      **The risk is over-replacement, not under:** if the schedule were
+      "corrected" to daily, intake rises 2.3-fold and a TSH already at 2.400
+      could drop below range. She may formalise it as 25mcg daily, or leave it
+      — but only with the real figure. **Change nothing unilaterally either
+      way**, and keep the same three days so the next TSH is interpretable.
 - [ ] **Next thyroid bloods: the week after Christmas**, before midgestation on
       2 January. Then at least once around 30 weeks (13 March). **Note the draw
       was at 14w6d, the tail of the hCG dip** — TSH tends to climb as hCG falls,
@@ -324,21 +326,58 @@ sitting mid-range rather than scraping in.
 Too much levothyroxine pushes free T4 up and TSH down. Neither happened. The
 picture is of a thyroid doing exactly what it should.
 
-### The one thing that decides what this means
+### Answered: the tablet is being taken three times a week
 
-**Whether the tablet has been taken since 1 November.** The handbook does not
-know, and the number reads completely differently either way.
+**Dani confirmed on 29 November that TFOUR is taken 3× a week, not daily.** That
+reframes the 2.400 rather than undermining it, and the arithmetic is worth
+seeing:
 
-| If | Then |
+| | |
 | --- | --- |
-| **Taken as prescribed** | **50mcg is the right dose.** It did the whole job in four weeks, with no overshoot. Nothing to change. |
-| **Stopped, as considered on 9 November** | **The thyroid normalised on its own**, which means the tablet was very likely never needed — and the reasoning that the 5.13 was transient strain was right. |
+| Prescribed | 50mcg × 7 = **350 mcg/week** |
+| Actually taken | 50mcg × 3 = **150 mcg/week** |
+| Proportion | **43% of the prescribed dose** |
+| Average daily equivalent | **~21 mcg/day** — just under a 25mcg-daily dose, the lowest standard strength |
 
-**This is the only open question left on the thyroid, and only Dani can answer
-it.** Dr. Ang-Golangco needs the answer too, because she will read 2.40 as a
-treated number unless told otherwise.
+**So the headline is this: the TSH came down from 5.13 to 2.400 on about
+two-fifths of the prescribed dose.** That is genuinely informative. It says the
+gland needed a nudge rather than replacement — which fits the negative
+antibodies, the normal ultrasound, and the possibility that much of the
+correction was the pregnancy's own hCG effect.
 
-### Anti-TPO negative — the question that has been open since September
+**Three times a week is not pharmacologically reckless.** Levothyroxine has a
+**half-life of about seven days**, which is long enough that intermittent dosing
+smooths out rather than spiking. Once-weekly regimens are a recognised option
+for people who struggle with daily tablets — ATA patient guidance says so
+explicitly — and a meta-analysis of weekly versus daily found TSH ran only
+**1.2–1.8 mIU/L higher on weekly dosing, still inside the normal range**. Three
+times a week sits between the two and is steadier than either extreme.
+
+#### The one real risk, and it is not the one you would guess
+
+**It is not that the dose is too low. It is that nobody else knows what the
+dose actually is.**
+
+**Dr. Ang-Golangco will read 2.400 as a 50mcg-daily number**, because that is
+what she prescribed. From there:
+
+- If she judges the dose correct and continues it, **she is right about the
+  number and wrong about the dose producing it.**
+- **If the schedule were "corrected" to daily, intake would rise 2.3-fold**, and
+  a TSH already at 2.400 could fall below range. Over-replacement is the
+  realistic failure mode here, not under.
+
+**So nothing should change unilaterally in either direction.** The fix is one
+sentence at the next consult: *"I've been taking it three times a week, not
+daily."* She may formalise it as 25mcg daily, which is close to the real
+intake, or leave it alone — but she can only choose with the true figure.
+
+**Two practical notes.** Keep the same three days each week, so the next TSH
+means something. And **do not assume this regimen keeps working**: thyroid
+demand rises 25–50% across a pregnancy, so a dose that holds at 15 weeks may
+not at 28. That is what the repeat bloods are for.
+
+### Anti-TPO negative### Anti-TPO negative — the question that has been open since September
 
 **This is the result that has been chased since the 18 September panel, and it
 came back negative.**
