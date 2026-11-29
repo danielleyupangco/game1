@@ -3316,8 +3316,15 @@ end.** Properly, 0.8 – 1.1lb; a pound is near enough to hold in your head.
 
 #### How to actually use it
 
-- **Weigh the same way every time.** Morning, after the loo, before breakfast,
-  same scale, same clothes. Day-to-day noise is easily 2lb.
+- **These are morning weights.** After the loo, before breakfast, minimal
+  clothes. **You are typically 2–4lb heavier at night** — food and fluid still
+  in transit — and that swing is larger than a month of pregnancy gain at a
+  pound a week. An evening 117 is probably a morning 114. **Pick morning and
+  never move**: the band is only 4lb wide, so the time of day alone can walk you
+  from one end of it to the other.
+- **Clinic weights are a separate series.** Taken at whatever hour the
+  appointment falls, fully dressed, so usually **1–3lb higher**. Compare clinic
+  readings to previous clinic readings, never to the ones from home.
 - **Read the trend over three or four weeks, never a single reading.**
 - **The range is wide on purpose.** At 20 weeks it spans 118 – 123lb, a 5lb
   window. Anywhere inside is the target; the middle is not better than the edge.
