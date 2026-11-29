@@ -44,6 +44,17 @@ const image = (name) =>
 const SCAN_SAC = image('scan-2026-09-18-sac.jpg');
 const SCAN_FILMS = image('scan-2026-09-18-films.jpg');
 
+/* The scan pictures, newest first. Monitor photos are cropped to the scan
+   itself, which drops the patient banner as well as the room around it. */
+const SCANS = [
+  ['scan-2026-11-27-profile.jpg', '27 November', '14w6d', 'Lying curled, head to the left. The anatomy scan — all twelve checks normal.'],
+  ['scan-2026-11-27-monitor.jpg', '27 November', '14w6d', 'The same visit, from the screen in the room.'],
+  ['scan-2026-11-27-films.jpg', '27 November', '14w6d', 'All six films from that morning, including the heartbeat trace at 158.'],
+  ['scan-2026-10-30.jpg', '30 October', '10w6d', 'Four weeks earlier, and about the size of a lime. Heart rate 163.'],
+  ['scan-2026-09-18-sac.jpg', '18 September', '4w6d', 'The very first picture — the sac, 6.1mm across, with the yolk sac inside it.'],
+  ['scan-2026-09-18-films.jpg', '18 September', '4w6d', 'The full set from that first morning.'],
+].map(([f, when, ga, cap]) => ({ src: image(f), when, ga, cap }));
+
 /** Attach each feast to the week it falls in, so the week view can show it. */
 const feastsByWeek = new Map();
 for (const entry of calendar) {
@@ -614,6 +625,21 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
   border-radius:999px;padding:.08rem .45rem}
 .buywhy{margin:.1rem 0 .65rem;font-size:.85rem;color:var(--fg-mute);
   padding-left:2rem}
+
+.gallery{display:grid;gap:.9rem}
+.shot{margin:0}
+.shot img{width:100%;border-radius:12px;display:block;background:#2b2b2b}
+.shot figcaption{margin-top:.4rem;font-size:.84rem;color:var(--fg-mute)}
+.shot figcaption b{color:var(--fg)}
+.shot figcaption span{display:block;margin-top:.15rem}
+.chklist{display:grid;gap:.2rem}
+.chk{padding:.8rem 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0;padding-top:0}
+.chk h3{font-family:var(--display);font-size:1rem;font-weight:500;margin:0 0 .3rem;
+  color:var(--fg);line-height:1.3}
+.chk-plain{margin:0 0 .5rem;font-size:.95rem;line-height:1.5;color:var(--fg)}
+.chk details summary{cursor:pointer;font-size:.82rem;color:var(--powder-deep)}
+.chk details[open] summary{margin-bottom:.5rem}
 </style>
 
 <header class="top">
@@ -707,13 +733,35 @@ ${panel('birth', 'Birth', `
   </div>`)}
 
 ${panel('results', 'Results', `
-  <div class="prose"><h3 class="card-h">Medications</h3>${prose.meds}</div>
-  <section class="vitals" aria-labelledby="vitals-h">
-    <div class="vitals-h"><h3 id="vitals-h">Vitals</h3><span id="vitals-count"></span></div>
-    <div id="vitals-list"></div>
+  <section class="card">
+    <h2 class="card-h">The pictures</h2>
+    <div class="gallery">${SCANS.map((s) => `
+      <figure class="shot">
+        <img src="${s.src}" alt="Ultrasound, ${s.when} 2026, ${s.ga}." loading="lazy">
+        <figcaption><b>${s.when}</b> &middot; ${s.ga}<span>${s.cap}</span></figcaption>
+      </figure>`).join('')}</div>
   </section>
-  <div class="prose">${checkups.map((c) => `<h3>${c.heading}</h3>${c.html}`).join('')}</div>`,
-  `<p class="lede">Every appointment and result, newest first.</p>`)}
+
+  <section class="card">
+    <h2 class="card-h">Every visit</h2>
+    <div class="chklist">${checkups.map((c) => `
+      <article class="chk">
+        <h3>${c.heading}</h3>
+        ${c.plain ? `<p class="chk-plain">${c.plain}</p>` : ''}
+        <details><summary>All the detail</summary><div class="prose">${c.html}</div></details>
+      </article>`).join('')}</div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-h">What you are taking</h2>
+    <div class="prose">${prose.meds}</div>
+  </section>
+
+  <section class="vitals card" aria-labelledby="vitals-h">
+    <div class="vitals-h"><h2 id="vitals-h" class="card-h">Every number</h2><span id="vitals-count"></span></div>
+    <div id="vitals-list"></div>
+  </section>`,
+  `<p class="lede">Newest first. One line each &mdash; open any of them for the whole story.</p>`)}
 
 <footer>
   <p>General information, not medical advice &mdash; Dra. Villafria&rsquo;s guidance comes first, and in an emergency go to the Makati Med ER.</p>

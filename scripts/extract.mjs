@@ -51,9 +51,15 @@ export function extractCheckups() {
     // "4-5 September 2026". Anything else is the template block at the end.
     const dated = /^\d{4}-\d{2}-\d{2}|^\d{1,2}(\s*[–-]\s*\d{1,2})?\s+\w+\s+\d{4}/.test(heading);
     if (!dated) continue;
+    // Each entry carries a one-line plain-English summary so the app can lead
+    // with that and keep the full write-up behind a tap.
+    const rest = part.slice(newline + 1).trim();
+    const plainMatch = /^\*\*Plain:\*\*\s*([\s\S]*?)(?:\n\n|$)/m.exec(rest);
+    const body = plainMatch ? rest.replace(plainMatch[0], '').trim() : rest;
     entries.push({
       heading: inline(heading),
-      html: mdToHtml(part.slice(newline + 1).trim()),
+      plain: plainMatch ? inline(plainMatch[1].replace(/\n/g, ' ').trim()) : '',
+      html: mdToHtml(body),
     });
   }
 

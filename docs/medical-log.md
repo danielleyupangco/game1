@@ -302,6 +302,8 @@ of the list above.
 
 ## 27 November 2026 — Thyroid bloods · 14w6d · **TSH normal, and TPO negative**
 
+**Plain:** Your thyroid is now normal, and the antibody test was negative — so this is probably temporary and the tablet can most likely stop after the birth.
+
 **Makati Medical Center, Pathology.** Ordered by **Dr. Nerissa Ang-Golangco**,
 drawn 10:18, released 12:05. Same morning as both ultrasounds. **26 days after
 starting the tablet — effectively the four-week recheck ATA asks for.**
@@ -426,6 +428,8 @@ week after, and before **midgestation on 2 January**. Then at least once around
 
 ## 27 November 2026 — Thyroid ultrasound · 14w6d · **completely normal**
 
+**Plain:** Your thyroid looks completely normal. No lumps, nothing to follow up.
+
 **Makati Medical Center, Radiology.** Neck with colour Doppler. Referred by
 **Dr. Nerissa Ang-Golangco**; read by **Dr. Carmencita Verayo**. Same day as the
 anatomy scan.
@@ -503,6 +507,8 @@ visit and nothing more.
 ---
 
 ## 27 November 2026 — Anatomy survey · 14w6d · **the due date is settled, and everything is normal**
+
+**Plain:** All twelve things they checked were normal, and the due date is now settled at 22 May on the clinic’s own chart.
 
 **Makati Medical Center**, Maternal & Fetal Medicine. Attending **Dra. Ma. Fe
 Villafria**, scanned by **Dr. Joanne De Grano-Marave**, FPOGS, FPSUOG. G1 P0.
@@ -644,6 +650,8 @@ the rate peaks around 9–10 weeks and declines from there to about 140 at term.
 
 ## 11 November 2026 — NIPT result · drawn at 11w0d · **everything low risk**
 
+**Plain:** The blood screen came back low risk on everything, on a very good sample.
+
 **Cordlife / EDGC (Eone-Diagnomics Genome Center)**, Incheon. Drawn **31 October**,
 received 5 November, reported **11 November**. Requesting physician: Dra. Villafria.
 Singleton. *The report also states fetal sex. It is deliberately not recorded
@@ -756,6 +764,8 @@ outside records**, which is a second reason to settle it.
 ---
 
 ## 31 October 2026 — Endocrinology · 11w0d · **levothyroxine started**
+
+**Plain:** Started a small thyroid tablet because one thyroid number was high in September.
 
 **Dr. Nerissa Ang-Golangco, MD**, Internal Medicine – Endocrinology, Makati
 Medical Center Online Clinic. (The 2 October transcript recorded the referral as
@@ -914,6 +924,8 @@ held up.
 ---
 
 ## 30 October 2026 — Second scan · 10w6d · **and a dating conflict**
+
+**Plain:** Baby growing well, heart rate 163. This scan suggested a due date eight days earlier, which was not adopted.
 
 **Makati Medical Center**, Section of Maternal & Fetal Medicine. Attending:
 **Dr. Maria Fe P. Villafria**. Scanned by **Dr. Joanne De Grano-Marave**, FPOGS,
@@ -1106,6 +1118,8 @@ overlapping windows, and declining one is not declining the other.
 
 ## 2 October 2026 — Consultation with Dra. Villafria · 6w6d
 
+**Plain:** First full consultation. Progesterone prescribed, due date settled, the bleed had gone.
+
 From notes taken at the visit. **These were captured by an automatic
 note-taker, so names and numbers in them are treated as drafts until checked
 against the paperwork** — three items below did not survive that check.
@@ -1200,6 +1214,8 @@ December.** The calendar and the travel section now carry those dates.*
 
 ## 2 October 2026 — Follow-up scan · 6w6d · **heartbeat**
 
+**Plain:** The heartbeat was seen for the first time — 128 beats a minute.
+
 **Makati Medical Center**, Section of Maternal & Fetal Medicine and OB-GYN
 Ultrasound. Attending: **Dr. Maria Fe P. Villafria**. Scanned by **Dr. Sharon
 Leah R. Enghog**, FPOGS, FPSUOG. First trimester ultrasound, outpatient.
@@ -1272,6 +1288,8 @@ weeks. **Uterus noticeably larger** than three weeks ago — 70.8mm against
 ---
 
 ## 18 September 2026 — First OB scan · 4w6d
+
+**Plain:** First scan. Too early to see the baby, but the sac was in the right place. A small bleed was found, which later cleared.
 
 **Makati Medical Center**, Department of Obstetrics and Gynecology, Section of
 Maternal & Fetal Medicine and OB-GYN Ultrasound.
@@ -1449,6 +1467,8 @@ activity and crown-rump length.
 
 ## 18 September 2026 — Thyroid, fasting glucose and vitamin D · 4w6d
 
+**Plain:** One thyroid number came back high. Blood sugar was normal and vitamin D was just under the line.
+
 **Lab 26596449, page 2.** Same report as the hepatitis and rubella serology,
 same draw, released 18 September 12:02. Page 1 was the only page seen until
 29 September.
@@ -1528,6 +1548,8 @@ new.
 
 ## 18 September 2026 — Complete blood count · 4w6d
 
+**Plain:** Blood count normal. Not anaemic, and the clotting cells are fine — so the easy bruising is not a clotting problem.
+
 **Lab 26596440**, Hematology. Ordered 4 September, released 18 September
 10:48. Retrieved from the Makati Med portal on 29 September, eleven days after
 it was released and after three separate questions had been blocked on it.
@@ -1592,6 +1614,8 @@ sentence to Dra. Villafria for completeness, not worth thinking about.
 ---
 
 ## 18 September 2026 — Booking bloods, serology and urinalysis · 4w6d
+
+**Plain:** Every infection screen was clear, and you are immune to rubella and hepatitis B.
 
 **Makati Medical Center**, Department of Pathology and Laboratories. Ordered
 4 September 2026 by Dr. Marinette Tuason Sto. Domingo; collected and released
@@ -1740,6 +1764,8 @@ Repeat scan, 28 Sept – 5 Oct. Chase the CBC and blood type.
 
 ## 4–5 September 2026 — Pap smear · pre-pregnancy work-up
 
+**Plain:** Pap smear normal.
+
 **Makati Medical Center**, Lab CF2608270. Cytology, conventional processing.
 Requesting clinician: Dr. Marinette Tuason Sto. Domingo. Reported by
 Dr. Alejandro E. Arevalo, MD, FPSP.
@@ -1770,6 +1796,8 @@ dating calculation rests on.
 ---
 
 ## 4 September 2026 — What was ordered, and what came back
+
+**Plain:** A record of which tests were asked for and which ones actually came back.
 
 The request form, signed by **Dr. Marinette Tuason-Sto. Domingo** (Lic. 88082)
 and addressed to the Makati Med laboratory, ordered **twelve** tests. **All
