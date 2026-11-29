@@ -1694,6 +1694,68 @@ Shorter holds, wider base, more support. Everything can be done holding a chair.
 | Seated figure-four | 30s each | |
 | Breathing for labour | 2 min | Four in, eight out. This is the pattern for early labour. |
 
+### Twenty workouts to follow
+
+**The routines above need no internet and no equipment.** These are for when you
+want someone counting you through it.
+
+> **Read this before clicking.** These were gathered from search on
+> **29 November 2026**. **The app's build environment blocks every one of these
+> sites, so none could be opened and checked from here** — the descriptions come
+> from search listings, not from reading the pages. Expect some to have moved,
+> and expect some to want payment. **Where a link disappoints, the written
+> routines above are the fallback that always works.**
+
+#### Structured plans, free, one per trimester
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Darebee Prenatal 1](https://darebee.com/plans/prenatal-first-trimester.html) | Weeks 1–12 | 3 active days a week, 4 rest |
+| [Darebee Prenatal 2](https://darebee.com/plans/prenatal-second-trimester.html) | **Weeks 13–26 — yours now** | Low-impact cardio, stretching, full body, yoga. 4 active days |
+| [Darebee Prenatal 3](https://darebee.com/plans/prenatal-third-trimester.html) | Weeks 27–40 | Gentle movement and mobility. 3 active days |
+| [Darebee prenatal collection](https://darebee.com/collections/prenatal-workouts.html) | All | Sorted by focus, mobility, breathwork, low-impact cardio |
+
+#### Yoga
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Yoga with Adriene — Prenatal](https://do.yogawithadriene.com/prenatal-yoga) | All three | Six videos, one practice per trimester. **Paid** |
+| [Ekhart — pregnancy yoga programme](https://www.ekhartyoga.com/programs/129/pregnancy-yoga-program) | All three | Full programme. Subscription |
+| [Ekhart — first trimester playlist](https://ekhartyoga.com/playlists/44172/pregnancy-yoga-first-trimester) | 1st | Playlist, sorted by trimester |
+| [YogaWorks prenatal](https://app.yogaworks.com/prenatal) | All three | 30-min 1st, 45-min 2nd, 30-min 3rd. Listed as free |
+| [Happiest Baby — free prenatal yoga roundup](https://www.happiestbaby.com/blogs/pregnancy/prenatal-yoga-videos) | All three | Collects free videos by trimester, plus sleep and back pain |
+
+#### Strength and low-impact cardio
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [NourishMoveLove — 10 best prenatal workouts](https://www.nourishmovelove.com/10-best-prenatal-pregnancy-workouts/) | All three | The most-cited free set |
+| [NourishMoveLove — low-impact cardio](https://www.nourishmovelove.com/bodyweight-workout-low-impact-cardio/) | All three | 15 min, bodyweight, no jumping |
+| [Happiest Baby — pregnancy workouts](https://www.happiestbaby.com/blogs/pregnancy/pregnancy-workouts) | All three | Includes a short Bollywood-style dance routine |
+| [PureWow — 30-minute any-trimester workout](https://www.purewow.com/wellness/pregnancy-workouts) | All three | One session, no equipment |
+
+#### Modifications, Pilates, and what to change as you grow
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [Fitness Blender — modifications by trimester](https://fitnessblender.com/wellness-videos/pregnancy-exercise-modifications-by-trimester-workout-safely-and-effectively-while-pregnant) | All three | How to adapt a normal workout rather than replace it |
+| [Nuffield Health — Back and Bumps](https://www.nuffieldhealth.com/fitback-and-bumps) | All three | Guided, clinician-built |
+| [Marie Claire — pregnancy Pilates roundup](https://www.marieclaire.co.uk/life/health-fitness/best-pregnancy-pilates-youtube-workouts) | All three | Free Pilates, sorted by trimester |
+| [The Every Mom — best pregnancy workouts](https://theeverymom.com/best-pregnancy-workouts-on-youtube/) | All three | Roundup of free video channels |
+| [Hinge Health — second trimester movement](https://www.hingehealth.com/gb/en/resources/articles/second-trimester-exercise/) | **2nd — yours** | What changes now, and why |
+
+#### The boring ones that matter most
+
+| Workout | Stage | |
+| --- | --- | --- |
+| [NHS — exercise in pregnancy](https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-exercise/) | All three | The baseline guidance. Free, no sign-up |
+| [Tommy's — pelvic floor exercises](https://www.tommys.org/pregnancy-information/im-pregnant/exercise-pregnancy/pelvic-floor-exercises) | **All three, daily** | **The single highest-value exercise in pregnancy**, and the one most skipped. A caesarean does not spare the pelvic floor |
+| [NourishMoveLove — second trimester plan](https://www.nourishmovelove.com/web-stories/second-trimester-workout-plan/) | **2nd — yours** | A week's structure rather than one session |
+
+**If you only do one thing from this page, do the pelvic floor exercises.** Ten
+slow holds and ten quick squeezes, three to five times a day. They take two
+minutes, they need no kit, and they are the ones with the clearest payoff.
+
 ### The November walk
 
 Dani is walking a marathon event in November 2026. Across that month she moves
@@ -2353,9 +2415,8 @@ people who love them.
 
 ## 12. Red flags
 
-Seeds `red_flags`. **Reachable in one tap from every screen.** Calm layout, no
-alarming imagery, and the call buttons use only the numbers saved in Settings —
-**the app never supplies a phone number it was not given.**
+**If something feels wrong, call. Nothing below is a reason to wait and see
+whether it passes.**
 
 ### Cramping: the normal kind, and the kind that is not
 

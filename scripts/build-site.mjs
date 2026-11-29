@@ -112,7 +112,7 @@ const budget = extractBudget();
 const buy = extractBuyList();
 const checkin = extractCheckin();
 
-const data = JSON.stringify({ edd: EDD, weeks: weekData, foods, caffeine, calendar, vitals, budget, delivery: DELIVERY, buy, checkin })
+const data = JSON.stringify({ edd: EDD, weeks: weekData, calendar, vitals, delivery: DELIVERY, buy })
   .replace(/</g, '\\u003c');
 
 const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true" class="mark">
@@ -127,21 +127,12 @@ ${Array.from({ length: 8 }, (_, i) => {
 </g><circle cx="24" cy="26" r="4" fill="var(--butter)" stroke="var(--blush-deep)" stroke-width="1.5"/></svg>`;
 
 const TABS = [
-  ['weeks', 'Weeks'],
-  ['checkin', 'Check in'],
-  ['food', 'Food'],
+  ['home', 'Home'],
   ['move', 'Move'],
-  ['sleep', 'Sleep'],
-  ['weight', 'Weight'],
-  ['travel', 'Travel'],
-  ['money', 'Money'],
-  ['runup', 'Run-up'],
   ['buy', 'Buy'],
-  ['prayers', 'Prayers'],
   ['nico', 'Nico'],
-  ['checkups', 'Check-ups'],
   ['birth', 'Birth'],
-  ['calendar', 'Calendar'],
+  ['results', 'Results'],
 ];
 
 const panel = (id, title, body, extra = '') =>
@@ -582,6 +573,47 @@ details.films img{display:block;width:100%;height:auto;margin-top:.8rem;border-r
 
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;color:var(--fg-mute);font-size:.84rem;max-width:68ch}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- rebuilt UI: home cards, weight, prayer, buy phases ---------------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:1rem 1rem 1.1rem;margin:1rem 0;box-shadow:var(--shadow)}
+.card-h{font-family:var(--display);font-size:1.15rem;margin:0 0 .7rem;
+  letter-spacing:-.01em;color:var(--fg)}
+
+.wtnow-big{font-family:var(--display);font-size:2.1rem;line-height:1.05;
+  letter-spacing:-.02em;color:var(--blush-deep)}
+.wtnow-sub{margin-top:.25rem;font-size:.93rem;color:var(--fg)}
+.wtnow-rule{margin-top:.55rem;font-size:.85rem;color:var(--fg-mute)}
+.wttable{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.6rem}
+.wttable summary{cursor:pointer;font-size:.88rem;color:var(--fg-mute)}
+.wtt{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.86rem}
+.wtt th{text-align:left;font-weight:700;color:var(--fg-mute);font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.06em;padding:.3rem .4rem}
+.wtt td{padding:.32rem .4rem;border-top:1px solid var(--line)}
+.wtt tr.is-now{background:var(--blush)}
+.wtt tr.is-now td{font-weight:700;color:var(--blush-deep)}
+
+.pray h3{font-family:var(--display);font-size:1.05rem;margin:0 0 .5rem;
+  color:var(--sage-deep);font-weight:500}
+.pray .prose p{margin:.4rem 0}
+.praymeta{margin-top:.7rem;font-size:.8rem;color:var(--fg-mute)}
+.macarthur{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}
+.macarthur summary{cursor:pointer;font-family:var(--display);font-size:.95rem;
+  color:var(--powder-deep)}
+.mac p{margin:.55rem 0;font-size:.92rem;line-height:1.6}
+.mac p:first-child{margin-top:.7rem}
+
+.buyphase{margin:1.4rem 0 0}
+.buyphase-h{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  font-family:var(--display);font-size:1.02rem;font-weight:500;margin:0 0 .25rem;
+  color:var(--fg)}
+.buyn{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;
+  border-radius:50%;background:var(--blush-deep);color:#fff;font-size:.78rem;
+  font-weight:700;flex:none}
+.buyct{font-size:.72rem;color:var(--fg-mute);border:1px solid var(--line);
+  border-radius:999px;padding:.08rem .45rem}
+.buywhy{margin:.1rem 0 .65rem;font-size:.85rem;color:var(--fg-mute);
+  padding-left:2rem}
 </style>
 
 <header class="top">
@@ -600,7 +632,7 @@ ${TABS.map(([id, label], n) => `<button class="tab" role="tab" id="tab-${id}" da
 </div></nav>
 
 <main>
-<section class="view" id="view-weeks">
+<section class="view" id="view-home">
   <div class="hero">
     <div>
       <div class="hero-now" id="now-week">&nbsp;</div>
@@ -611,189 +643,80 @@ ${TABS.map(([id, label], n) => `<button class="tab" role="tab" id="tab-${id}" da
       <div class="hero-meta">until ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(EDD + 'T00:00:00Z'))}</div>
     </div>
   </div>
-  <section class="actions" aria-labelledby="actions-h">
-    <div class="actions-h">
-      <h2 id="actions-h">What needs doing</h2>
-      <span class="deadline" id="scan-deadline"></span>
-    </div>
-    <div class="prose actions-body">${prose.actions}</div>
-    <div id="stage-prompt"></div>
+
+  <section class="card" aria-labelledby="wt-h">
+    <h2 id="wt-h" class="card-h">Weight this week</h2>
+    <div id="home-weight"></div>
   </section>
 
-  <div id="rails"></div>
-  <div id="weekcard"></div>
+  <section class="card" aria-labelledby="cal-h">
+    <h2 id="cal-h" class="card-h">The pregnancy, week by week</h2>
+    <div id="rails"></div>
+    <div id="weekcard"></div>
+  </section>
+
+  <section class="card" aria-labelledby="pray-h">
+    <h2 id="pray-h" class="card-h">Prayer for today</h2>
+    <div id="prayer-today"></div>
+    <details class="macarthur" open>
+      <summary>Build Me A Son &mdash; General Douglas MacArthur</summary>
+      <div class="prose mac">
+        <p>Build me a son, O Lord, who will be strong enough to know when he is weak, and brave enough to face himself when he is afraid; one who will be proud and unbending in honest defeat, and humble and gentle in victory.</p>
+        <p>Build me a son whose wishes will not take the place of deeds; a son who will know Thee&mdash;and that to know himself is the foundation-stone of knowledge.</p>
+        <p>Lead him, I pray, not in the path of ease and comfort, but under the stress and spur of difficulties and challenge. Here let him learn to stand up in the storm; here let him learn compassion for those who fail.</p>
+        <p>Build me a son whose heart will be clean, whose goal will be high, a son who will master himself before he seeks to master other men, one who will reach into the future, yet never forget the past.</p>
+        <p>And after all these things are his, give him, I pray, enough of a sense of humor, so that he may always be serious, yet never take himself too seriously. Give him humility, so that he may always remember the simplicity of true greatness, the open mind of true wisdom, and the meekness of true strength.</p>
+      </div>
+    </details>
+  </section>
+
   <p class="installtip">On iPhone: <b>Share &rarr; Add to Home Screen</b> puts this one tap away, and the week updates itself each morning.</p>
 </section>
 
-${panel('checkin', 'Check in', `<div id="ci"></div>`,
-  `<p class="lede">Tick whatever is true. Nothing is scored, and anything you leave blank is taken as <em>not happening</em>.</p>`)}
-
-${panel('food', 'Food', `<div id="fc"></div>
-
-  <details class="fold" id="fold-list">
-    <summary><b>Browse all 131</b> &mdash; the sourced list the checker reads first</summary>
-    <div class="tools">
-      <input type="search" id="foodq" placeholder="Search kinilaw, tuyo, cheese&hellip;" aria-label="Search foods">
-      <button class="filt" data-s="safe" aria-pressed="false" type="button">Safe</button>
-      <button class="filt" data-s="caution" aria-pressed="false" type="button">Caution</button>
-      <button class="filt" data-s="avoid" aria-pressed="false" type="button">Avoid</button>
-      <span class="count" id="foodcount"></span>
-    </div>
-    <div id="foodlist" class="foods"></div>
-  </details>
-
-  <details class="fold" id="fold-nutrients">
-    <summary><b>Nutrients that matter</b> &mdash; the eight that do the work, and where your iron stands</summary>
-    <div class="prose" id="nutrients">${prose.nutrients}</div>
-  </details>`,
-  `<p class="lede">Ask about anything &mdash; a dish, a brand, a restaurant order. Your own 131-item guide answers first; anything it does not cover goes to Claude.</p>`)}
-
-${panel('move', 'Move', `<div class="prose">${prose.move}</div>`)}
-${panel('sleep', 'Sleep', `
-  <section class="slog">
-    <div class="slog-h"><h3>Sleep log</h3><span id="slog-summary"></span></div>
-    <form id="slog-form" class="slog-form">
-      <label>Night of <input type="date" id="s-date" required></label>
-      <label>Sleep score <input type="number" id="s-score" min="0" max="100" inputmode="numeric" placeholder="0&ndash;100"></label>
-      <label>Hours slept <input type="number" id="s-hours" min="0" max="16" step="0.1" inputmode="decimal" placeholder="7.2"></label>
-      <label>Resting HR <input type="number" id="s-hr" min="30" max="140" inputmode="numeric" placeholder="bpm"></label>
-      <label>Note <input type="text" id="s-note" maxlength="60" placeholder="up at 3am, nausea&hellip;"></label>
-      <button class="slogbtn" type="submit">Save night</button>
-    </form>
-    <div id="slog-chart"></div>
-    <div id="slog-list"></div>
-    <p class="slog-note">Saved on this device only, in this browser. Not synced, not shared, and not visible to anyone you send the link to.</p>
-  </section>
-  <div class="prose">${prose.sleep}</div>`,
-  `<p class="lede">What helps depends on the stage, and right now the most useful thing is what you <em>don&rsquo;t</em> have to worry about yet.</p>`)}
-
-${panel('weight', 'Weight', `
-  <div id="wt"></div>
-  <div class="prose">${prose.weight}</div>`,
-  `<p class="lede">A shaded range, not a target. <b>In the first trimester the number means almost nothing</b> &mdash; it starts being worth reading from about week 14.</p>`)}
-
-${panel('travel', 'Travel', `<div class="prose">${prose.travel}</div>`)}
-${panel('money', 'Money', `
-  <div id="totals"></div>
-  <div class="prose">${prose.money}${prose.shops}</div>`,
-  `<p class="lede">Bands, not quotes &mdash; but the totals below add them up, so the size of the thing is visible without doing the arithmetic.</p>`)}
+${panel('move', 'Move', `<div class="prose">${prose.move}</div>`,
+  `<p class="lede">Written routines first &mdash; they need no internet. Links below them, for when you want someone counting you through it.</p>`)}
 
 ${panel('buy', 'Buy', `<div id="buylist" class="buys"></div>`,
-  `<p class="lede">109 items from CJ&rsquo;s registry, plus 8 of our own. <b>Priority is what she
-   thought beforehand; the verdict is what she learned after</b> &mdash; so a few things are tagged
-   <b>high</b> and <b>she&rsquo;d skip</b> at once, which is the most useful thing on the page.
-   Tap to tick off; ticks are saved on this device only.</p>
-   <div class="tools">
-     <input type="search" id="buyq" placeholder="Search bottles, swaddle, binder&hellip;" aria-label="Search the buy list">
-     <button class="filt" data-p="High" aria-pressed="false" type="button">High</button>
-     <button class="filt" data-p="Medium" aria-pressed="false" type="button">Medium</button>
-     <button class="filt" data-p="Low" aria-pressed="false" type="button">Low</button>
-     <button class="filt" data-v="must" aria-pressed="false" type="button">Her MUSTs</button>
-     <button class="filt" data-v="skip" aria-pressed="false" type="button">She&rsquo;d skip</button>
-     <button class="filt" data-s="Added" aria-pressed="false" type="button">Not CJ&rsquo;s</button>
-     <button class="filt" data-todo="1" aria-pressed="false" type="button">Not yet bought</button>
-     <span class="count" id="buycount"></span>
-   </div>`)}
+  `<p class="lede">In the order it makes sense to buy. Tick as you go &mdash; saved on this device only.</p>`)}
 
-${panel('runup', 'Run-up', `
-  <div id="yaya"></div>
-  <div class="prose">${prose.runup}</div>`,
-  `<p class="lede">None of this is due yet. It is here so the order is known before the deadlines arrive.</p>`)}
-
-${panel('prayers', 'Prayers', `
+${panel('nico', 'Nico', `
   <div class="sub" role="tablist">
-    <button class="subtab" role="tab" data-sub="p-daily" aria-selected="true">Daily</button>
-    <button class="subtab" role="tab" data-sub="p-moments" aria-selected="false">Moments</button>
-    <button class="subtab" role="tab" data-sub="p-trad" aria-selected="false">Traditional</button>
-    <button class="subtab" role="tab" data-sub="p-novena" aria-selected="false">Novena</button>
-    <button class="subtab" role="tab" data-sub="p-rosary" aria-selected="false">Rosary</button>
-    <button class="subtab" role="tab" data-sub="p-devo" aria-selected="false">Philippine</button>
-    <button class="subtab" role="tab" data-sub="p-after" aria-selected="false">After</button>
+    <button class="subtab" role="tab" data-sub="n-now" aria-selected="true">Right now</button>
+    <button class="subtab" role="tab" data-sub="n-birth" aria-selected="false">At the birth</button>
+    <button class="subtab" role="tab" data-sub="n-after" aria-selected="false">After</button>
   </div>
-  <div class="prose subview" id="p-daily">${prose.prayerDaily}</div>
-  <div class="prose subview" id="p-moments" hidden>${prose.prayerMoments}</div>
-  <div class="prose subview" id="p-trad" hidden>${prose.prayerTraditional}</div>
-  <div class="prose subview" id="p-novena" hidden>${prose.prayerNovena}</div>
-  <div class="prose subview" id="p-rosary" hidden>${prose.prayerRosary}</div>
-  <div class="prose subview" id="p-devo" hidden>${prose.prayerDevotions}${prose.prayerNico}</div>
-  <div class="prose subview" id="p-after" hidden>${prose.prayerAfter}
-    <details class="grief"><summary>If the news is not good</summary><div class="prose">${prose.prayerGrief}</div></details>
-  </div>`)}
-
-${panel('nico', 'For Nico', `
-  <div class="sub" role="tablist">
-    <button class="subtab" role="tab" data-sub="n-tri" aria-selected="true">Stat lines</button>
-    <button class="subtab" role="tab" data-sub="n-stages" aria-selected="false">By stage</button>
-    <button class="subtab" role="tab" data-sub="n-play" aria-selected="false">Birth playbook</button>
-    <button class="subtab" role="tab" data-sub="n-leave" aria-selected="false">Leave &amp; hospital</button>
-    <button class="subtab" role="tab" data-sub="n-after" aria-selected="false">After the birth</button>
-    <button class="subtab" role="tab" data-sub="n-skills" aria-selected="false">Skills</button>
-    <button class="subtab" role="tab" data-sub="n-life" aria-selected="false">His own</button>
-    <button class="subtab" role="tab" data-sub="n-bag" aria-selected="false">Go-bag</button>
-  </div>
-  <div class="prose subview" id="n-tri">${prose.nicoTrimesters}</div>
-  <div class="prose subview" id="n-stages" hidden>${prose.nicoStages}</div>
-  <div class="prose subview" id="n-play" hidden>${prose.nicoPlaybook}</div>
-  <div class="prose subview" id="n-leave" hidden>${prose.nicoHospital}${prose.nicoLeave}</div>
-  <div class="prose subview" id="n-after" hidden>${prose.nicoAfter}</div>
-  <div class="prose subview" id="n-skills" hidden>${prose.nicoSkills}</div>
-  <div class="prose subview" id="n-life" hidden>${prose.nicoWellbeing}${prose.nicoDontSay}${prose.nicoLolas}</div>
-  <div class="prose subview" id="n-bag" hidden>${prose.nicoBag}</div>`)}
-
-${panel('checkups', 'Check-ups', `
-  <div class="prose"><h3 style="font-family:var(--display);font-size:1.3rem;margin:0 0 .3rem">Medications</h3>${prose.meds}</div>
-
-  <section class="vitals" aria-labelledby="vitals-h">
-    <div class="vitals-h"><h3 id="vitals-h">Vitals</h3><span id="vitals-count"></span>
-      <button class="subtab" type="button" data-view="glossary">What do these words mean?</button></div>
-    <div id="vitals-list"></div>
-  </section>
-  <figure class="firstlook">
-    <img src="${SCAN_SAC}" alt="First ultrasound, 18 September 2026: the gestational sac, with the yolk sac visible inside it." loading="eager">
-    <figcaption>
-      <b>18 September 2026 &middot; 5 weeks 0 days.</b>
-      The first picture of the cub &mdash; the gestational sac, 6.1mm across, with
-      the yolk sac visible inside it. Makati Medical Center.
-    </figcaption>
-  </figure>
-  <div class="prose">${prose.vitals}</div>
-  <div class="prose">${checkups.map((c) => `<h3>${c.heading}</h3>${c.html}`).join('')}</div>
-  <details class="films"><summary>All six scan films</summary>
-    <img src="${SCAN_FILMS}" alt="The full contact sheet of six ultrasound films from the 18 September 2026 scan." loading="lazy">
-  </details>`,
-  `<p class="lede">Every appointment and result, newest first. A measurement only means something next to the one before it &mdash; which is the whole reason for keeping this.</p>`)}
+  <div class="prose subview" id="n-now">${prose.nicoStages}</div>
+  <div class="prose subview" id="n-birth" hidden>${prose.nicoPlaybook}${prose.nicoBag}</div>
+  <div class="prose subview" id="n-after" hidden>${prose.nicoAfter}${prose.nicoSkills}</div>`,
+  `<p class="lede">What to do, when. Three screens, nothing else.</p>`)}
 
 ${panel('birth', 'Birth', `
   <div class="sub" role="tablist">
-    <button class="subtab" role="tab" data-sub="b-plan" aria-selected="true">The plan</button>
+    <button class="subtab" role="tab" data-sub="b-flags" aria-selected="true">When to call</button>
+    <button class="subtab" role="tab" data-sub="b-plan" aria-selected="false">The plan</button>
     <button class="subtab" role="tab" data-sub="b-date" aria-selected="false">The date &amp; signs</button>
   </div>
-  <div class="prose subview" id="b-plan">${prose.birthplan}</div>
+  <div class="prose subview" id="b-flags">${prose.redFlags}</div>
+  <div class="prose subview" id="b-plan" hidden>${prose.birthplan}</div>
   <div class="subview" id="b-date" hidden>
-  <div id="bd-summary" class="bd-summary"></div>
-  <div id="bd-detail"></div>
-  <div class="bd-legend" id="bd-legend"></div>
-  <div id="bd-cal"></div>
-  <div class="prose">${prose.birthday}</div>
-  </div>`,
-  `<p class="lede">How the birth happens, and when. Neither needs deciding yet &mdash; the plan settles around 36 weeks.</p>`)}
+    <div id="bd-summary" class="bd-summary"></div>
+    <div id="bd-detail"></div>
+    <div class="bd-legend" id="bd-legend"></div>
+    <div id="bd-cal"></div>
+    <div class="prose">${prose.birthday}</div>
+  </div>`)}
 
-${panel('calendar', 'Calendar', `<div class="cal" id="callist"></div><div class="prose">${prose.milestones}</div>`,
-  `<p class="lede">The liturgical year against gestational age. Moveable feasts were computed, not recalled &mdash; Easter 2027 is 28 March, which lands at ${(() => {
-    const t = 280 - Math.round((Date.UTC(2027, 4, 22) - Date.UTC(2027, 2, 28)) / 86400000);
-    return `${Math.floor(t / 7)}w${t % 7}d`;
-  })()}.</p>`)}
-
-${panel('glossary', 'Plain English', `<div class="prose">${prose.glossary}</div>`,
-  `<p class="lede">Every abbreviation and bit of jargon in this handbook, in ordinary words. Nothing here is meant to be looked up elsewhere.</p>`)}
-
-${panel('flags', 'When to call', `<div class="prose">${prose.redFlags}</div>`)}
-${panel('about', 'Dating &amp; sources', `<div class="prose">${prose.dating}${prose.tests}${prose.sources}</div>`)}
+${panel('results', 'Results', `
+  <div class="prose"><h3 class="card-h">Medications</h3>${prose.meds}</div>
+  <section class="vitals" aria-labelledby="vitals-h">
+    <div class="vitals-h"><h3 id="vitals-h">Vitals</h3><span id="vitals-count"></span></div>
+    <div id="vitals-list"></div>
+  </section>
+  <div class="prose">${checkups.map((c) => `<h3>${c.heading}</h3>${c.html}`).join('')}</div>`,
+  `<p class="lede">Every appointment and result, newest first.</p>`)}
 
 <footer>
-  <p>Built from the three source documents in <code>/docs</code>. General information, not medical advice &mdash; Dra. Villafria&rsquo;s guidance comes first, and in an emergency go to the Makati Med ER.</p>
-  <p><button class="subtab" data-view="glossary" type="button">Plain English</button>
-     <button class="subtab" data-view="about" type="button">Dating &amp; sources</button></p>
+  <p>General information, not medical advice &mdash; Dra. Villafria&rsquo;s guidance comes first, and in an emergency go to the Makati Med ER.</p>
 </footer>
 </main>
 
@@ -851,6 +774,7 @@ const LAST_SCAN = '2026-11-27';
 const LAST_SCAN_NOTE = '158 bpm, anatomy all normal';
 (() => {
   const el = $('#scan-deadline');
+  if (!el) return;
   const days = (d) => Math.round((civil(d) - todayManila()) / MS);
   const plural = (n) => n + ' day' + (n === 1 ? '' : 's');
   const toOpen = days(ANOMALY_OPENS);
@@ -906,12 +830,6 @@ function showWeek(n) {
       w.feasts.map(f => '<div class="feast"><span class="d">' + f.date + '</span><span><b>' + f.feast + '</b> &mdash; ' + f.note + '</span></div>').join('') +
       '</div>'
     : '';
-  const prayer = w.prayer
-    ? '<div class="aside prayer"><div class="aside-h">Prayer for week ' + w.week + '</div>' +
-      '<div class="intention">' + w.prayer.intention + '</div>' +
-      '<div class="prayer-body">' + w.prayer.body + '</div></div>'
-    : '';
-
   $('#weekcard').innerHTML =
     '<div class="wkcard"><div class="wkcard-h">' +
       '<h3>Week ' + w.week + '</h3>' +
@@ -920,52 +838,9 @@ function showWeek(n) {
     '</div><dl class="fields">' +
       field('Baby', w.baby) + field('You', w.you) + field('Tests', w.tests) +
       field('Nutrition', w.nutrition) + field('Stretch', w.stretch) + field('Filipino life', w.filipino) +
-    '</dl></div>' + prayer + feasts;
+    '</dl></div>' + feasts;
 }
 showWeek(Math.min(Math.max(now.weeks, 4), 40));
-
-/* ---- food checker ------------------------------------------------------ */
-const active = new Set();
-function renderFoods() {
-  const q = $('#foodq').value.trim().toLowerCase();
-  const hits = DATA.foods.filter(f =>
-    (!active.size || active.has(f.status)) &&
-    (!q || f.plain.includes(q) || f.reason.toLowerCase().includes(q))
-  );
-  $('#foodcount').textContent = hits.length + ' of ' + DATA.foods.length;
-
-  if (!hits.length) {
-    $('#foodlist').innerHTML = '<p class="empty">Nothing matches that. Try a shorter word &mdash; or ask Dra. Villafria.</p>';
-    return;
-  }
-  let html = '', cat = '';
-  for (const f of hits) {
-    if (f.category !== cat) { cat = f.category; html += '<div class="cat">' + cat + '</div>'; }
-    html += '<div class="food" data-s="' + f.status + '"><b>' + f.name + '</b>' +
-            '<span class="pill ' + f.status + '">' + f.status + '</span>' +
-            '<span class="why">' + f.reason + '</span></div>';
-  }
-  $('#foodlist').innerHTML = html;
-}
-$('#foodq').addEventListener('input', renderFoods);
-$$('#view-food .filt').forEach(b => b.addEventListener('click', () => {
-  const s = b.dataset.s;
-  if (active.has(s)) active.delete(s); else active.add(s);
-  b.setAttribute('aria-pressed', String(active.has(s)));
-  renderFoods();
-}));
-renderFoods();
-
-/* ---- caffeine card ----------------------------------------------------- */
-const caf = DATA.caffeine.map(c =>
-  '<div class="caf"><b>' + c.source + '</b><span class="mg">' + c.mg + 'mg</span>' +
-  '<span class="s">' + c.serving + '</span>' +
-  '<span class="bar' + (c.mg > 200 ? ' over' : '') + '"><i style="width:' + Math.min(100, (c.mg / 200) * 100) + '%"></i></span></div>'
-).join('');
-$('#fold-list').insertAdjacentHTML('beforeend',
-  '<h3 style="font-family:var(--display);font-size:1.25rem;margin:2.5rem 0 .3rem">Caffeine</h3>' +
-  '<p class="lede">The daily limit is 200mg. Each bar is measured against it &mdash; two cups of barako put her over before lunch.</p>' +
-  '<div class="tw" style="padding:.3rem .6rem">' + caf + '</div>');
 
 /* ---- weight ------------------------------------------------------------- */
 /*
@@ -1303,429 +1178,6 @@ function renderWeight() {
 
 renderWeight();
 
-/* ---- food checker -------------------------------------------------------- */
-/*
- * Type a food or photograph a label; get a safety verdict and a nutrition
- * score. Two numbers rather than one, because a single score would rate ice
- * cream and kinilaw about the same for opposite reasons.
- *
- * Order of resort:
- *   1. the 131-item guide, which was researched and sourced -- instant, free,
- *      and the authority for anything it covers;
- *   2. Claude, which CANNOT browse. It is good on ordinary food and cannot
- *      verify a particular product's current label, so every answer it gives
- *      is marked unverified and a photograph is offered as the way to turn a
- *      guess into a reading.
- *
- * The log is localStorage, like the rest of this page: this device only.
- */
-const FC_KEY = 'cub-food-v1';
-let fcSample = null;
-let fcImages = false;
-let fcBusy = false;
-
-const fcLoad = () => {
-  try {
-    const raw = localStorage.getItem(FC_KEY);
-    const v = raw ? JSON.parse(raw) : [];
-    return Array.isArray(v) ? v : [];
-  } catch (e) { return []; }
-};
-let fcLog = fcLoad();
-const fcSave = () => {
-  try { localStorage.setItem(FC_KEY, JSON.stringify(fcLog.slice(-200))); } catch (e) {}
-};
-
-/*
- * Every guide entry the query could mean -- not the first, and not the worst.
- * "cheese" matches four entries whose verdicts differ, and "tuna" matches
- * three, one of which is avoid; answering such a query with a single card is
- * a wrong answer delivered confidently. Ambiguity is the honest result.
- */
-function fcLocalAll(query) {
-  const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
-  const exact = DATA.foods.filter((f) => f.plain === q);
-  if (exact.length) return exact;
-  const hits = DATA.foods.filter((f) =>
-    (f.plain.length > 3 && q.includes(f.plain)) || (q.length > 2 && f.plain.includes(q)));
-  // Shortest name first: the plainest entry is usually the one meant.
-  return hits.sort((a, b) => a.plain.length - b.plain.length).slice(0, 4);
-}
-
-/* Scores for the guide's own entries: the list carries safety, not nutrition,
-   so a local hit shows the verdict and leaves the score off rather than
-   inventing one. */
-/* The guide's text has already been through the markdown converter, so it
-   carries tags and entities. Strip the tags and decode the entities here;
-   fcEsc re-escapes on the way out, and double-escaping showed as "&quot;". */
-const fcPlain = (t) => String(t)
-  .replace(/<[^>]+>/g, '')
-  .replace(/&quot;/g, '"')
-  .replace(/&#39;/g, "'")
-  .replace(/&lt;/g, '<')
-  .replace(/&gt;/g, '>')
-  .replace(/&amp;/g, '&');
-
-const fcFromLocal = (f, query) => ({
-  food: fcPlain(f.name),
-  safety: f.status,
-  score: null,
-  why: fcPlain(f.reason),
-  tip: '',
-  limit: null,
-  confident: true,
-  source: 'guide',
-  query,
-});
-
-function fcPrompt(query, hasPhoto) {
-  const wk = now.weeks;
-  return [
-    'You are advising a pregnant woman in Metro Manila, Philippines. She is currently ' + wk + ' weeks pregnant.',
-    hasPhoto
-      ? 'She has photographed a food product. Read the label in the image -- the product name and the ingredients -- and rate THAT product. Her typed note, if any: "' + query + '".'
-      : 'Rate this food: "' + query + '".',
-    '',
-    'Give TWO separate judgements.',
-    '1. safety: "safe", "caution" or "avoid" for pregnancy. Base it on real risks only -- listeria, salmonella, toxoplasma, high-mercury fish, raw or undercooked animal food, unpasteurised dairy, alcohol, excess caffeine, excess vitamin A/liver. Ordinary food is "safe"; do not hedge food that is simply unhealthy.',
-    '2. score: an integer 1-10 for how NUTRITIONALLY useful it is in pregnancy. Iron, folate, calcium, protein, DHA, choline, fibre raise it; sugar, refined starch, fried food and empty calories lower it. These are independent: a food can be "safe" and score 2, or "avoid" and score 9.',
-    '',
-    'Other fields:',
-    '- why: one plain sentence, under 25 words, saying what decides the safety verdict.',
-    '- tip: one short practical sentence for her, or "" if there is nothing useful.',
-    '- limit: a portion or frequency cap as a short phrase if one genuinely applies (tuna, caffeine, liver), otherwise null.',
-    '- confident: true only if you are sure. Set false for a specific brand or packaged product whose current recipe you cannot verify, or if the food is ambiguous.',
-    '',
-    'Use Philippine foods, brands and portion norms where relevant. Be concrete, not cautious-by-default.',
-    'Reply with ONLY this JSON object and nothing else:',
-    '{"food":"...","safety":"safe","score":7,"why":"...","tip":"...","limit":null,"confident":true}',
-  ].join('\\n');
-}
-
-let fcPending = [];
-
-function fcCard(r, pickIndex) {
-  const pct = typeof r.score === 'number' ? Math.max(0, Math.min(10, r.score)) * 10 : 0;
-  const unver = r.confident === false;
-  return '<div class="fccard ' + r.safety + '">' +
-    '<div class="fch">' +
-      '<span class="fcname">' + fcEsc(r.food) + '</span>' +
-      '<span class="fcverdict ' + r.safety + '">' + r.safety + '</span>' +
-      (typeof r.score === 'number'
-        ? '<span class="fcscore"><b>' + r.score + '</b><span>/10 nutrition</span></span>' : '') +
-    '</div>' +
-    (typeof r.score === 'number'
-      ? '<div class="fcmeter"><i style="width:' + pct + '%"></i></div>' : '') +
-    '<p class="fcwhy">' + fcEsc(r.why) + '</p>' +
-    (r.tip ? '<p class="fctip">' + fcEsc(r.tip) + '</p>' : '') +
-    (r.limit ? '<p class="fclimit">Limit: ' + fcEsc(r.limit) + '</p>' : '') +
-    '<div class="fcsrc">' +
-      (r.source === 'guide'
-        ? '<span class="fcflag">From your food guide</span>'
-        : '<span class="fcflag' + (unver ? ' unv' : '') + '">' + (unver ? 'Unverified' : 'Claude') + '</span>') +
-      (unver ? '<span>Check the label — a brand’s recipe cannot be verified from memory.</span>' : '') +
-      (typeof pickIndex === 'number'
-        ? '<button class="fcx fcpick" type="button" data-i="' + pickIndex + '">This is the one</button>' : '') +
-    '</div>' +
-  '</div>';
-}
-
-const fcEsc = (t) => String(t == null ? '' : t)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-function fcRenderLog() {
-  const el = $('#fc-log');
-  if (!el) return;
-  const recent = [...fcLog].reverse().slice(0, 12);
-  el.innerHTML = recent.length
-    ? '<div class="sub" style="margin:1rem 0 .2rem">Logged — this device only</div>' +
-      recent.map((r, i) =>
-        '<div class="fclogrow"><span class="d">' + (r.at || '').slice(5) + '</span>' +
-        '<span class="n">' + fcEsc(r.food) + '</span>' +
-        '<span class="fcverdict ' + r.safety + '">' + r.safety + '</span>' +
-        (typeof r.score === 'number' ? '<span class="s">' + r.score + '</span>' : '') +
-        '<button class="fcx" type="button" data-i="' + (fcLog.length - 1 - i) + '">Remove</button></div>').join('')
-    : '';
-  $$('#fc-log .fcx').forEach((b) => b.addEventListener('click', () => {
-    fcLog.splice(Number(b.dataset.i), 1);
-    fcSave(); fcRenderLog();
-  }));
-}
-
-function fcShow(html) { $('#fc-res').innerHTML = html; }
-
-function fcRecord(r) {
-  fcLog.push({ ...r, at: todayIso() });
-  fcSave();
-  fcRenderLog();
-}
-
-async function fcAsk() {
-  if (fcBusy) return;
-  const q = $('#fc-q').value.trim();
-  const file = $('#fc-file').files[0];
-  if (!q && !file) return;
-
-  // The guide answers for itself, with no call and no guessing.
-  if (!file) {
-    const hits = fcLocalAll(q);
-    if (hits.length === 1) {
-      const r = fcFromLocal(hits[0], q);
-      fcShow(fcCard(r));
-      fcRecord(r);
-      $('#fc-q').value = '';
-      return;
-    }
-    if (hits.length > 1) {
-      fcPending = hits.map((h) => fcFromLocal(h, q));
-      fcShow('<p class="fcnote" style="margin:0 0 .7rem">Your guide has <b>' + hits.length +
-        '</b> entries this could mean, and they do not all say the same thing. Pick the one you ate.</p>' +
-        fcPending.map((r, i) => fcCard(r, i)).join(''));
-      $$('#fc-res .fcpick').forEach((btn) => btn.addEventListener('click', () => {
-        const r = fcPending[Number(btn.dataset.i)];
-        fcShow(fcCard(r));
-        fcRecord(r);
-        $('#fc-q').value = '';
-      }));
-      return;
-    }
-  }
-
-  if (!fcSample) {
-    fcShow('<div class="fccard caution">' +
-      '<p class="fcwhy"><b>You are probably signed out.</b> Look at the very top of this page: ' +
-      'if it says <b>Sign in</b>, that is the whole problem.</p>' +
-      '<p class="fctip">Anything beyond the 131-item list is answered by Claude, and Claude answers ' +
-      'on <i>your</i> account \u2014 so it needs you signed in. Sign in at claude.ai, or open this ' +
-      'page from the Claude app, and this box becomes the part that works for any food at all.</p>' +
-      '<p class="fctip">Until then the list below still answers for 131 foods.</p></div>');
-    return;
-  }
-
-  fcBusy = true;
-  $('#fc-go').disabled = true;
-  fcShow('<div class="fccard"><p class="fcwhy">Thinking…</p></div>');
-
-  try {
-    const opts = { modelTier: 'default' };
-    if (file) opts.images = [file];
-    const r = await fcSample.json(fcPrompt(q, Boolean(file)), opts);
-    const safety = ['safe', 'caution', 'avoid'].includes(r.safety) ? r.safety : 'caution';
-    const score = Number.isFinite(Number(r.score)) ? Math.round(Number(r.score)) : null;
-    const out = {
-      food: r.food || q || 'That product',
-      safety,
-      score,
-      why: r.why || '',
-      tip: r.tip || '',
-      limit: r.limit || null,
-      confident: r.confident !== false,
-      source: 'claude',
-      query: q,
-    };
-    fcShow(fcCard(out));
-    fcRecord(out);
-    $('#fc-q').value = '';
-    $('#fc-file').value = '';
-  } catch (e) {
-    const code = (e && e.code) || 'upstream_error';
-    const copy = {
-      not_granted: 'You declined Claude for this page, so the checker is off. The food guide below still works.',
-      sampling_disabled: 'Claude is not available on this account.',
-      rate_limited: 'Too many requests just now. Give it a minute.',
-      session_expired: 'Sign in to Claude again, then retry.',
-      image_rejected: 'That image could not be read. Try a clearer photo of the label.',
-      images_unavailable: 'Photos are not available in this view. Type the food instead.',
-      invalid_json: 'The answer came back malformed. Try asking again.',
-      refused: 'Claude declined to answer that one.',
-      empty_completion: 'No answer came back. Try wording it differently.',
-    }[code] || 'Something went wrong reaching Claude. Try again in a moment.';
-    fcShow('<div class="fccard caution"><p class="fcwhy">' + copy + '</p></div>');
-  } finally {
-    fcBusy = false;
-    $('#fc-go').disabled = false;
-  }
-}
-
-(() => {
-  const el = $('#fc');
-  if (!el) return;
-  el.innerHTML =
-    '<section class="fc">' +
-      '<h3>Check a food</h3>' +
-      '<div class="sub">Anything — a dish, a brand, a restaurant order. Your 131-item guide is checked first.</div>' +
-      '<div class="fcbar">' +
-        '<input type="text" id="fc-q" placeholder="sashimi, Chickenjoy, kesong puti…" autocomplete="off" enterkeyhint="search">' +
-        '<button class="fccam" id="fc-cam" type="button" title="Photograph a label" aria-label="Photograph a label" hidden>' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
-          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.1-1.8A1 1 0 0 1 8.7 4.7h6.6a1 1 0 0 1 .9.5L17.3 7h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>' +
-          '<circle cx="12" cy="13" r="3.4"/></svg></button>' +
-        '<button class="fcbtn" id="fc-go" type="button">Check</button>' +
-      '</div>' +
-      '<input type="file" id="fc-file" accept="image/*" capture="environment" hidden>' +
-      '<div class="fcres" id="fc-res"></div>' +
-      '<div class="fclog" id="fc-log"></div>' +
-      '<p class="fcnote"><b>Two numbers, not one.</b> The verdict is about safety; the score is about nutrition. ' +
-      'They are independent — kinilaw is nutritious and still <b>avoid</b>.<br>' +
-      '<b>Claude cannot browse.</b> It is good on ordinary food and cannot verify a particular product’s current recipe. ' +
-      'For anything packaged, <b>photograph the label</b> — that turns a guess into a reading. ' +
-      'Nothing here replaces Dra. Villafria.</p>' +
-    '</section>';
-
-  $('#fc-go').addEventListener('click', fcAsk);
-  $('#fc-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') fcAsk(); });
-  $('#fc-cam').addEventListener('click', () => $('#fc-file').click());
-  $('#fc-file').addEventListener('change', () => { if ($('#fc-file').files[0]) fcAsk(); });
-  fcRenderLog();
-
-  // Light the Claude-backed parts up only once the runtime answers.
-  Promise.resolve(window.claude && window.claude.use ? window.claude.use('sample') : null).then(async (s) => {
-    fcSample = s;
-    if (!s) return;
-    const lim = await s.limits().catch(() => null);
-    fcImages = Boolean(lim && lim.images);
-    $('#fc-cam').hidden = !fcImages;
-  }).catch(() => {});
-})();
-
-/* ---- check-in ------------------------------------------------------------ */
-/*
- * A stage-aware triage, not a test. Three deliberate constraints:
- *
- *   - Nothing is scored. A pregnancy is not a thing to be marked out of ten,
- *     and an average would let ten ordinary answers dilute one that matters.
- *   - A single "call" answer decides the whole result on its own.
- *   - The result always says that anything felt but not listed is still a
- *     reason to ring. A checklist that talks someone out of an instinct has
- *     done harm.
- *
- * Nothing is stored. Each run starts blank, because a check-in is about today.
- */
-const ciState = { ticked: new Set(), asked: {} };
-
-const ciFor = (week) => DATA.checkin.filter((c) => week >= c.from && week < c.until);
-
-function renderCheckinForm() {
-  const week = now.weeks;
-  const items = ciFor(week);
-  const ticks = items.filter((c) => c.concern === 'yes');
-  const asks = items.filter((c) => c.concern === 'no');
-  const serious = ticks.filter((c) => c.level === 'call');
-  const ordinary = ticks.filter((c) => c.level !== 'call');
-
-  const tickList = (list) => list.map((c) => {
-    const id = 'ci-' + DATA.checkin.indexOf(c);
-    const on = ciState.ticked.has(c.q);
-    return '<label class="citem' + (on ? ' on' : '') + '" for="' + id + '">' +
-      '<input type="checkbox" id="' + id + '" data-q="' + c.q.replace(/"/g, '&quot;') + '"' +
-      (on ? ' checked' : '') + '><span>' + c.q + '</span></label>';
-  }).join('');
-
-  $('#ci').innerHTML =
-    '<section class="cigroup">' +
-      '<h3>Any of these, right now?</h3>' +
-      '<div class="sub">Leave blank anything that is not happening.</div>' +
-      tickList(serious) +
-    '</section>' +
-
-    '<section class="cigroup">' +
-      '<h3>And any of these?</h3>' +
-      '<div class="sub">The ordinary business of week ' + week + '. Ticking them is how you get told which are expected.</div>' +
-      tickList(ordinary) +
-    '</section>' +
-
-    (asks.length ? '<section class="cigroup">' +
-      '<h3>Two or three straight questions</h3>' +
-      '<div class="sub">Here a <em>no</em> is the answer worth flagging.</div>' +
-      asks.map((c) => {
-        const v = ciState.asked[c.q];
-        return '<div class="ciask"><p>' + c.q + '</p><div class="ciyn">' +
-          ['yes', 'no'].map((a) =>
-            '<button type="button" data-ask="' + c.q.replace(/"/g, '&quot;') + '" data-a="' + a +
-            '" aria-pressed="' + (v === a) + '">' + (a === 'yes' ? 'Yes' : 'No') + '</button>').join('') +
-          '</div></div>';
-      }).join('') +
-    '</section>' : '') +
-
-    '<button class="cibtn" type="button" id="ci-go">See what that means</button>' +
-    '<div id="ci-out"></div>';
-
-  $$('#ci input[type=checkbox]').forEach((cb) => cb.addEventListener('change', () => {
-    if (cb.checked) ciState.ticked.add(cb.dataset.q); else ciState.ticked.delete(cb.dataset.q);
-    cb.closest('.citem').classList.toggle('on', cb.checked);
-  }));
-  $$('#ci .ciyn button').forEach((btn) => btn.addEventListener('click', () => {
-    ciState.asked[btn.dataset.ask] = btn.dataset.a;
-    $$('#ci .ciyn button').forEach((o) => {
-      if (o.dataset.ask === btn.dataset.ask) o.setAttribute('aria-pressed', String(o === btn));
-    });
-  }));
-  $('#ci-go').addEventListener('click', showCheckinResult);
-}
-
-function showCheckinResult() {
-  const week = now.weeks;
-  const items = ciFor(week);
-
-  // A concerning answer is a ticked "yes" item, or a "no" to an inverted one.
-  const hit = items.filter((c) =>
-    c.concern === 'yes' ? ciState.ticked.has(c.q) : ciState.asked[c.q] === 'no');
-
-  const calls = hit.filter((c) => c.level === 'call');
-  const mentions = hit.filter((c) => c.level === 'mention');
-  const normals = hit.filter((c) => c.level === 'fine');
-  const unanswered = items.filter((c) => c.concern === 'no' && !ciState.asked[c.q]);
-
-  const rows = (list) => list.map((c) =>
-    '<div class="cirow"><b>' + c.q.replace(/\\?$/, '') + '</b><span>' + c.meaning + '</span></div>').join('');
-
-  let verdict, lead;
-  if (calls.length) {
-    verdict = calls.length === 1
-      ? 'One thing here is worth a call today.'
-      : calls.length + ' things here are worth a call today.';
-    lead = 'That stands on its own. Nothing else you ticked changes it, and it is not a reason to panic — it is a reason to pick up the phone rather than wait and see.';
-  } else if (mentions.length) {
-    verdict = 'Nothing urgent. ' + (mentions.length === 1 ? 'One thing' : mentions.length + ' things') + ' to mention at your next appointment.';
-    lead = 'None of this needs a call today. Write it down so it does not get forgotten in the room.';
-  } else {
-    verdict = 'Nothing here is out of the ordinary for week ' + week + '.';
-    lead = normals.length
-      ? 'Everything you ticked is the expected business of this stage.'
-      : 'Nothing ticked at all — which is its own kind of answer.';
-  }
-
-  $('#ci-out').innerHTML =
-    '<section class="ciout' + (calls.length ? ' urgent' : '') + '">' +
-      '<div class="civerdict">' + verdict + '</div>' +
-      '<p class="cilead">' + lead + '</p>' +
-
-      (calls.length ? '<div class="ciblock call"><h4>Call Dra. Villafria today</h4>' + rows(calls) + '</div>' : '') +
-      (mentions.length ? '<div class="ciblock"><h4>Worth mentioning next time</h4>' + rows(mentions) + '</div>' : '') +
-      (normals.length ? '<div class="ciblock"><h4>Ordinary for this stage</h4>' + rows(normals) + '</div>' : '') +
-      (unanswered.length ? '<div class="ciblock"><h4>Not answered</h4>' +
-        unanswered.map((c) => '<div class="cirow"><b>' + c.q.replace(/\\?$/, '') + '</b></div>').join('') +
-        '</div>' : '') +
-
-      '<p class="cicav"><b>This does not diagnose anything and it only knows the questions above.</b> ' +
-      'If something feels wrong and it is not on this list, that is still a reason to ring. ' +
-      'Nothing here is scored or averaged — one answer that matters is not cancelled out by ten that do not.</p>' +
-    '</section>' +
-    '<button class="cibtn ghost" type="button" id="ci-again">Start again</button>';
-
-  $('#ci-again').addEventListener('click', () => {
-    ciState.ticked.clear();
-    ciState.asked = {};
-    renderCheckinForm();
-    $('#ci').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  $('#ci-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-renderCheckinForm();
-
 /* ---- buy list ------------------------------------------------------------ */
 /*
  * CJ's registry, made workable: her priority and her after-the-fact verdict are
@@ -1780,59 +1232,96 @@ const searchUrl = (b) => 'https://shopee.ph/search?keyword=' + encodeURIComponen
 
 function renderBuy() {
   const q = buyFilters.q.trim().toLowerCase();
-  const hits = DATA.buy.filter((b) =>
-    (!q || b.plain.includes(q)) &&
-    (!buyFilters.prio.size || buyFilters.prio.has(b.prio)) &&
-    (!buyFilters.verdict.size || buyFilters.verdict.has(b.verdict)) &&
-    (!buyFilters.src.size || buyFilters.src.has(b.src)) &&
-    (!buyFilters.todo || !bought.has(b.item)));
+  const hits = DATA.buy.filter((b) => !q || b.plain.includes(q));
 
+  // Costs arrive as strings with thousands separators, and many are blank.
+  const num = (v) => {
+    const n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  };
   const high = DATA.buy.filter((b) => b.prio === 'High');
   const highDone = high.filter((b) => bought.has(b.item)).length;
+  if ($('#buycount')) $('#buycount').textContent = hits.length + ' of ' + DATA.buy.length;
 
-  $('#buycount').textContent = hits.length + ' of ' + DATA.buy.length;
+  // Buying order, not priority order. Lead-time items first, consumables last
+  // on purpose: stockpiling nappies in the second trimester is how people end
+  // up with a cupboard full of the wrong size.
+  const PHASES = [
+    { name: 'Buy now — these have a lead time',
+      why: 'Big, delivered, or assembled. Worth doing while shopping is still comfortable.',
+      test: (b) => b.prio === 'High' && b.kind !== 'Consumable' && num(b.cost) >= 3000 },
+    { name: 'Next — the ones she swore by',
+      why: 'CJ marked these MUST after actually living with them.',
+      test: (b) => b.verdict === 'must' },
+    { name: 'Then — the rest of the first wave',
+      why: 'High priority, one-time. Wanted before the birth, but no particular rush.',
+      test: (b) => b.prio === 'High' && b.kind !== 'Consumable' },
+    { name: 'Closer to the time — consumables',
+      why: 'Buy small and late. Sizes change and none of it keeps.',
+      test: (b) => b.kind === 'Consumable' },
+    { name: 'When you get to it',
+      why: 'Medium priority. Useful, not urgent.',
+      test: (b) => b.prio === 'Medium' },
+    { name: 'Only if you want to',
+      why: 'Low priority. This is where budgets quietly disappear.',
+      test: (b) => b.prio === 'Low' },
+  ];
 
-  // Priority is what she thought before; verdict is what she learned after.
-  // Within a priority band the things she swore by lead and the regrets trail,
-  // so the top of the list is the part worth acting on.
-  const rank = { High: 0, Medium: 1, Low: 2 };
-  const vrank = { must: 0, note: 1, '': 1, skip: 2 };
-  const sorted = [...hits].sort((a, b) =>
-    (rank[a.prio] - rank[b.prio]) ||
-    (vrank[a.verdict] - vrank[b.verdict]) ||
-    a.cat.localeCompare(b.cat) || a.item.localeCompare(b.item));
+  const placed = new Set();
+  const groups = [];
+  for (const ph of PHASES) {
+    const items = hits.filter((b) => !placed.has(b.item) && b.verdict !== 'skip' && ph.test(b));
+    items.forEach((b) => placed.add(b.item));
+    if (items.length) {
+      items.sort((x, y) => num(y.cost) - num(x.cost) || x.item.localeCompare(y.item));
+      groups.push([ph, items]);
+    }
+  }
+  const rest = hits.filter((b) => !placed.has(b.item) && b.verdict !== 'skip');
+  if (rest.length) groups.push([{ name: 'Everything else', why: '' }, rest]);
+  const skips = hits.filter((b) => b.verdict === 'skip');
+  if (skips.length) groups.push([{ name: 'She regretted these',
+    why: 'Bought, then wished she had not. Here so that skipping them is a deliberate choice.' }, skips]);
 
-  const summary =
-    '<div class="buysum"><b>' + highDone + ' of ' + high.length + '</b> high-priority items ticked off' +
-    ' · <b>' + bought.size + '</b> of ' + DATA.buy.length + ' in total.' +
-    ' Her 7 <b>MUST</b>s and 11 <b>skip</b>s are the two filters worth starting with.</div>';
+  const peso = (n) => '₱' + Math.round(n).toLocaleString('en-PH');
+  const firstCost = DATA.buy
+    .filter((b) => b.verdict !== 'skip' && b.prio === 'High')
+    .reduce((t, b) => t + num(b.cost), 0);
 
-  $('#buylist').innerHTML = summary + (sorted.length
-    ? sorted.map((b) => {
-        const done = bought.has(b.item);
-        const id = 'buy-' + b.item.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
-        return '<label class="buy' + (done ? ' done' : '') + '" for="' + id + '">' +
-          '<input type="checkbox" id="' + id + '" data-item="' + b.item.replace(/"/g, '&quot;') + '"' +
-            (done ? ' checked' : '') + '>' +
-          '<span class="bh"><span class="bn">' + b.item + '</span>' +
-            (b.brand ? '<span class="bbrand">' + b.brand + '</span>' : '') + '</span>' +
-          '<span class="bmeta">' +
-            '<span class="tag p-' + b.prio + '">' + b.prio + '</span>' +
-            '<span class="tag cat">' + b.cat + '</span>' +
-            (b.kind === 'Consumable' ? '<span class="tag cat">Repeat buy</span>' : '') +
-            (b.verdict === 'must' ? '<span class="tag v-must">Her MUST</span>' : '') +
-            (b.verdict === 'skip' ? '<span class="tag v-skip">She’d skip</span>' : '') +
-            (b.src === 'Added' ? '<span class="tag src-Added">Not CJ’s</span>' : '') +
-            (b.cost ? '<span class="tag cost">₱' + b.cost + ' in 2022</span>' : '') +
-          '</span>' +
-          (b.note ? '<span class="bnote">' + b.note + '</span>' : '') +
-          '<span class="blinks">' +
-            '<a href="' + searchUrl(b) + '" target="_blank" rel="noopener">Search Shopee</a>' +
-            (b.link ? '<a class="orig" href="' + b.link + '" target="_blank" rel="noopener">CJ’s 2022 link</a>' : '') +
-          '</span>' +
-        '</label>';
-      }).join('')
-    : '<p class="slog-empty">Nothing matches those filters.</p>');
+  const summary = '<div class="buysum"><b>' + highDone + ' of ' + high.length +
+    '</b> of the first wave ticked off. The whole first wave ran to about <b>' +
+    peso(firstCost * 1.2) + '</b> at today’s prices, and <b>' +
+    DATA.buy.filter((b) => b.verdict === 'skip').length +
+    '</b> things here she wishes she had skipped.</div>';
+
+  const item = (b) => {
+    const done = bought.has(b.item);
+    const id = 'buy-' + b.item.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+    return '<label class="buy' + (done ? ' done' : '') + '" for="' + id + '">' +
+      '<input type="checkbox" id="' + id + '" data-item="' + b.item.replace(/"/g, '&quot;') + '"' +
+        (done ? ' checked' : '') + '>' +
+      '<span class="bh"><span class="bn">' + b.item + '</span>' +
+        (b.brand ? '<span class="bbrand">' + b.brand + '</span>' : '') + '</span>' +
+      '<span class="bmeta">' +
+        '<span class="tag cat">' + b.cat + '</span>' +
+        (b.kind === 'Consumable' ? '<span class="tag cat">Repeat buy</span>' : '') +
+        (b.verdict === 'must' ? '<span class="tag v-must">Her MUST</span>' : '') +
+        (b.verdict === 'skip' ? '<span class="tag v-skip">She’d skip</span>' : '') +
+        (b.src === 'Added' ? '<span class="tag src-Added">Not CJ’s</span>' : '') +
+        (num(b.cost) ? '<span class="tag cost">' + peso(num(b.cost) * 1.2) + '</span>' : '') +
+      '</span>' +
+      (b.note ? '<span class="bnote">' + b.note + '</span>' : '') +
+      '<span class="blinks">' +
+        '<a href="' + searchUrl(b) + '" target="_blank" rel="noopener">Search Shopee</a>' +
+      '</span>' +
+    '</label>';
+  };
+
+  $('#buylist').innerHTML = summary + groups.map(([ph, items], n) =>
+    '<section class="buyphase"><h3 class="buyphase-h"><span class="buyn">' + (n + 1) + '</span>' +
+    ph.name + ' <span class="buyct">' + items.length + '</span></h3>' +
+    (ph.why ? '<p class="buywhy">' + ph.why + '</p>' : '') +
+    items.map(item).join('') + '</section>').join('');
 
   $$('#buylist input[type=checkbox]').forEach((cb) => cb.addEventListener('change', () => {
     if (cb.checked) bought.add(cb.dataset.item); else bought.delete(cb.dataset.item);
@@ -1841,7 +1330,7 @@ function renderBuy() {
   }));
 }
 
-$('#buyq').addEventListener('input', (e) => { buyFilters.q = e.target.value; renderBuy(); });
+if ($('#buyq')) $('#buyq').addEventListener('input', (e) => { buyFilters.q = e.target.value; renderBuy(); });
 $$('#view-buy .filt').forEach((btn) => btn.addEventListener('click', () => {
   const on = btn.getAttribute('aria-pressed') !== 'true';
   btn.setAttribute('aria-pressed', String(on));
@@ -1856,303 +1345,6 @@ $$('#view-buy .filt').forEach((btn) => btn.addEventListener('click', () => {
 }));
 
 renderBuy();
-
-/* ---- budget totals ------------------------------------------------------ */
-/*
- * Every figure here is summed from DATA.budget at run time. The bands in the
- * document have been edited several times; a total typed alongside them would
- * have gone quietly wrong on the first edit.
- *
- * Committed and optional are kept apart because they answer different
- * questions: what this costs if nothing is chosen, and what the choices add.
- */
-const peso = (n) => '₱' + Math.round(n).toLocaleString('en-PH');
-const band = (lo, hi) => peso(lo) + ' – ' + peso(hi);
-
-const sumBand = (rows) => rows.reduce((t, r) => [t[0] + r.low, t[1] + r.high], [0, 0]);
-
-const PHASE_NAME = {
-  Pregnancy: 'Pregnancy',
-  Y0: 'First year',
-  Y1: 'Year 1–2',
-  Y2: 'Year 2–3',
-  Y3: 'Year 3–4',
-  Y4: 'Year 4–5',
-  Y5: 'Year 5–6',
-};
-
-function totalsRow(label, lo, hi, cls, note) {
-  return '<div class="totrow' + (cls ? ' ' + cls : '') + '">' +
-    '<span class="lbl">' + label + '</span>' +
-    '<span class="amt">' + band(lo, hi) + '</span>' +
-    (note ? '<span class="note">' + note + '</span>' : '') +
-  '</div>';
-}
-
-(() => {
-  const core = DATA.budget.filter((r) => !r.optional);
-  const opt = DATA.budget.filter((r) => r.optional);
-
-  /* --- what you actually pay on the day --- */
-  const d = DATA.delivery;
-  const oop = (k) => [d[k].low - d[k].philhealth, d[k].high - d[k].philhealth];
-  const [nLo, nHi] = oop('normal');
-  const [cLo, cHi] = oop('caesarean');
-
-  /* --- pregnancy, to the birth --- */
-  const pCore = sumBand(core.filter((r) => r.phase === 'Pregnancy'));
-  const pOpt = sumBand(opt.filter((r) => r.phase === 'Pregnancy'));
-
-  /* --- first year, and the whole of nought to five --- */
-  const y0Core = sumBand(core.filter((r) => r.phase === 'Y0'));
-  const y0Opt = sumBand(opt.filter((r) => r.phase === 'Y0'));
-  const allCore = sumBand(core);
-  const allOpt = sumBand(opt);
-
-  /* --- the two lines that dominate everything --- */
-  const childcare = sumBand(DATA.budget.filter((r) => /yaya|night nurse/i.test(r.category)));
-  const school = sumBand(DATA.budget.filter((r) => /preschool|kindergarten|school/i.test(r.category)));
-  const gear = sumBand(DATA.budget.filter((r) => /nursery and gear/i.test(r.category)));
-
-  $('#totals').innerHTML =
-    '<section class="tot">' +
-      '<h3>What it comes to</h3>' +
-      '<div class="sub">Summed from the bands further down. Low to high, in pesos.</div>' +
-
-      totalsRow('Pregnancy — committed', pCore[0], pCore[1], '',
-        'Consults, tests, scans, vaccines, vitamins, maternity clothes.') +
-      totalsRow('Pregnancy — if you choose them', pOpt[0], pOpt[1], 'opt',
-        'NIPT, and a childbirth class or doula.') +
-      totalsRow('Pregnancy, all in', pCore[0] + pOpt[0], pCore[1] + pOpt[1], 'grand') +
-
-      '<div style="height:1.4rem"></div>' +
-
-      totalsRow('Birth — vaginal, after PhilHealth', nLo, nHi, '',
-        'Makati Med bill of ' + band(d.normal.low, d.normal.high) + ', less the ' +
-        peso(d.normal.philhealth) + ' PhilHealth benefit. Before any HMO.') +
-      totalsRow('Birth — caesarean, after PhilHealth', cLo, cHi, '',
-        'Bill of ' + band(d.caesarean.low, d.caesarean.high) + ', less ' +
-        peso(d.caesarean.philhealth) + ' — the low end of the ' + peso(58000) + '–' +
-        peso(62000) + ' band, so this is the cautious figure. A section costs you roughly ' +
-        peso(cLo - nLo) + ' – ' + peso(cHi - nHi) + ' more.') +
-
-      '<div style="height:1.4rem"></div>' +
-
-      totalsRow('First year — committed', y0Core[0], y0Core[1], '',
-        'Delivery, gear, nappies, paediatrician, a yaya, the binyag.') +
-      totalsRow('First year — if you choose them', y0Opt[0], y0Opt[1], 'opt',
-        'Formula, and a night nurse for the first months.') +
-      totalsRow('First year, all in', y0Core[0] + y0Opt[0], y0Core[1] + y0Opt[1], 'grand') +
-
-      '<div style="height:1.4rem"></div>' +
-
-      totalsRow('Everything, birth to five', allCore[0] + allOpt[0], allCore[1] + allOpt[1], 'grand',
-        'Six years of the table below, optional lines included.') +
-
-      '<p class="cav"><b>Of that, childcare is ' + band(childcare[0], childcare[1]) +
-      ' and school fees are ' + band(school[0], school[1]) + '.</b> ' +
-      'Together they are most of the number. The gear everyone worries about — cot, ' +
-      'stroller, car seat, carrier — is ' + band(gear[0], gear[1]) + ', a rounding error ' +
-      'beside either. If you want to change this figure, that is where the lever is, ' +
-      'not in the registry.</p>' +
-
-      '<p class="cav">These are planning bands for a Makati household using private ' +
-      'care, not quotes. Every peso figure carries <b>low confidence</b>. For the ' +
-      'birth, Makati Med billing will give a written estimate on request — that is ' +
-      'the only number that means anything.</p>' +
-    '</section>';
-})();
-
-/* ---- yaya cost calculator ----------------------------------------------- */
-/*
- * Built on a real 2022 stack a friend kept: a 10,000 base came to 159,323 a
- * year once everything statutory was counted. The salary-linked parts scale;
- * the contributions and allowances are editable, because contribution tables
- * are revised and this session could not read the government ones.
- */
-(() => {
-  const el = $('#yaya');
-  if (!el) return;
-
-  el.innerHTML =
-    '<section class="tot">' +
-      '<h3>What help actually costs</h3>' +
-      '<div class="sub">Salary is about three-quarters of it. Change any figure.</div>' +
-      '<div class="yform">' +
-        '<label>Monthly salary <input type="number" id="y-sal" min="0" step="500" value="13000"></label>' +
-        '<label>Contributions / mo <input type="number" id="y-con" min="0" step="10" value="1570"></label>' +
-        '<label>Allowances / mo <input type="number" id="y-all" min="0" step="50" value="700"></label>' +
-      '</div>' +
-      '<div id="y-out"></div>' +
-      '<p class="cav">The defaults reproduce a friend’s real 2022 sheet: on a ' +
-      peso(10000) + ' base this lands within ' + peso(200) + ' of the ' + peso(159323) +
-      ' a year they actually budgeted. Set the salary to ' + peso(10000) + ' to see it.</p>' +
-      '<p class="cav"><b>Contributions</b> are SSS, PhilHealth and Pag-IBIG, both shares, ' +
-      'as a household that absorbs them would budget. They rise with salary bracket, ' +
-      'so check the current tables. <b>Allowances</b> default to toiletries, a medical ' +
-      'allowance and travel. Not included: food and lodging if live-in, one-off hiring ' +
-      'costs, or pay in lieu of a rest day.</p>' +
-    '</section>';
-
-  const num = (id, fallback) => {
-    const v = Number($(id).value);
-    return Number.isFinite(v) && v >= 0 ? v : fallback;
-  };
-
-  function render() {
-    const sal = num('#y-sal', 0);
-    const con = num('#y-con', 0);
-    const all = num('#y-all', 0);
-
-    const thirteenth = sal / 12;          // one month's pay, spread
-    const leave = (sal * 5) / 12 / 26;    // five paid days a year, spread
-    const monthly = sal + thirteenth + leave + con + all;
-    const annual = monthly * 12;
-    const multiple = sal > 0 ? annual / (sal * 12) : 0;
-
-    const line = (l, v, cls, note) =>
-      '<div class="totrow' + (cls ? ' ' + cls : '') + '">' +
-        '<span class="lbl">' + l + '</span><span class="amt">' + peso(v) + '</span>' +
-        (note ? '<span class="note">' + note + '</span>' : '') + '</div>';
-
-    $('#y-out').innerHTML =
-      line('Salary', sal) +
-      line('13th month, spread', thirteenth) +
-      line('Five paid leave days, spread', leave) +
-      line('Contributions', con) +
-      line('Allowances', all) +
-      line('Per month', monthly, 'grand') +
-      line('Per year', annual, 'grand',
-        sal > 0 ? 'That is ' + multiple.toFixed(2) + '× the salary. Budgeting the salary alone understates it by ' + peso(annual - sal * 12) + ' a year.' : '');
-  }
-
-  ['#y-sal', '#y-con', '#y-all'].forEach((id) => $(id).addEventListener('input', render));
-  render();
-})();
-
-/* ---- sleep log --------------------------------------------------------- */
-/*
- * Stored in localStorage, which is this browser on this device only. That is a
- * deliberate limit rather than an oversight: the page's shared-database
- * capability would make the artifact organization-internal and break the
- * "anyone with the link" sharing already in use, which is not a trade to make
- * on the reader's behalf. Every read and write is guarded — localStorage throws
- * in a private window and can come back empty.
- */
-const SLEEP_KEY = 'cub-sleep-v1';
-
-const loadSleep = () => {
-  try {
-    const raw = localStorage.getItem(SLEEP_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-};
-const saveSleep = (nights) => {
-  try { localStorage.setItem(SLEEP_KEY, JSON.stringify(nights)); return true; } catch (e) { return false; }
-};
-
-let nights = loadSleep();
-
-/** Notes are free text typed by hand, and go into innerHTML. */
-const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-function renderSleep() {
-  const sorted = [...nights].sort((a, b) => (a.date < b.date ? -1 : 1));
-  const scored = sorted.filter((n) => typeof n.score === 'number');
-
-  if (!sorted.length) {
-    $('#slog-summary').textContent = '';
-    $('#slog-chart').innerHTML = '';
-    $('#slog-list').innerHTML =
-      '<p class="slog-empty">Nothing logged yet. Open Oura in the morning and copy the numbers across &mdash; ' +
-      'after a week or so the trend starts being worth more than any single night.</p>';
-    return;
-  }
-
-  const recent = scored.slice(-7);
-  const avg = recent.length
-    ? Math.round(recent.reduce((t, n) => t + n.score, 0) / recent.length)
-    : null;
-  const hours = sorted.filter((n) => typeof n.hours === 'number').slice(-7);
-  const avgH = hours.length
-    ? (hours.reduce((t, n) => t + n.hours, 0) / hours.length).toFixed(1)
-    : null;
-
-  $('#slog-summary').textContent =
-    sorted.length + ' night' + (sorted.length === 1 ? '' : 's') +
-    (avg !== null ? ' \u00b7 last 7 average ' + avg : '') +
-    (avgH !== null ? ' \u00b7 ' + avgH + 'h' : '');
-
-  // One series over time, so no legend; only the latest bar is labelled.
-  const bars = scored.slice(-21);
-  $('#slog-chart').innerHTML = bars.length
-    ? '<div class="sbars">' + bars.map((n, i) => {
-        const band = n.score >= 80 ? 'ok' : n.score >= 65 ? 'low' : 'poor';
-        const last = i === bars.length - 1;
-        return '<div class="sbar' + (last ? ' last' : '') + '" data-band="' + band + '"' +
-          ' style="height:' + Math.max(4, n.score) + '%"' +
-          ' title="' + n.date + ': ' + n.score + '">' +
-          (last ? '<span>' + n.score + '</span>' : '') + '</div>';
-      }).join('') + '</div>' +
-      '<div class="saxis"><span>' + bars[0].date + '</span><span>' + bars[bars.length - 1].date + '</span></div>'
-    : '';
-
-  $('#slog-list').innerHTML = [...sorted].reverse().slice(0, 14).map((n) => {
-    const g = gestationOn(n.date);
-    return '<div class="srow">' +
-      '<span class="sd">' + n.date + '</span>' +
-      '<span class="sw">' + (g ? g : '') + '</span>' +
-      '<span class="ss">' + (typeof n.score === 'number' ? n.score : '\u2014') +
-        (typeof n.hours === 'number' ? ' \u00b7 ' + n.hours + 'h' : '') +
-        (typeof n.hr === 'number' ? ' \u00b7 ' + n.hr + 'bpm' : '') + '</span>' +
-      '<span class="sfoot"><span>' + (n.note ? esc(n.note) : '') + '</span>' +
-        '<button class="sdel" type="button" data-date="' + n.date + '">Remove</button></span>' +
-    '</div>';
-  }).join('');
-
-  $$('.sdel').forEach((b) => b.addEventListener('click', () => {
-    nights = nights.filter((n) => n.date !== b.dataset.date);
-    saveSleep(nights);
-    renderSleep();
-  }));
-}
-
-/** The gestational age on a given night, so a score sits next to the stage. */
-function gestationOn(dateStr) {
-  const total = 280 - Math.round((civil(DATA.edd) - civil(dateStr)) / MS);
-  if (total < 0 || total > 320) return '';
-  return Math.floor(total / 7) + 'w' + (total % 7) + 'd';
-}
-
-$('#s-date').value = todayIso();
-$('#slog-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const date = $('#s-date').value;
-  if (!date) return;
-  const num = (sel, min, max) => {
-    const v = Number($(sel).value);
-    return $(sel).value !== '' && Number.isFinite(v) && v >= min && v <= max ? v : undefined;
-  };
-  const entry = {
-    date,
-    score: num('#s-score', 0, 100),
-    hours: num('#s-hours', 0, 16),
-    hr: num('#s-hr', 30, 140),
-    note: $('#s-note').value.trim() || undefined,
-  };
-  // One entry per night: re-saving the same date replaces it.
-  nights = [...nights.filter((n) => n.date !== date), entry];
-  if (!saveSleep(nights)) {
-    $('#slog-summary').textContent = 'Could not save \u2014 this browser is blocking storage.';
-  }
-  $('#s-score').value = ''; $('#s-hours').value = ''; $('#s-hr').value = ''; $('#s-note').value = '';
-  renderSleep();
-});
-
-renderSleep();
 
 /* ---- vitals ------------------------------------------------------------ */
 /* Status is labelled as well as coloured: colour alone is not an encoding. */
@@ -2179,49 +1371,6 @@ const STATUS_MARK = { good: '\u2713', watch: '\u25B3', urgent: '\u25B3', pending
   $('#vitals-list').innerHTML =
     '<div class="vgroup">Measured</div>' + measured.map(row).join('') +
     (waiting.length ? '<div class="vgroup">Not yet taken</div>' + waiting.map(row).join('') : '');
-})();
-
-/* ---- stage-gated prompts ----------------------------------------------- */
-/* Things that are not worth showing yet. Gated on the live week so they appear
-   on their own, rather than sitting in the list for eight months being ignored. */
-const STAGE_PROMPTS = [
-  {
-    from: 26,
-    until: 37,
-    title: 'Time to ask the birth-plan questions',
-    body: 'You are past 26 weeks. The questions for Dra. Villafria are on the Birth tab &mdash; her caesarean rate, her threshold, and who decides in the room. Ask them before 30 weeks so the plan is agreed calmly.',
-    view: 'birth',
-    cta: 'Open the questions',
-  },
-  {
-    from: 18,
-    until: 23,
-    title: 'The anomaly scan settles one big question',
-    body: 'This scan rules placenta previa in or out, which is the first thing that can decide the mode of birth. Worth asking about specifically.',
-    view: 'birth',
-    cta: 'Why it matters',
-  },
-  {
-    from: 34,
-    until: 43,
-    title: 'The birth plan settles about now',
-    body: 'Position is known from around 36 weeks. If a planned caesarean is the answer and it is elective, it is timed at 39 weeks or later.',
-    view: 'birth',
-    cta: 'See the dates',
-  },
-];
-
-(() => {
-  // Windows overlap by design — at 34-36 weeks both the questions prompt and
-  // the settles-now prompt apply. The later stage is the more useful one, so
-  // pick the highest start week that matches rather than the first listed.
-  const prompt = STAGE_PROMPTS
-    .filter((p) => now.weeks >= p.from && now.weeks < p.until)
-    .sort((a, b) => b.from - a.from)[0];
-  if (!prompt) return;
-  $('#stage-prompt').innerHTML =
-    '<div class="stage"><h3>' + prompt.title + '</h3><p>' + prompt.body + '</p>' +
-    '<button class="subtab" type="button" data-view="' + prompt.view + '">' + prompt.cta + '</button></div>';
 })();
 
 /* ---- birth day --------------------------------------------------------- */
@@ -2344,11 +1493,55 @@ function showDay(t) {
   showDay(civil(DATA.edd));
 })();
 
-/* ---- calendar ---------------------------------------------------------- */
-$('#callist').innerHTML = DATA.calendar.map(c =>
-  '<div class="calrow"><span class="d">' + c.date + '</span><span class="g">' + c.ga + '</span>' +
-  '<span><b>' + c.feast + '</b></span><span class="n">' + c.note + '</span></div>'
-).join('');
+/* ---- home: weight for this week ----------------------------------------- */
+/* Dani asked for the gain expected per week and the weight to expect on the
+   scale. Her figures are seeded in KNOWN, so this needs no setup. */
+(() => {
+  const el = $('#home-weight');
+  if (!el || !(wt.pre > 0 && wt.height > 0)) return;
+  const bmi = wt.pre / Math.pow(wt.height / 100, 2);
+  const band = gainBandFor(bmi);
+  const lb = (k) => Math.round(k * 2.2046226218);
+  const one = (k) => (Math.round(k * 10) / 10).toFixed(1);
+  const w = Math.min(Math.max(now.weeks, 14), 40);
+  const [lo, hi] = gainRange(w, band);
+
+  let rows = '';
+  for (let k = 14; k <= 40; k++) {
+    const [a, c] = gainRange(k, band);
+    const d = new Date(civil(DATA.edd) - (280 - k * 7) * MS);
+    const when = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    rows += '<tr' + (k === w ? ' class="is-now"' : '') + '><td>' + k + '</td><td>' + when +
+      '</td><td><b>' + lb(wt.pre + a) + '\u2013' + lb(wt.pre + c) + '</b></td><td>' +
+      one(wt.pre + a) + '\u2013' + one(wt.pre + c) + '</td></tr>';
+  }
+
+  el.innerHTML =
+    '<div class="wtnow"><div class="wtnow-big">' + lb(wt.pre + lo) + ' \u2013 ' + lb(wt.pre + hi) + ' lb</div>' +
+    '<div class="wtnow-sub">' + one(wt.pre + lo) + ' \u2013 ' + one(wt.pre + hi) + ' kg &middot; week ' + w +
+    ' &middot; that is ' + one(lo) + '\u2013' + one(hi) + 'kg gained so far</div>' +
+    '<div class="wtnow-rule">About a pound a week. Weigh in the morning, before breakfast.</div></div>' +
+    '<details class="wttable"><summary>Every week to the due date</summary>' +
+    '<table class="wtt"><thead><tr><th>Wk</th><th>Date</th><th>lb</th><th>kg</th></tr></thead><tbody>' +
+    rows + '</tbody></table></details>';
+})();
+
+/* ---- home: prayer for today --------------------------------------------- */
+/* Rotates every third day, deterministically from the date, so it is the same
+   prayer on the same day on every device and does not jump about on reload. */
+(() => {
+  const el = $('#prayer-today');
+  if (!el) return;
+  const pool = DATA.weeks.filter((w) => w.prayer && w.prayer.body);
+  if (!pool.length) return;
+  const epoch = Math.floor(todayManila() / MS);
+  const slot = Math.floor(epoch / 3);
+  const p = pool[((slot % pool.length) + pool.length) % pool.length].prayer;
+  const until = 3 - (epoch - slot * 3);
+  el.innerHTML = '<div class="pray"><h3>A prayer ' + (p.intention || '') + '</h3>' +
+    '<div class="prose">' + p.body + '</div>' +
+    '<p class="praymeta">A different one in ' + until + ' day' + (until === 1 ? '' : 's') + '.</p></div>';
+})();
 
 /* ---- navigation -------------------------------------------------------- */
 function show(view) {
@@ -2358,7 +1551,11 @@ function show(view) {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 $$('[data-view]').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
-$('#toflags').addEventListener('click', () => show('flags'));
+$('#toflags').addEventListener('click', () => {
+  show('birth');
+  const t = $('[data-sub="b-flags"]');
+  if (t) t.click();
+});
 
 $$('.subtab[data-sub]').forEach(b => b.addEventListener('click', () => {
   const group = b.closest('.sub');
