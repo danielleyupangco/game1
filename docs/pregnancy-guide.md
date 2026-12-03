@@ -250,6 +250,59 @@ means.
 
 All timings are the standard schedule; Dra. Villafria sets the actual plan.
 
+### The reminder schedule, to the birth
+
+**Dated off the 22 May due date, so every row moves if that does.** Nothing
+here is a to-do for today — it is the order things arrive in, so none of them
+arrives as a surprise.
+
+| Weeks | Dates | What it is |
+| --- | --- | --- |
+| **16–18** | **5–19 Dec** | **Prenatal and iron.** The prenatal is prescribed and not being taken. **Ask for ferritin** — never ordered, and haemoglobin only shows whether the tank is dry, not how much is left. |
+| **18–22** | **19 Dec – 16 Jan** | **The anomaly scan. The big one.** Book it early in the window. Say if there is still no movement — though with an anterior placenta, nearer 20–22 weeks is expected. |
+| 20 | 2 Jan | **Halfway.** Pre-eclampsia becomes possible from here, so the headache / vision / swelling trio starts mattering. |
+| **24–28** | **30 Jan – 27 Feb** | **Glucose test and a repeat blood count.** The early normal results do **not** cover this — see below. Decide on iron once the count is back. |
+| 24+ | from 30 Jan | Flu vaccine, if not already had. |
+| **27–36** | **20 Feb – 24 Apr** | **Tdap — in every pregnancy, whatever you have had before.** Earlier in the window beats later. |
+| 28 | 27 Feb | Visits move to every two weeks. |
+| 32–34 | 27 Mar – 10 Apr | Growth scan and the baby's position. |
+| 32–36 | 27 Mar – 24 Apr | RSV vaccine, where available. |
+| By 34 | 10 Apr | Cord blood decision, hospital pre-registration, birth plan, backup doctor. |
+| 35–37 | 17 Apr – 1 May | GBS swab. |
+| 36 | 24 Apr | Weekly visits start. **Hospital bag packed.** Labour signs and when to go in. |
+| 39–40 | 15–22 May | Induction and overdue plan. |
+
+#### Two corrections to the version going round
+
+**Anti-D at 28 weeks is off the list.** Blood type came back **Rh positive** on
+3 December. Anti-D exists to stop an Rh-negative mother reacting to an
+Rh-positive baby, so there is nothing here to prevent — none at 28 weeks, none
+after the birth.
+
+**Tdap is not conditional.** A list that says "only if your last shot wasn't
+Tdap" is wrong. **One dose in every pregnancy, 27–36 weeks, regardless of
+vaccine history** — the point is antibodies crossing to this baby before he is
+old enough for his own, not the mother's immunity.
+
+#### Why the early bloods do not cancel the 24–28 week tests
+
+**The glucose test.** HbA1c 5.2% and fasting glucose 76 were both normal — but
+those looked for **diabetes that was already there**. The 24–28 week test looks
+for **diabetes the pregnancy creates**, driven by placental hormones that did
+not exist at five weeks. A normal early HbA1c is especially weak reassurance,
+because it often stays normal in women who do turn out to have it.
+
+**The blood count.** Haemoglobin 13.5 was taken at 4w6d, before blood volume
+expanded and before iron demand climbed. It does not carry forward.
+
+#### Still never ordered
+
+**Ferritin** and **varicella IgG**. Both were missing from the original request
+form and neither has appeared since. Ferritin belongs with the 16–18 week iron
+conversation; varicella is a one-line question at any visit.
+
+*Dates computed from the 22 May 2027 due date. Tdap guidance from [CDC](https://www.cdc.gov/pertussis/vaccines/tdap-vaccination-during-pregnancy.html) and ACOG. Verified 2026-12-03.*
+
 ### The second trimester, dated
 
 **Weeks 14 to 27 — 21 November 2026 to 26 February 2027.** Everything below is
