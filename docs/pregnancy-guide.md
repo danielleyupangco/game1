@@ -1510,6 +1510,76 @@ and needs a call, not endurance.
 
 ---
 
+### Where iron and calcium actually stand
+
+**Asked 3 December. Two different answers: one is better than it looked, the
+other cannot be answered by a blood test at all.**
+
+#### Iron — the September picture was genuinely reassuring
+
+**Not just the haemoglobin.** The full blood count carried four iron-relevant
+numbers and all four were normal:
+
+| | Result | Range | |
+| --- | --- | --- | --- |
+| Haemoglobin | **13.5** g/dL | 12.3–16.0 | Not anaemic |
+| MCV — average red cell size | **88** fL | 80–96 | Mid-range. Small cells point to low iron; these are not small |
+| MCH — haemoglobin per cell | **29** pg | 27.5–33.2 | Normal |
+| **RDW — variation in cell size** | **12.3** % | 11.6–14.6 | **Bottom half of the range** |
+
+**RDW is the one worth knowing about.** When iron runs short, the body starts
+making smaller cells alongside the older normal ones, so the *variation* in
+size rises — and it rises **before** haemoglobin falls. It is the earliest of
+these numbers to move. Hers sat in the lower half of normal, which is the
+opposite of an early warning.
+
+**On the MCHC of 32.8, flagged `watch`.** It is marginally below range, it is
+**calculated rather than measured**, and an isolated low MCHC alongside a normal
+MCV, MCH and RDW does not describe iron deficiency. It is noise.
+
+**So why is ferritin still on the list?** Because every number above was drawn at
+**4w6d — before any of the demand arrived.** Blood volume expands through the
+second trimester and the baby takes iron whatever is left. A good picture in
+September describes September. **Haemoglobin tells you whether the tank has run
+dry; ferritin tells you how much is left in it**, and only one of those has been
+measured.
+
+**And nothing is going in.** The prenatal was prescribed on 2 October and is not
+being taken, so there is no supplemental iron at all.
+
+#### Calcium — never measured, and measuring it would not help
+
+**There is no calcium result because none was ordered. The more useful point is
+that ordering one would not answer the question.**
+
+**The body holds blood calcium inside a very narrow band, and takes it from bone
+to do so.** A normal serum calcium is therefore entirely compatible with months
+of inadequate intake — it means the regulation is working, not that the diet is.
+The Institute of Medicine puts it flatly: **there is no biochemical assay that
+reflects calcium nutritional status.**
+
+**The nearest related number she does have is vitamin D at 29.6**, just under the
+usual 30 cutoff — and vitamin D is what drives calcium absorption in the first
+place.
+
+**The requirement is 1,000mg a day, and — genuinely counterintuitive — it does
+not go up in pregnancy.** Not because the baby needs little; he takes about 30g
+over the pregnancy, most of it in the third trimester. It is because the
+absorption machinery roughly **doubles** instead, driven by a doubling of active
+vitamin D. Intake stays the same; efficiency rises to meet the bill.
+
+**One thing worth raising with Dra. Villafria.** WHO recommends calcium
+supplementation of 1.5–2g a day **in populations whose dietary calcium is low**,
+to reduce the risk of pre-eclampsia — a higher figure than the 1,000mg US
+recommendation, aimed at a different problem. Dairy intake in the Philippines is
+typically low. **Whether that applies to one person depends on what she actually
+eats**, which no test will tell her and a conversation will.
+
+**If calcium is started, keep it four hours from the levothyroxine.** Calcium is
+one of the two things that block its absorption.
+
+*Sources: [IOM Dietary Reference Intakes for Calcium and Vitamin D](https://www.ncbi.nlm.nih.gov/books/NBK56060/); [WHO calcium supplementation in pregnancy, via NCBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC5561751); CBC values from Lab 26596449, 18 September 2026. Verified 2026-12-03. Confidence: high on the blood count and what it does and does not cover, and on there being no blood test for calcium status; the WHO point is a population-level recommendation being raised as a question, not advice to start a supplement.*
+
 ### Levothyroxine — how to take it, and when it gets reviewed
 
 **Started 31 October: TFOUR 50mcg, one tablet daily.** The full reasoning,
