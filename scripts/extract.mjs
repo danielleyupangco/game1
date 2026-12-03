@@ -14,6 +14,7 @@ export const DOCS = {
   nico: readFileSync(new URL('../docs/nico-dad-guide.md', import.meta.url), 'utf8'),
   prayer: readFileSync(new URL('../docs/prayer-book.md', import.meta.url), 'utf8'),
   medical: readFileSync(new URL('../docs/medical-log.md', import.meta.url), 'utf8'),
+  raising: readFileSync(new URL('../docs/raising.md', import.meta.url), 'utf8'),
   buy: readFileSync(new URL('../docs/buy-list.md', import.meta.url), 'utf8'),
   checkin: readFileSync(new URL('../docs/check-in.md', import.meta.url), 'utf8'),
 };

@@ -553,6 +553,51 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .sizeart-t b{display:block;font-family:var(--display);font-size:1.5rem;
   color:#8C4F4F;letter-spacing:-.01em}
 .sizeart-t span{font-size:.82rem;color:var(--fg-mute)}
+
+/* ---- seven tabs have to fit a 390px phone ------------------------------ */
+.tabs-in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-in::-webkit-scrollbar{display:none}
+@media (max-width:430px){
+  .tabs-in{padding-inline:10px;gap:0}
+  .tab{font-size:.78rem;padding:.7rem .42rem;letter-spacing:-.01em}
+}
+
+/* ---- the month tables read as cards on a phone ------------------------- */
+/* Three columns of prose do not fit 390px; the third was being cut off. */
+@media (max-width:620px){
+  #r-y1 table,#r-y2 table,#r-y3 table,
+  #r-y1 tbody,#r-y2 tbody,#r-y3 tbody,
+  #r-y1 tr,#r-y2 tr,#r-y3 tr,
+  #r-y1 td,#r-y2 td,#r-y3 td{display:block;width:auto}
+  #r-y1 thead,#r-y2 thead,#r-y3 thead{display:none}
+  /* table has a global min-width:420px for the scrolling wrapper; the card
+     layout must drop it or the rows stay 420px wide inside a 390px phone. */
+  #r-y1 table,#r-y2 table,#r-y3 table{border:0;background:none;min-width:0;width:100%}
+  #r-y1 .tw,#r-y2 .tw,#r-y3 .tw{overflow-x:visible;border:0;background:none;border-radius:0}
+  #r-y1 tr,#r-y2 tr,#r-y3 tr{background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:.85rem .95rem 1rem;margin:0 0 .7rem;
+    box-shadow:var(--shadow)}
+  #r-y1 td,#r-y2 td,#r-y3 td{border:0;padding:0}
+  #r-y1 td:first-child,#r-y2 td:first-child,#r-y3 td:first-child{
+    font-family:var(--display);font-size:1.45rem;line-height:1;color:#8C4F4F;
+    margin-bottom:.5rem}
+  /* A label before the number reads correctly at every value; "1 months"
+     does not. */
+  #r-y1 td:first-child::before,#r-y2 td:first-child::before,#r-y3 td:first-child::before{
+    content:"Month ";font-family:var(--body);font-size:.72rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--fg-mute)}
+  #r-y1 td:nth-child(2),#r-y2 td:nth-child(2),#r-y3 td:nth-child(2),
+  #r-y1 td:nth-child(3),#r-y2 td:nth-child(3),#r-y3 td:nth-child(3){
+    font-size:.93rem;line-height:1.5}
+  #r-y1 td:nth-child(2)::before,#r-y2 td:nth-child(2)::before,#r-y3 td:nth-child(2)::before,
+  #r-y1 td:nth-child(3)::before,#r-y2 td:nth-child(3)::before,#r-y3 td:nth-child(3)::before{
+    display:block;font-size:.68rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--fg-mute);margin:.55rem 0 .15rem}
+  #r-y1 td:nth-child(2)::before,#r-y2 td:nth-child(2)::before,#r-y3 td:nth-child(2)::before{
+    content:"He can"}
+  #r-y1 td:nth-child(3)::before,#r-y2 td:nth-child(3)::before,#r-y3 td:nth-child(3)::before{
+    content:"What that asks of you"}
+}
 </style>
 
 <header class="top">
@@ -572,7 +617,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 </header>
 
 <nav class="tabs"><div class="tabs-in" role="tablist">
-<button class="tab" role="tab" id="tab-home" data-view="home" aria-selected="true">Home</button><button class="tab" role="tab" id="tab-move" data-view="move" aria-selected="false">Move</button><button class="tab" role="tab" id="tab-buy" data-view="buy" aria-selected="false">Buy</button><button class="tab" role="tab" id="tab-nico" data-view="nico" aria-selected="false">Nico</button><button class="tab" role="tab" id="tab-birth" data-view="birth" aria-selected="false">Birth</button><button class="tab" role="tab" id="tab-results" data-view="results" aria-selected="false">Results</button>
+<button class="tab" role="tab" id="tab-home" data-view="home" aria-selected="true">Home</button><button class="tab" role="tab" id="tab-move" data-view="move" aria-selected="false">Move</button><button class="tab" role="tab" id="tab-buy" data-view="buy" aria-selected="false">Buy</button><button class="tab" role="tab" id="tab-raise" data-view="raise" aria-selected="false">Raise</button><button class="tab" role="tab" id="tab-nico" data-view="nico" aria-selected="false">Nico</button><button class="tab" role="tab" id="tab-birth" data-view="birth" aria-selected="false">Birth</button><button class="tab" role="tab" id="tab-results" data-view="results" aria-selected="false">Results</button>
 </div></nav>
 
 <main>
@@ -660,6 +705,51 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 <hr></div></section>
 
 <section class="view" id="view-buy" hidden><h2 class="view-title">Buy</h2><p class="lede">In the order it makes sense to buy. Tick as you go &mdash; saved on this device only.</p><div id="buylist" class="buys"></div></section>
+
+<section class="view" id="view-raise" hidden><h2 class="view-title">Raise</h2><p class="lede">What MacArthur asked for, turned into what it means before he can walk or talk.</p>
+  <div class="sub" role="tablist">
+    <button class="subtab" role="tab" data-sub="r-why" aria-selected="true">The charter</button>
+    <button class="subtab" role="tab" data-sub="r-y1" aria-selected="false">Year 1</button>
+    <button class="subtab" role="tab" data-sub="r-y2" aria-selected="false">Year 2</button>
+    <button class="subtab" role="tab" data-sub="r-y3" aria-selected="false">Year 3</button>
+    <button class="subtab" role="tab" data-sub="r-check" aria-selected="false">Is it working</button>
+  </div>
+  <div class="prose subview" id="r-why"><p><strong>MacArthur asked for eight things.</strong> They are not eight virtues to install. They are eight things that grow, and most of them have a root that goes down in the first three years.</p>
+<div class="tw"><table><thead><tr><th>He prayed for</th><th>Which in a small boy means</th></tr></thead><tbody><tr><td><strong>Strong enough to know when he is weak</strong></td><td>Being allowed to say <em>I can't</em> without it costing him anything</td></tr><tr><td><strong>Brave enough to face himself when afraid</strong></td><td>Fear named out loud in the house, by adults, first</td></tr><tr><td><strong>Proud and unbending in honest defeat</strong></td><td>Losing without being rescued, and without being shamed</td></tr><tr><td><strong>Humble and gentle in victory</strong></td><td>Winning noticed quietly, never performed</td></tr><tr><td><strong>Wishes that do not take the place of deeds</strong></td><td>Being handed the hard half of a task, not watching it done</td></tr><tr><td><strong>To know Thee, and to know himself</strong></td><td>Prayer as something the house does, not something he is tested on</td></tr><tr><td><strong>Compassion for those who fail</strong></td><td>Seeing his parents fail, apologise, and continue</td></tr><tr><td><strong>A sense of humour, and humility</strong></td><td>A home where adults are not the most serious thing in the room</td></tr></tbody></table></div>
+<p><strong>None of this is taught at two.</strong> All of it is absorbed. The whole of 0–3 is the laying of the floor these stand on.</p>
+<hr><p><strong>For the first three years, the answer to distress is to go to him.</strong></p>
+<p>This can look like the opposite of what MacArthur asked. It is not. It is the precondition.</p>
+<p><strong>The evidence is unusually counterintuitive and worth knowing properly.</strong> The Minnesota longitudinal study followed children from infancy into adulthood. The infants with reliably responsive caregivers became <strong>the most self-reliant later</strong> — rated by teachers who did not know their history as better at recovering from upset and more able to act on their own.</p>
+<p><strong>And the reverse finding is the one that matters most here.</strong> Infants whose cries were not reliably answered looked <em>precociously independent</em> in infancy — the toddler who needs nobody. Those same children were later measured as <strong>more dependent on their teachers</strong>, not less. <strong>Early self-sufficiency in a baby is not strength. It is usually a child who has stopped asking.</strong></p>
+<p><strong>So the order is: security first, difficulty second.</strong> A boy who is certain someone comes is a boy who will later walk toward hard things, because he has somewhere to come back to. Resilience is not built by withholding comfort in infancy. It is built on the comfort, afterwards.</p>
+<p><strong>What &quot;hard later&quot; actually means, and when it starts.</strong> From roughly three, and in small doses before then: <em>let him struggle with what he can survive</em>. The zip he can nearly do. The tower he keeps knocking over. The wait before the thing he wants. <strong>Frustration he can recover from is the training. Distress he cannot is not</strong> — and in the first year the line between them sits close to the beginning.</p>
+<blockquote><p><strong>The one rule that resolves most arguments about this.</strong> Comfort is never the thing being rationed. What gets gradually handed over is <em>the task</em>. Go to him every time. Do the thing for him less and less.</p></blockquote>
+<p><em>Evidence: the Minnesota study's findings are correlational and probabilistic rather than deterministic, and the researchers themselves say so. Nothing here guarantees an outcome. It describes a bet with good odds.</em></p>
+<hr><p><strong>A yaya is not a dilution of this. She is a second attachment figure, and the research is clear that a child can hold several.</strong> What matters is that each of them is consistent, not that there is only one.</p>
+<p><strong>What transfers, and so has to be agreed out loud:</strong></p>
+<ul><li><strong>Going to him when he cries.</strong> If the house is split on this, he gets the average of two philosophies, which is the one thing that does not work.</li><li><strong>Not rescuing him from small struggles.</strong> The hardest one to hand over. Helping is what good carers do, and this asks for restraint instead.</li><li><strong>How failure is spoken about.</strong> <em>&quot;You didn't manage it yet&quot;</em> and <em>&quot;never mind, I'll do it&quot;</em> produce different boys.</li><li><strong>Not shaming.</strong> No <em>&quot;big boys don't cry&quot;</em>, from anyone, in any language.</li></ul>
+<p><strong>The things to keep for yourselves, deliberately.</strong> Not because a yaya cannot do them, but because they are where the relationship is built: <strong>bedtime, the reading, comfort after a real fright, and the apology after you get it wrong.</strong></p>
+<p><strong>And the hardest line to hold.</strong> He will sometimes prefer her. That is the system working, not a verdict on you.</p>
+<hr></div>
+  <div class="prose subview" id="r-y1" hidden><p><strong>He is learning one thing this year: whether the world answers.</strong> Everything below is in service of that.</p>
+<div class="tw"><table><thead><tr><th>Month</th><th>What he can do</th><th>What that asks of you</th></tr></thead><tbody><tr><td><strong>0</strong></td><td>Sees to about 30cm — the distance to your face. Knows your voice already.</td><td>Hold him. There is no over-holding at this age and nothing to teach yet.</td></tr><tr><td><strong>1</strong></td><td>Calms when picked up. Looks at faces. Startles and needs settling.</td><td>Answer every time. This is the month the floor is poured.</td></tr><tr><td><strong>2</strong></td><td><strong>The social smile — the first thing he does for you rather than himself.</strong> Holds head up on tummy.</td><td>Smile back, every time. He is learning that what he does changes your face.</td></tr><tr><td><strong>3</strong></td><td>Coos. Finds his hands. Settles into something like a rhythm.</td><td>Start a bedtime shape. Not a schedule — a sequence he recognises.</td></tr><tr><td><strong>4</strong></td><td>Laughs. Makes sounds to get your attention and waits for an answer.</td><td>Answer the sounds like conversation. This is the first turn-taking of his life.</td></tr><tr><td><strong>5</strong></td><td>Rolls. Reaches and misses. Grabs hair, glasses, lips.</td><td><strong>The first restraint: let him reach and miss a few times before you close the gap.</strong></td></tr><tr><td><strong>6</strong></td><td><strong>Knows familiar people.</strong> Sits propped. Blows raspberries. Starts solids.</td><td>Let him touch the food, and the mess. Eating is a skill, not an intake target.</td></tr><tr><td><strong>7</strong></td><td>Passes things hand to hand. Babbles with purpose.</td><td>Narrate what you are doing. He is collecting language long before he uses it.</td></tr><tr><td><strong>8</strong></td><td>Sits unsupported. Looks for things that fall out of sight.</td><td>Play things-disappear-and-return. You are teaching that gone is not forever.</td></tr><tr><td><strong>9</strong></td><td><strong>Stranger wariness and reacting when you leave — both are signs of attachment, not of fragility.</strong> Responds to his name.</td><td>Say goodbye properly and go. Slipping out when he is distracted costs more than the tears you avoided.</td></tr><tr><td><strong>10</strong></td><td>Pulls to stand. Bangs things together. Lifts arms to be picked up.</td><td>Pick him up. Also: let the standing-up-and-falling happen on a soft floor.</td></tr><tr><td><strong>11</strong></td><td>Cruises the furniture. Understands <em>no</em>. Waves.</td><td><strong>First honest defeats: he will want what he cannot have. Hold the line warmly and do not explain it twelve times.</strong></td></tr></tbody></table></div>
+<p><em>CDC checkpoints this year: 2, 4, 6 and 9 months. Those four are the evidence-based ones; the months between are the gradient between them.</em></p>
+<hr></div>
+  <div class="prose subview" id="r-y2" hidden><p><strong>The year he discovers he is a separate person with his own will, and tests whether that costs him your love.</strong> It does not. That is the whole lesson.</p>
+<div class="tw"><table><thead><tr><th>Month</th><th>What he can do</th><th>What that asks of you</th></tr></thead><tbody><tr><td><strong>12</strong></td><td><strong>Walks holding on. Says mama or dada and means it. Plays pat-a-cake.</strong></td><td>Celebrate quietly. <em>Humble and gentle in victory</em> starts with how you treat his.</td></tr><tr><td><strong>13</strong></td><td>Puts things in containers and takes them out. Points at what he wants.</td><td>Make him point rather than pre-empting. A want he expresses is worth more than one you guess.</td></tr><tr><td><strong>14</strong></td><td><strong>Walks.</strong> Falls constantly. Gets up.</td><td><strong>Do not gasp.</strong> He reads your face to decide how bad it was. Let the small falls be small.</td></tr><tr><td><strong>15</strong></td><td>Copies other children. Shows you things he likes. Tries 1–2 real words.</td><td>Look at what he shows you, every time. Being found interesting is how a child learns he is worth listening to.</td></tr><tr><td><strong>16</strong></td><td>Feeds himself with fingers, badly. Hugs a toy.</td><td>Let the meal be slow and wrong. You are trading tidiness for competence.</td></tr><tr><td><strong>17</strong></td><td>Follows a simple instruction with a gesture. Scribbles.</td><td>Give him real jobs — carry this, put that there. <em>Deeds, not wishes</em>, starts absurdly early.</td></tr><tr><td><strong>18</strong></td><td><strong>Moves away from you, then checks you are still there.</strong> Tries 3+ words. Helps when being dressed.</td><td>Be there when he checks. That glance back is the whole relationship in one gesture.</td></tr><tr><td><strong>19</strong></td><td>Big feelings, no words for them. First real tantrums.</td><td>Name the feeling, hold the limit. <em>&quot;You're angry. We're still not having it.&quot;</em> Both halves matter.</td></tr><tr><td><strong>20</strong></td><td>Pretends — feeds a toy, talks into a brick.</td><td>Join the pretending. This is where empathy is rehearsed before it is needed.</td></tr><tr><td><strong>21</strong></td><td>Climbs on and off things. Tries a spoon.</td><td>Let him. Supervised risk is the cheapest resilience available.</td></tr><tr><td><strong>22</strong></td><td>Says no, firmly and often. Wants to do it himself.</td><td>Let him do it himself whenever the cost is only time.</td></tr><tr><td><strong>23</strong></td><td>Notices when another child is upset.</td><td>Point it out. <em>&quot;He's sad.&quot;</em> <strong>Compassion for those who fail starts as noticing.</strong></td></tr></tbody></table></div>
+<p><em>CDC checkpoints this year: 12, 15 and 18 months. Screening is recommended at 18 months.</em></p>
+<hr></div>
+  <div class="prose subview" id="r-y3" hidden><p><strong>The year he starts being able to hear why, and the year the hard part properly begins.</strong></p>
+<div class="tw"><table><thead><tr><th>Month</th><th>What he can do</th><th>What that asks of you</th></tr></thead><tbody><tr><td><strong>24</strong></td><td><strong>Two words together. Runs. Kicks a ball. Looks at your face to decide how to react.</strong></td><td>Be the face worth reading. He is outsourcing his emotional judgement to you.</td></tr><tr><td><strong>25</strong></td><td>Plays near other children, not yet with them.</td><td>Do not force sharing. It is beyond him and the lesson lands as shame.</td></tr><tr><td><strong>26</strong></td><td>Follows a routine without being told each step.</td><td>Keep routines plain and few. Predictability is what frees him to be brave elsewhere.</td></tr><tr><td><strong>27</strong></td><td>Shows you what he can do — <em>look at me</em>.</td><td>Watch. Praise the effort and the specific thing, not the boy in general.</td></tr><tr><td><strong>28</strong></td><td>Simple problem-solving. Twists, turns, opens.</td><td><strong>Wait longer than is comfortable before helping.</strong> Count to ten. Most of the time he gets it.</td></tr><tr><td><strong>29</strong></td><td>Says <em>I</em>, <em>me</em>, <em>we</em>. Takes some clothes off.</td><td>Give him the slow job. Dressing himself is twenty minutes and worth every one.</td></tr><tr><td><strong>30</strong></td><td><strong>About 50 words. Jumps with both feet. Pretends properly.</strong></td><td>Ask questions you do not know the answer to.</td></tr><tr><td><strong>31</strong></td><td>Follows two-step instructions.</td><td>Give two-step instructions. Then let the forgetting have a consequence you can both live with.</td></tr><tr><td><strong>32</strong></td><td>Loses at things, and minds.</td><td><strong>Let him lose. Do not throw the game.</strong> Sit with him afterwards. <em>Proud and unbending in honest defeat</em> is practised here, badly, for years.</td></tr><tr><td><strong>33</strong></td><td>Asks <em>why</em>, relentlessly.</td><td>Answer honestly, including <em>I don't know</em>. <em>To know himself is the foundation-stone of knowledge</em> — and honesty about not knowing is where that starts.</td></tr><tr><td><strong>34</strong></td><td>Talks well enough for strangers to understand. Draws a circle.</td><td>Let him speak for himself. Do not translate him to other adults.</td></tr><tr><td><strong>35</strong></td><td><strong>Calms within about ten minutes after you leave.</strong> Joins other children.</td><td>Leave sometimes. He needs to discover that you going is survivable and that you come back.</td></tr></tbody></table></div>
+<p><em>CDC checkpoints this year: 24, 30 and 36 months. Screening is recommended at 30 months.</em></p>
+<hr></div>
+  <div class="prose subview" id="r-check" hidden><p><strong>Not by how advanced he is.</strong> CDC's milestones describe what <strong>75% of children</strong> do by an age. They are a conversation with the paediatrician, not a standard and not a score. A boy who walks at 17 months is not behind a boy who walks at 11.</p>
+<p><strong>The signs that actually matter, none of which are on a checklist:</strong></p>
+<ul><li><strong>He comes to you when hurt</strong>, rather than going quiet</li><li><strong>He tries again</strong> after something does not work, without first looking to see whether you will do it</li><li><strong>He looks back at you</strong> across a room, and goes on playing</li><li><strong>He lets you comfort him and then leaves again</strong></li><li><strong>He notices when someone else is upset</strong></li></ul>
+<p><strong>And the one that tells you it is going wrong:</strong> a toddler who stops asking. Precocious self-sufficiency in a very small child is the finding from Minnesota, and it is the thing to watch for rather than be proud of.</p>
+<hr><p><strong>He will learn most of this from watching you two, not from anything either of you says to him.</strong> How you lose an argument. Whether you apologise. Whether you are kind to people who cannot do anything for you. Whether you can laugh at yourselves.</p>
+<p><strong>MacArthur's last request was for a sense of humour</strong> — <em>so that he may always be serious, yet never take himself too seriously.</em> It is the only line in the prayer that cannot be taught deliberately at all. He will simply absorb the temperature of the house.</p>
+<p><em>Sources: <a href="https://www.brookings.edu/articles/getting-attached-parental-attachment-and-child-development/" target="_blank" rel="noopener">Minnesota longitudinal study, via Brookings</a>; <a href="https://www.cdc.gov/act-early/milestones/key-points.html" target="_blank" rel="noopener">CDC developmental milestone checklists, revised 2022</a>, which set milestones at the age 75% of children reach them and are explicitly not standards. Compiled 3 December 2026. Confidence: high on the milestones at CDC's checkpoint ages and on the attachment findings as described; the months between checkpoints are reasonable interpolation, and every parenting judgement here is a judgement, not a finding.</em></p></div></section>
 
 <section class="view" id="view-nico" hidden><h2 class="view-title">Nico</h2><p class="lede">What to do, when. Three screens, nothing else.</p>
   <div class="sub" role="tablist">

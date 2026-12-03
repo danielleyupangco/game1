@@ -111,6 +111,15 @@ const prose = {
   meds: renderSection('medical', 'Medications'),
   checkinIntro: checkinIntro(),
   vitals: renderSection('medical', 'Vitals'),
+
+  raiseCharter: renderSection('raising', 'The charter'),
+  raiseStance: renderSection('raising', 'The stance: warm now, hard later'),
+  raiseYaya: renderSection('raising', 'When someone else does much of the daily care'),
+  raiseY1: renderSection('raising', 'Year one \u2014 months 0 to 11'),
+  raiseY2: renderSection('raising', 'Year two \u2014 months 12 to 23'),
+  raiseY3: renderSection('raising', 'Year three \u2014 months 24 to 35'),
+  raiseWorking: renderSection('raising', 'How to tell it is working'),
+  raiseEnd: renderSection('raising', 'For both of you, at the end'),
   glossary: renderSection('medical', 'Plain English'),
   birthday: renderSection('pregnancy', '13. Birth day — dates and signs'),
   birthplan: renderSection('pregnancy', '14. Birth plan — caesarean or vaginal'),
@@ -141,6 +150,7 @@ const TABS = [
   ['home', 'Home'],
   ['move', 'Move'],
   ['buy', 'Buy'],
+  ['raise', 'Raise'],
   ['nico', 'Nico'],
   ['birth', 'Birth'],
   ['results', 'Results'],
@@ -704,6 +714,51 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .sizeart-t b{display:block;font-family:var(--display);font-size:1.5rem;
   color:#8C4F4F;letter-spacing:-.01em}
 .sizeart-t span{font-size:.82rem;color:var(--fg-mute)}
+
+/* ---- seven tabs have to fit a 390px phone ------------------------------ */
+.tabs-in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-in::-webkit-scrollbar{display:none}
+@media (max-width:430px){
+  .tabs-in{padding-inline:10px;gap:0}
+  .tab{font-size:.78rem;padding:.7rem .42rem;letter-spacing:-.01em}
+}
+
+/* ---- the month tables read as cards on a phone ------------------------- */
+/* Three columns of prose do not fit 390px; the third was being cut off. */
+@media (max-width:620px){
+  #r-y1 table,#r-y2 table,#r-y3 table,
+  #r-y1 tbody,#r-y2 tbody,#r-y3 tbody,
+  #r-y1 tr,#r-y2 tr,#r-y3 tr,
+  #r-y1 td,#r-y2 td,#r-y3 td{display:block;width:auto}
+  #r-y1 thead,#r-y2 thead,#r-y3 thead{display:none}
+  /* table has a global min-width:420px for the scrolling wrapper; the card
+     layout must drop it or the rows stay 420px wide inside a 390px phone. */
+  #r-y1 table,#r-y2 table,#r-y3 table{border:0;background:none;min-width:0;width:100%}
+  #r-y1 .tw,#r-y2 .tw,#r-y3 .tw{overflow-x:visible;border:0;background:none;border-radius:0}
+  #r-y1 tr,#r-y2 tr,#r-y3 tr{background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:.85rem .95rem 1rem;margin:0 0 .7rem;
+    box-shadow:var(--shadow)}
+  #r-y1 td,#r-y2 td,#r-y3 td{border:0;padding:0}
+  #r-y1 td:first-child,#r-y2 td:first-child,#r-y3 td:first-child{
+    font-family:var(--display);font-size:1.45rem;line-height:1;color:#8C4F4F;
+    margin-bottom:.5rem}
+  /* A label before the number reads correctly at every value; "1 months"
+     does not. */
+  #r-y1 td:first-child::before,#r-y2 td:first-child::before,#r-y3 td:first-child::before{
+    content:"Month ";font-family:var(--body);font-size:.72rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--fg-mute)}
+  #r-y1 td:nth-child(2),#r-y2 td:nth-child(2),#r-y3 td:nth-child(2),
+  #r-y1 td:nth-child(3),#r-y2 td:nth-child(3),#r-y3 td:nth-child(3){
+    font-size:.93rem;line-height:1.5}
+  #r-y1 td:nth-child(2)::before,#r-y2 td:nth-child(2)::before,#r-y3 td:nth-child(2)::before,
+  #r-y1 td:nth-child(3)::before,#r-y2 td:nth-child(3)::before,#r-y3 td:nth-child(3)::before{
+    display:block;font-size:.68rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--fg-mute);margin:.55rem 0 .15rem}
+  #r-y1 td:nth-child(2)::before,#r-y2 td:nth-child(2)::before,#r-y3 td:nth-child(2)::before{
+    content:"He can"}
+  #r-y1 td:nth-child(3)::before,#r-y2 td:nth-child(3)::before,#r-y3 td:nth-child(3)::before{
+    content:"What that asks of you"}
+}
 </style>
 
 <header class="top">
@@ -769,6 +824,21 @@ ${panel('move', 'Move', `<div class="prose">${prose.move}</div>`,
 
 ${panel('buy', 'Buy', `<div id="buylist" class="buys"></div>`,
   `<p class="lede">In the order it makes sense to buy. Tick as you go &mdash; saved on this device only.</p>`)}
+
+${panel('raise', 'Raise', `
+  <div class="sub" role="tablist">
+    <button class="subtab" role="tab" data-sub="r-why" aria-selected="true">The charter</button>
+    <button class="subtab" role="tab" data-sub="r-y1" aria-selected="false">Year 1</button>
+    <button class="subtab" role="tab" data-sub="r-y2" aria-selected="false">Year 2</button>
+    <button class="subtab" role="tab" data-sub="r-y3" aria-selected="false">Year 3</button>
+    <button class="subtab" role="tab" data-sub="r-check" aria-selected="false">Is it working</button>
+  </div>
+  <div class="prose subview" id="r-why">${prose.raiseCharter}${prose.raiseStance}${prose.raiseYaya}</div>
+  <div class="prose subview" id="r-y1" hidden>${prose.raiseY1}</div>
+  <div class="prose subview" id="r-y2" hidden>${prose.raiseY2}</div>
+  <div class="prose subview" id="r-y3" hidden>${prose.raiseY3}</div>
+  <div class="prose subview" id="r-check" hidden>${prose.raiseWorking}${prose.raiseEnd}</div>`,
+  `<p class="lede">What MacArthur asked for, turned into what it means before he can walk or talk.</p>`)}
 
 ${panel('nico', 'Nico', `
   <div class="sub" role="tablist">
