@@ -598,6 +598,13 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
   #r-y1 td:nth-child(3)::before,#r-y2 td:nth-child(3)::before,#r-y3 td:nth-child(3)::before{
     content:"What that asks of you"}
 }
+
+.buydl{background:linear-gradient(135deg,#FDF2E7,#F8E4E6);border-radius:14px;
+  padding:.8rem .9rem;margin:0 0 .9rem;font-size:.9rem;line-height:1.5;color:#6B3550}
+.buydl b{color:#8C4F4F}
+.buywhen{margin:.15rem 0 .1rem;padding-left:2rem;font-size:.82rem;
+  color:var(--blush-deep);letter-spacing:.01em}
+.buywhen b{font-weight:700}
 </style>
 
 <header class="top">
@@ -2022,22 +2029,28 @@ function renderBuy() {
   // up with a cupboard full of the wrong size.
   const PHASES = [
     { name: 'Buy now — these have a lead time',
-      why: 'Big, delivered, or assembled. Worth doing while shopping is still comfortable.',
+      when: 'December to February', weeks: 'by 28 weeks',
+      why: 'Big, delivered, or assembled. Lead times are real and you will be less inclined to shop in April.',
       test: (b) => b.prio === 'High' && b.kind !== 'Consumable' && num(b.cost) >= 3000 },
     { name: 'Next — the ones she swore by',
+      when: 'January to March', weeks: 'by 32 weeks',
       why: 'CJ marked these MUST after actually living with them.',
       test: (b) => b.verdict === 'must' },
     { name: 'Then — the rest of the first wave',
-      why: 'High priority, one-time. Wanted before the birth, but no particular rush.',
+      when: 'February to mid-April', weeks: 'by 36 weeks',
+      why: 'High priority, one-time. Wanted before the birth, spread over whichever paydays suit.',
       test: (b) => b.prio === 'High' && b.kind !== 'Consumable' },
     { name: 'Closer to the time — consumables',
-      why: 'Buy small and late. Sizes change and none of it keeps.',
+      when: 'from mid-April', weeks: '34 weeks onward',
+      why: 'Deliberately last. Nappy sizes depend on his birth weight, and a stockpile bought in January is a cupboard of the wrong size.',
       test: (b) => b.kind === 'Consumable' },
     { name: 'When you get to it',
-      why: 'Medium priority. Useful, not urgent.',
+      when: 'no deadline', weeks: '',
+      why: 'Medium priority. Useful, not urgent, and nothing here blocks coming home.',
       test: (b) => b.prio === 'Medium' },
     { name: 'Only if you want to',
-      why: 'Low priority. This is where budgets quietly disappear.',
+      when: 'any time, or never', weeks: '',
+      why: 'Low priority. Easier to judge once he is here and you know what you actually reach for.',
       test: (b) => b.prio === 'Low' },
   ];
 
@@ -2054,13 +2067,25 @@ function renderBuy() {
   const rest = hits.filter((b) => !placed.has(b.item) && b.verdict !== 'skip');
   if (rest.length) groups.push([{ name: 'Everything else', why: '' }, rest]);
   const skips = hits.filter((b) => b.verdict === 'skip');
-  if (skips.length) groups.push([{ name: 'She regretted these',
+  if (skips.length) groups.push([{ name: 'She regretted these', when: 'never, ideally', weeks: '',
     why: 'Bought, then wished she had not. Here so that skipping them is a deliberate choice.' }, skips]);
 
   const peso = (n) => '₱' + Math.round(n).toLocaleString('en-PH');
   const firstCost = DATA.buy
     .filter((b) => b.verdict !== 'skip' && b.prio === 'High')
     .reduce((t, b) => t + num(b.cost), 0);
+
+  // 36 weeks is the honest deadline rather than the due date: babies arrive
+  // early, and the car seat in particular has to exist before he does.
+  // 36 weeks is 28 days before the due date, not 28 weeks.
+  const dl = new Date(civil(DATA.edd) - 28 * MS);
+  const dlTxt = dl.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const weeksLeft = Math.max(0, Math.round((dl - todayManila()) / MS / 7));
+
+  const deadline = '<div class="buydl"><b>Everything essential wants to be done by ' +
+    dlTxt + '</b> — 36 weeks, and ' + weeksLeft + ' weeks from today. ' +
+    'Not the due date: about one baby in ten comes early, and you cannot leave ' +
+    'the hospital without a car seat.</div>';
 
   const summary = '<div class="buysum"><b>' + highDone + ' of ' + high.length +
     '</b> of the first wave ticked off. The whole first wave ran to about <b>' +
@@ -2091,9 +2116,11 @@ function renderBuy() {
     '</label>';
   };
 
-  $('#buylist').innerHTML = summary + groups.map(([ph, items], n) =>
+  $('#buylist').innerHTML = deadline + summary + groups.map(([ph, items], n) =>
     '<section class="buyphase"><h3 class="buyphase-h"><span class="buyn">' + (n + 1) + '</span>' +
     ph.name + ' <span class="buyct">' + items.length + '</span></h3>' +
+    (ph.when ? '<p class="buywhen"><b>' + ph.when + '</b>' +
+      (ph.weeks ? ' · ' + ph.weeks : '') + '</p>' : '') +
     (ph.why ? '<p class="buywhy">' + ph.why + '</p>' : '') +
     items.map(item).join('') + '</section>').join('');
 
