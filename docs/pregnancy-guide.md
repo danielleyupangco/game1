@@ -266,16 +266,14 @@ computed from the 22 May due date, so if that date moves, these move with it.
 | 2 Jan | 20w0d | **Halfway.** Pre-eclampsia becomes a thing to watch from here. |
 | 30 Jan – 27 Feb | 24–28w | Glucose test (OGTT) |
 | 20 Feb | 27w0d | Tdap opens — **early in the window beats late** |
-| **27 Feb** | 28w0d | **Anti-D due, if Rh negative** — which still cannot be known |
+| ~~27 Feb~~ | 28w0d | ~~Anti-D if Rh negative~~ — **not needed. Rh positive, confirmed 3 December.** |
 | 26 Feb | 27w6d | Third trimester starts the next day |
 
 #### The four still outstanding from September, now with deadlines
 
-1. **Blood type and Rh.** Never ordered — the box on the request form was blank.
-   **This now has a hard date: if the blood type is Rh negative, the anti-D
-   injection is due at 28 weeks, which is 27 February.** It cannot be given
-   without knowing the type, and the test takes minutes. **Put it on the
-   29 November draw.**
+1. **~~Blood type and Rh.~~ Done — Rh positive.** The anti-D question is
+   closed: it exists to protect an Rh-negative mother, so there is nothing to
+   prevent here. Nothing due at 28 weeks, nothing after the birth.
 2. **Ferritin.** Iron demand climbs steeply from the second trimester — this is
    the stretch where stores get drained, and haemoglobin only shows it once the
    tank is already empty.

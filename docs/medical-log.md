@@ -55,6 +55,7 @@ looks at, not just what the lab called it. Status is written as a word — `good
 | Vitamin D (25-OH) | Your vitamin D stores | 29.6 ng/mL | 30.0 or above is sufficient | watch | 2026-09-18 |
 | Blood type & Rh | Your blood group, and whether you are Rh positive or negative | — | Needed by 28 weeks | pending | not ordered |
 | HIV screen | Standard test offered to everyone in pregnancy | Nonreactive, 0.31 S/CO | Below 1.0 is negative | good | 2026-09-18 |
+| **Blood type** | Needed for the anti-D decision and for delivery | **Rh positive** | no anti-D required | ok | given 2026-12-03 |
 | Pre-pregnancy weight | Your starting weight, used to work out healthy gain | **50 kg / 110 lb** | BMI 19.5 — normal, lower half. Target 136–146lb (61.5–66kg) at 40 weeks | ok | given 2026-11-21 |
 | Height | Used with weight to work out BMI | **160 cm / 5ft 3in** | normal | ok | given 2026-11-21 |
 | Sugar test (OGTT) | The proper test for pregnancy diabetes — a sweet drink, then bloods | — | Due 24–28 weeks | pending | 2027-01-27 – 2027-02-24 |
@@ -260,11 +261,11 @@ to-do that does not happen.
 
 ### Chase from the lab
 
-- [ ] **Blood type and Rh — never ordered.** The request form's box is blank,
-      so this was not missed by the lab; it was not asked for. Needed for the
-      28-week anti-D dose and for delivery. **No longer urgent at all** — the
-      only thing that ever made it time-sensitive was the bleed, and the
-      2 October scan found the bleed gone. Add it to the next request.
+- [x] **~~Blood type and Rh.~~ Done — Rh POSITIVE.** **This closes the anti-D
+      question for good.** Anti-D at 28 weeks exists to stop an Rh-negative
+      mother reacting to an Rh-positive baby; being positive herself, there is
+      nothing to prevent. **No anti-D in this pregnancy, and none after the
+      birth.** The 27 February date comes off the calendar.
 - [ ] **Varicella IgG — also never ordered.** Whether you are immune to
       chickenpox. Often skipped where someone clearly had it as a child, so ask
       whether that was the reasoning rather than assuming it was an oversight.
@@ -1838,7 +1839,7 @@ the page count in the top right corner.**
 
 | Test | Verdict |
 | --- | --- |
-| **Blood typing with Rh** | **Needs adding.** Genuinely required by 28 weeks for the anti-D decision and for delivery. |
+| **Blood typing with Rh** | **Done — Rh positive.** No anti-D needed at 28 weeks or after the birth. |
 | **Ferritin** | **Needs adding.** Not on the form at all. The CBC rules out anaemia but says nothing about iron stores. |
 | **Varicella IgG** | **Ask.** Chickenpox immunity. Often skipped where childhood infection is known — check that was the reasoning. |
 | 75g OGTT | Correct to omit. Belongs at 24–28 weeks. |
