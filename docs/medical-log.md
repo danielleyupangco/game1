@@ -301,6 +301,40 @@ of the list above.
 
 ---
 
+## 10 December 2026 — Due date moved to 21 May · 16w6d · **a one-day change, not a redating**
+
+**Plain:** The app now runs on 21 May instead of 22 May. One day, which changes nothing medical, and makes the week tick over on Fridays.
+
+**This was Dani's instruction, not a new measurement.** No scan said 21 May. The
+crown-rump length on 2 October still gives 22 May, and that remains the best
+dating evidence in the file.
+
+**Nothing clinical turns on it.** ACOG redates on a disagreement of five to seven
+days depending on gestation. One day is far inside the margin of every method
+used here, including the one that set the date in the first place. Every window
+in the schedule is two to four weeks wide; none of them notice a day.
+
+**What it does change, which is the point:**
+
+- **21 May 2027 is a Friday.** Gestational weeks begin on the same weekday as the
+  LMP, and the LMP is the due date minus exactly forty weeks — so it is a Friday
+  too. **The week now turns over on Friday mornings, Manila time**, instead of
+  Saturdays.
+- **Every derived date moves back one day.** The anomaly window is now
+  **18 December to 15 January**. The 36-week buying deadline is **23 April**.
+  24 weeks, the point at which no movement is worth reporting, is **29 January**.
+- **The due date now falls on the Gemini cusp** — Taurus until 15:00 that
+  afternoon, then Gemini. It was a clear Gemini before.
+
+**Why the entries below still say 22 May, and why that is correct.** They are a
+record of what was known and said at the time. The 27 November chart really did
+read *EDC May 22, 2027*; the 2 October crown-rump length really did give 22 May.
+Rewriting those to match a later preference would turn a log into a story. The
+dates in the older entries stand as written, and this entry is the reason the
+app disagrees with them by a day.
+
+---
+
 ## 27 November 2026 — Thyroid bloods · 14w6d · **TSH normal, and TPO negative**
 
 **Plain:** Your thyroid is now normal, and the antibody test was negative — so this is probably temporary and the tablet can most likely stop after the birth.

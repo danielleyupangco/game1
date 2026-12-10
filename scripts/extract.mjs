@@ -34,8 +34,19 @@ export const DOCS = {
  * than the LMP chart date. Everything in the app derives from this constant, so
  * changing it here moves the calendar, the countdown, the section-date options
  * and the star sign together.
+ *
+ * Moved to 21 May on 10 December at Dani's instruction. This is not a redating:
+ * one day is far inside the margin of any method, and nothing clinical turns on
+ * it — ACOG redates on a disagreement of five to seven days, not one. Two things
+ * follow from it, both of them the point:
+ *
+ *   - 21 May 2027 is a Friday, and the LMP therefore lands on a Friday too. Every
+ *     gestational week begins on the same weekday as the LMP, so the week now
+ *     turns over on Friday mornings in Manila rather than Saturdays.
+ *   - It puts the due date exactly on the Gemini ingress, 15:00 that day. Taurus
+ *     until the afternoon, then Gemini. signFor() already returns the cusp.
  */
-export const EDD = '2027-05-22';
+export const EDD = '2027-05-21';
 
 /**
  * Check-up entries, newest first. Each is a `## <date> — <title>` section in

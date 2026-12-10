@@ -968,8 +968,12 @@ $('#now-count').textContent = now.daysToGo >= 0 ? now.daysToGo + ' days' : '\\u2
    with a clock on it: it counts down to the window opening, then to it closing,
    then falls back to the last scan, because "how long since" is what is worth
    knowing when nothing is pending. */
-const ANOMALY_OPENS = '2026-12-19';
-const ANOMALY_CLOSES = '2027-01-16';
+// Derived from the due date rather than written down, so that moving the EDD
+// moves the window with it. These two went stale the moment the date shifted by
+// a day; a scan date is a calendar fact, but a window is arithmetic.
+const atWeek = (w) => new Date(civil(DATA.edd) - (40 - w) * 7 * MS).toISOString().slice(0, 10);
+const ANOMALY_OPENS = atWeek(18);
+const ANOMALY_CLOSES = atWeek(22);
 const LAST_SCAN = '2026-11-27';
 const LAST_SCAN_NOTE = '158 bpm, anatomy all normal';
 (() => {
