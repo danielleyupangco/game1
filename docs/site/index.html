@@ -605,6 +605,16 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .buywhen{margin:.15rem 0 .1rem;padding-left:2rem;font-size:.82rem;
   color:var(--blush-deep);letter-spacing:.01em}
 .buywhen b{font-weight:700}
+
+/* ---- the Days tables are two columns and get read daily ----------------- */
+/* The global min-width:420px puts them in a side-scroller, which is the wrong
+   gesture for a timetable you scan down. Two columns fit 390px fluidly. */
+@media (max-width:620px){
+  #view-days table{min-width:0;width:100%}
+  #view-days .tw{overflow-x:visible}
+  #view-days td:first-child,#view-days th:first-child{width:30%}
+  #view-days td{padding-block:.55rem;vertical-align:top}
+}
 </style>
 
 <header class="top">
@@ -624,7 +634,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 </header>
 
 <nav class="tabs"><div class="tabs-in" role="tablist">
-<button class="tab" role="tab" id="tab-home" data-view="home" aria-selected="true">Home</button><button class="tab" role="tab" id="tab-move" data-view="move" aria-selected="false">Move</button><button class="tab" role="tab" id="tab-buy" data-view="buy" aria-selected="false">Buy</button><button class="tab" role="tab" id="tab-raise" data-view="raise" aria-selected="false">Raise</button><button class="tab" role="tab" id="tab-nico" data-view="nico" aria-selected="false">Nico</button><button class="tab" role="tab" id="tab-birth" data-view="birth" aria-selected="false">Birth</button><button class="tab" role="tab" id="tab-results" data-view="results" aria-selected="false">Results</button>
+<button class="tab" role="tab" id="tab-home" data-view="home" aria-selected="true">Home</button><button class="tab" role="tab" id="tab-move" data-view="move" aria-selected="false">Move</button><button class="tab" role="tab" id="tab-buy" data-view="buy" aria-selected="false">Buy</button><button class="tab" role="tab" id="tab-raise" data-view="raise" aria-selected="false">Raise</button><button class="tab" role="tab" id="tab-days" data-view="days" aria-selected="false">Days</button><button class="tab" role="tab" id="tab-nico" data-view="nico" aria-selected="false">Nico</button><button class="tab" role="tab" id="tab-birth" data-view="birth" aria-selected="false">Birth</button><button class="tab" role="tab" id="tab-results" data-view="results" aria-selected="false">Results</button>
 </div></nav>
 
 <main>
@@ -757,6 +767,57 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 <hr><p><strong>He will learn most of this from watching you two, not from anything either of you says to him.</strong> How you lose an argument. Whether you apologise. Whether you are kind to people who cannot do anything for you. Whether you can laugh at yourselves.</p>
 <p><strong>MacArthur's last request was for a sense of humour</strong> — <em>so that he may always be serious, yet never take himself too seriously.</em> It is the only line in the prayer that cannot be taught deliberately at all. He will simply absorb the temperature of the house.</p>
 <p><em>Sources: <a href="https://www.brookings.edu/articles/getting-attached-parental-attachment-and-child-development/" target="_blank" rel="noopener">Minnesota longitudinal study, via Brookings</a>; <a href="https://www.cdc.gov/act-early/milestones/key-points.html" target="_blank" rel="noopener">CDC developmental milestone checklists, revised 2022</a>, which set milestones at the age 75% of children reach them and are explicitly not standards. Compiled 3 December 2026. Confidence: high on the milestones at CDC's checkpoint ages and on the attachment findings as described; the months between checkpoints are reasonable interpolation, and every parenting judgement here is a judgement, not a finding.</em></p></div></section>
+
+<section class="view" id="view-days" hidden><h2 class="view-title">Days</h2><p class="lede">What a day looks like, nought to six months — the French rhythm, with the places it needs correcting marked.</p>
+  <div class="sub" role="tablist">
+    <button class="subtab" role="tab" data-sub="d-ideas" aria-selected="true">The four ideas</button>
+    <button class="subtab" role="tab" data-sub="d-new" aria-selected="false">0–6 wk</button>
+    <button class="subtab" role="tab" data-sub="d-six" aria-selected="false">6 wk–3 mo</button>
+    <button class="subtab" role="tab" data-sub="d-three" aria-selected="false">3–6 mo</button>
+    <button class="subtab" role="tab" data-sub="d-depart" aria-selected="false">Caveats</button>
+  </div>
+  <div class="prose subview" id="d-ideas"><p><strong>Everything below comes out of these. If the schedule and one of these ever disagree, the idea wins.</strong></p>
+<div class="tw"><table><thead><tr><th>The idea</th><th>What it means in practice</th></tr></thead><tbody><tr><td><strong>Le cadre</strong> — the frame</td><td>A few fixed points, and real freedom between them. The four feed times are the frame. Everything else moves</td></tr><tr><td><strong>Le pause</strong></td><td>Wait five to ten minutes before answering a night noise. Not to withhold comfort — to avoid waking a baby who was resettling</td></tr><tr><td><strong>Attendre</strong> — learning to wait</td><td>A small, survivable wait is a skill being taught, not a need being denied</td></tr><tr><td><strong>He joins the family</strong></td><td>The household does not rearrange itself around him. Meals out, normal noise, daylight through day naps</td></tr></tbody></table></div>
+<h3>What to hand whoever else is doing the days</h3>
+<p><strong>Written to be given to a yaya, a grandmother, or Nico, without a conversation attached.</strong></p>
+<ol><li><strong>The four times are fixed; everything else flexes.</strong> 8, 12, 4, 8.</li><li><strong>No feeding between them</strong> once he is past four months, except the afternoon one. A baby who grazes is never hungry, and never learns to wait.</li><li><strong>Pause before answering at night.</strong> Five to ten minutes, listening. <strong>A cry that builds gets answered. A grizzle that fades does not.</strong></li><li><strong>He fits into the house.</strong> Do not tiptoe. Do not darken the house at noon.</li></ol>
+<blockquote><p><strong>The sentence that resolves most arguments about this.</strong> Comfort is never what is being rationed. What the pause withholds is the <em>interruption</em>.</p></blockquote>
+<hr></div>
+  <div class="prose subview" id="d-new" hidden><p><strong>There is no schedule yet, and that is the French position too.</strong> Roughly <strong>21 May to early July</strong>.</p>
+<div class="tw"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Feeds</td><td><strong>8 to 12 in 24 hours</strong>, on cue — every two to three hours</td></tr><tr><td>Longest daytime gap</td><td>Do not let it pass about three hours</td></tr><tr><td>Night</td><td>Feed whenever he wakes. <strong>No pause. No stretching.</strong></td></tr><tr><td>What says it is working</td><td>Six to eight wet nappies a day, and steady weight gain</td></tr></tbody></table></div>
+<p><strong>A day in this phase is a rhythm, not a timetable.</strong> This is what one tends to look like, not what to enforce:</p>
+<div class="tw"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td>7:00</td><td>Wake, feed, nappy</td></tr><tr><td>8:30</td><td>Down again</td></tr><tr><td>10:00</td><td>Feed, then awake — light, your face, talking</td></tr><tr><td>11:30</td><td>Nap</td></tr><tr><td>13:00</td><td>Feed</td></tr><tr><td>14:30</td><td>Nap</td></tr><tr><td>16:00</td><td>Feed, awake, bath on some days</td></tr><tr><td>18:00</td><td><strong>Cluster feeding.</strong> Expect it. It is normal and it is not a failure</td></tr><tr><td>20:00</td><td>Feed, down for the night</td></tr><tr><td>23:00 · 02:00 · 05:00</td><td>Night feeds — low light, no talking, no play</td></tr></tbody></table></div>
+<p><strong>The only part of the French method that applies this early is the atmosphere of the night feeds.</strong> Dim, dull, wordless. You are teaching that night is boring long before you teach anything else.</p>
+<p><strong>Do not use the pause yet.</strong> Not until he is reliably past birth weight and gaining — and that is the paediatrician's call, not a date on a calendar.</p>
+<hr></div>
+  <div class="prose subview" id="d-six" hidden><p><strong>The pause starts, and a shape begins to show.</strong> Roughly <strong>early July to late August</strong>.</p>
+<div class="tw"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td><strong>7:00</strong></td><td><strong>Wake and feed.</strong> Same time every day — this one anchors the rest</td></tr><tr><td>8:00</td><td>Awake: tummy time, talking, being carried while you get on with things</td></tr><tr><td>8:45</td><td>Nap</td></tr><tr><td>10:00</td><td>Feed</td></tr><tr><td>11:00</td><td>Awake — out of the house if you can. Noise is fine</td></tr><tr><td>11:45</td><td>Nap</td></tr><tr><td>13:00</td><td>Feed</td></tr><tr><td>14:00</td><td>Awake</td></tr><tr><td>14:45</td><td>Nap</td></tr><tr><td>16:00</td><td>Feed</td></tr><tr><td>17:00</td><td>Awake — the fussy stretch. Walk, carry, go outside</td></tr><tr><td>18:30</td><td>Bath, though not nightly. French babies are not bathed every day</td></tr><tr><td><strong>19:00</strong></td><td><strong>Feed, dim room, down</strong></td></tr><tr><td>22:30</td><td>Dream feed, if it buys a longer stretch</td></tr><tr><td>Overnight</td><td><strong>Pause before every response</strong></td></tr></tbody></table></div>
+<h3>How the pause actually works</h3>
+<p><strong>It is not cry-it-out.</strong> When he stirs, <strong>wait five to ten minutes before going in.</strong></p>
+<p><strong>The reasoning:</strong> babies surface noisily between sleep cycles, roughly every forty-five minutes, and make a great deal of noise while still asleep or on the way back down. Going in at the first sound wakes a baby who was going to resettle on his own.</p>
+<p><strong>What to do in those minutes:</strong> listen. Learn the difference between the grizzle that fades and the cry that builds. <strong>A cry that escalates is a cry you answer</strong> — every time, no exceptions.</p>
+<p><strong>On the timeline.</strong> The book puts <em>faire ses nuits</em>, doing his nights, at <strong>two to four months</strong>. The &quot;six weeks&quot; figure circulating on social media is not from the book. And the evidence behind all of it is observational: Druckerman watched French families, she did not run a trial.</p>
+<hr></div>
+  <div class="prose subview" id="d-three" hidden><p><strong>The real French structure arrives here.</strong> Roughly <strong>late August to late November</strong>.</p>
+<div class="tw"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td><strong>7:00–8:00</strong></td><td><strong>Feed 1</strong> — <em>le petit déjeuner</em></td></tr><tr><td>8:30</td><td>Awake, floor time, play</td></tr><tr><td>9:30</td><td>Nap, one to one and a half hours</td></tr><tr><td><strong>12:00</strong></td><td><strong>Feed 2</strong> — <em>le déjeuner</em>. From four or five months, solids go <strong>here</strong>, before the milk</td></tr><tr><td>13:00</td><td>Awake</td></tr><tr><td>13:30</td><td>Nap, one and a half to two hours — the long one</td></tr><tr><td><strong>16:00</strong></td><td><strong>Feed 3</strong> — <em>le goûter</em>. The afternoon one, and the only snack France recognises</td></tr><tr><td>17:00</td><td>Awake. Out in the pram, out in the world</td></tr><tr><td>18:30</td><td>Bath, quiet</td></tr><tr><td><strong>19:30–20:00</strong></td><td><strong>Feed 4</strong> — <em>le dîner</em>, then down</td></tr><tr><td>Overnight</td><td>Ideally nothing. Pause if he stirs</td></tr></tbody></table></div>
+<h3>Starting solids</h3>
+<p><strong>France says between four and six months</strong> — never before four completed months, never after six completed. Santé publique France is explicit at both ends.</p>
+<p><strong>This disagrees with the WHO</strong>, which says milk only until six months. It is a real disagreement between health authorities, not a detail. <strong>Dra. Villafria decides this one</strong>, not a book and not an app.</p>
+<div class="tw"><table><thead><tr><th>Week</th><th>What</th></tr></thead><tbody><tr><td>1</td><td>One vegetable purée, smooth, <strong>at lunch</strong>, one or two teaspoons</td></tr><tr><td>2</td><td>The same vegetable, building to a few spoons</td></tr><tr><td>3–4</td><td>A new vegetable every three days, <strong>one at a time</strong></td></tr><tr><td>5 onward</td><td>Combine the ones he knows. Fruit now</td></tr><tr><td>then</td><td>Potato or rice to thicken. A little unsweetened yoghurt</td></tr></tbody></table></div>
+<p><strong>Vegetables before fruit, deliberately.</strong> Several French paediatricians advise it so that he does not learn that food means sweet first. Santé publique France itself says there is no required order, so this is convention rather than rule — but it is a convention with a point.</p>
+<p><strong>The part that matters more than the order:</strong> variety from the start, strong flavours not avoided, the same food the adults are eating, puréed. <strong>No separate category of &quot;baby food.&quot;</strong> Taste education starts here.</p>
+<hr></div>
+  <div class="prose subview" id="d-depart" hidden><p><strong>Three places, and the first is not negotiable.</strong></p>
+<p><strong>Safe sleep comes first, always.</strong> <em>Bringing Up Bébé</em> barely touches it. <strong>On his back, on his own flat firm surface, nothing in the cot with him.</strong> No French principle overrides this, ever.</p>
+<p><strong>Never let the schedule beat the scale.</strong> If weight gain stalls, the schedule goes and he feeds on cue until it recovers. <strong>The clock serves him. He does not serve the clock.</strong></p>
+<p><strong>The book's charm is doing work its evidence cannot.</strong> Druckerman is a journalist writing a memoir, not a researcher. The structure is sensible and what she describes is real — but <em>French babies sleep through at three months</em> is an observation about a culture, not a finding about babies. <strong>If yours does not, nothing has gone wrong.</strong></p>
+<h3>And the tension with the charter, named rather than hidden</h3>
+<p><strong>The Raise tab says: go to him every time.</strong> That comes from the Minnesota longitudinal study, where infants with reliably responsive caregivers became the <strong>most</strong> self-reliant children later — and the babies who looked precociously independent were measured as <strong>more</strong> dependent at school age.</p>
+<p><strong>The pause looks like the opposite of that. Held correctly it is not</strong>, and the line is exact:</p>
+<blockquote><p>You are not leaving him to cry. You are declining to wake a baby who was going to resettle. <strong>A cry that escalates is answered, every time.</strong></p></blockquote>
+<p>Held loosely — <em>the book says wait</em> — the two genuinely do conflict, and it drifts into something the attachment evidence argues against.</p>
+<p><strong>The test: if it ever feels like you are enduring his crying rather than reading it, you have crossed the line. Go to him.</strong></p>
+<p><em>Sources: Pamela Druckerman, Bringing Up Bébé (2012), for le pause, le cadre and the four-feed day; <a href="https://www.sante.fr/commencer-la-diversification" target="_blank" rel="noopener">Santé publique France on diversification</a> for the four-to-six-month window and the absence of a required food order; AAP guidance on 8–12 feeds in 24 hours for the newborn phase; the Minnesota longitudinal study, <a href="https://www.brookings.edu/articles/getting-attached-parental-attachment-and-child-development/" target="_blank" rel="noopener">via Brookings</a>, for the responsiveness finding. Compiled 24 December 2026. Confidence: high on the French guidance and the newborn feeding floor; the book's own claims are observational and are labelled as such wherever they appear; every clock time here is a sensible starting shape, not a finding.</em></p></div></section>
 
 <section class="view" id="view-nico" hidden><h2 class="view-title">Nico</h2><p class="lede">What to do, when. Three screens, nothing else.</p>
   <div class="sub" role="tablist">

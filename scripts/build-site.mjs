@@ -114,6 +114,12 @@ const prose = {
   checkinIntro: checkinIntro(),
   vitals: renderSection('medical', 'Vitals'),
 
+  daysIdeas: renderSection('days', 'The four ideas'),
+  daysNewborn: renderSection('days', 'Birth to six weeks'),
+  daysSix: renderSection('days', 'Six weeks to three months'),
+  daysThree: renderSection('days', 'Three to six months'),
+  daysDepart: renderSection('days', 'Where this departs from the book'),
+
   raiseCharter: renderSection('raising', 'The charter'),
   raiseStance: renderSection('raising', 'The stance: warm now, hard later'),
   raiseYaya: renderSection('raising', 'When someone else does much of the daily care'),
@@ -153,6 +159,7 @@ const TABS = [
   ['move', 'Move'],
   ['buy', 'Buy'],
   ['raise', 'Raise'],
+  ['days', 'Days'],
   ['nico', 'Nico'],
   ['birth', 'Birth'],
   ['results', 'Results'],
@@ -768,6 +775,16 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;colo
 .buywhen{margin:.15rem 0 .1rem;padding-left:2rem;font-size:.82rem;
   color:var(--blush-deep);letter-spacing:.01em}
 .buywhen b{font-weight:700}
+
+/* ---- the Days tables are two columns and get read daily ----------------- */
+/* The global min-width:420px puts them in a side-scroller, which is the wrong
+   gesture for a timetable you scan down. Two columns fit 390px fluidly. */
+@media (max-width:620px){
+  #view-days table{min-width:0;width:100%}
+  #view-days .tw{overflow-x:visible}
+  #view-days td:first-child,#view-days th:first-child{width:30%}
+  #view-days td{padding-block:.55rem;vertical-align:top}
+}
 </style>
 
 <header class="top">
@@ -848,6 +865,21 @@ ${panel('raise', 'Raise', `
   <div class="prose subview" id="r-y3" hidden>${prose.raiseY3}</div>
   <div class="prose subview" id="r-check" hidden>${prose.raiseWorking}${prose.raiseEnd}</div>`,
   `<p class="lede">What MacArthur asked for, turned into what it means before he can walk or talk.</p>`)}
+
+${panel('days', 'Days', `
+  <div class="sub" role="tablist">
+    <button class="subtab" role="tab" data-sub="d-ideas" aria-selected="true">The four ideas</button>
+    <button class="subtab" role="tab" data-sub="d-new" aria-selected="false">0–6 wk</button>
+    <button class="subtab" role="tab" data-sub="d-six" aria-selected="false">6 wk–3 mo</button>
+    <button class="subtab" role="tab" data-sub="d-three" aria-selected="false">3–6 mo</button>
+    <button class="subtab" role="tab" data-sub="d-depart" aria-selected="false">Caveats</button>
+  </div>
+  <div class="prose subview" id="d-ideas">${prose.daysIdeas}</div>
+  <div class="prose subview" id="d-new" hidden>${prose.daysNewborn}</div>
+  <div class="prose subview" id="d-six" hidden>${prose.daysSix}</div>
+  <div class="prose subview" id="d-three" hidden>${prose.daysThree}</div>
+  <div class="prose subview" id="d-depart" hidden>${prose.daysDepart}</div>`,
+  `<p class="lede">What a day looks like, nought to six months — the French rhythm, with the places it needs correcting marked.</p>`)}
 
 ${panel('nico', 'Nico', `
   <div class="sub" role="tablist">
