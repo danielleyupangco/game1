@@ -47,6 +47,8 @@ const SCAN_FILMS = image('scan-2026-09-18-films.jpg');
 /* The scan pictures, newest first. Monitor photos are cropped to the scan
    itself, which drops the patient banner as well as the room around it. */
 const SCANS = [
+  ['scan-2026-12-23-face.jpg', '23 December', '18w5d', 'His face in 3D, a hand up beside it. The anomaly scan — all twelve checks normal again.'],
+  ['scan-2026-12-23-films.jpg', '23 December', '18w5d', 'The whole sheet from that morning: the biometry, the heartbeat trace at 161, and the 3D views along the bottom.'],
   ['scan-2026-11-27-profile.jpg', '27 November', '14w6d', 'Lying curled, head to the left. The anatomy scan — all twelve checks normal.'],
   ['scan-2026-11-27-monitor.jpg', '27 November', '14w6d', 'The same visit, from the screen in the room.'],
   ['scan-2026-11-27-films.jpg', '27 November', '14w6d', 'All six films from that morning, including the heartbeat trace at 158.'],
@@ -974,8 +976,8 @@ $('#now-count').textContent = now.daysToGo >= 0 ? now.daysToGo + ' days' : '\\u2
 const atWeek = (w) => new Date(civil(DATA.edd) - (40 - w) * 7 * MS).toISOString().slice(0, 10);
 const ANOMALY_OPENS = atWeek(18);
 const ANOMALY_CLOSES = atWeek(22);
-const LAST_SCAN = '2026-11-27';
-const LAST_SCAN_NOTE = '158 bpm, anatomy all normal';
+const LAST_SCAN = '2026-12-23';
+const LAST_SCAN_NOTE = '155 bpm, all twelve structures normal';
 (() => {
   const el = $('#scan-deadline');
   if (!el) return;

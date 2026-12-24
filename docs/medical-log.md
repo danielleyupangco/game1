@@ -180,12 +180,19 @@ to-do that does not happen.
       good: TPO positive means autoimmune and long-term, TPO negative means it
       is often stopped after delivery. If they were not drawn, request them with
       the November TSH — one draw, three tests.
+- [x] **~~The anomaly scan.~~ Done — 23 December, at 18w5d.** Five days after
+      the window opened and three weeks before the slot being considered.
+      **All twelve structures normal, placenta high-lying and clear of the
+      cervix, weight appropriate for dates.** One thing left over from it:
+      **ask whether the cardiac outflow tracts were examined**, since the form
+      itemises only the four-chamber view.
 - [ ] **Ask when the next appointment is, and write it down.** The four-month
       note in the 2 October transcript was indeed a slip — the follow-up
-      happened on **30 October, four weeks out, as it should have.** The next
-      date is the open bit: on the current dating the anomaly scan falls at
-      **18 to 22 weeks, which is 19 December to 16 January**, and the NT scan
-      has to be squeezed in before 20 November.
+      happened on **30 October, four weeks out, as it should have.** With the
+      anomaly scan behind her the next fixed thing is the **OGTT at 24 to 28
+      weeks, which is 29 January to 26 February** — book it at the front of
+      that window, not the back, because a failed one-hour screen needs a
+      three-hour confirmatory test and that needs its own appointment.
 - [ ] **Photograph the medicine boxes or the written prescription — this week.**
       Two items ("Lapas", "Quadrocol") could not be matched to any known
       medicine. Likely misheard names, and thirty seconds settles it. **One was
@@ -298,6 +305,147 @@ explains — but nothing in the real good news rests on it. **Two things came ou
 rather than being closed by it:** the eight-day dating disagreement, and the NT
 scan that was not measured and now has a three-week window. Both are at the top
 of the list above.
+
+---
+
+## 23 December 2026 — The anomaly scan · 18w5d · **all twelve normal, placenta clear of the cervix**
+
+**Plain:** The big scan is done and everything they checked was normal. The placenta sits high and away from the exit, which is the other thing this scan exists to rule out.
+
+**Makati Medical Center**, Section of Maternal & Fetal Medicine, 10:16 am.
+Scanned by **Dra. Geraldine P. Mendoza, FPOGS, FPSUOG** — an ultrasound
+subspecialist, not a general sonographer. Attending: Dra. Villafria.
+
+**This is the scan the whole second trimester was pointing at**, and it came
+three weeks earlier than the 15 January slot that was being considered.
+
+### The survey — twelve structures, twelve normals
+
+| | | | |
+| --- | --- | --- | --- |
+| Lateral ventricles ✓ | Cerebellum ✓ | Posterior fossa ✓ | Face ✓ |
+| 4-chamber heart ✓ | Stomach ✓ | Kidneys ✓ | Urinary bladder ✓ |
+| **3-vessel cord ✓** | Cord insertion ✓ | Spine ✓ | Extremities ✓ |
+
+Nothing marked abnormal. Nothing marked non-visualised. **Both "Other Findings"
+and "Suggestions" were left blank**, which on a subspecialist's report means
+there was nothing to add and nothing to come back for.
+
+**Two of those carry more weight than they look.** A **three-vessel cord** is
+worth naming because the alternative — a single umbilical artery, about 1% of
+pregnancies — travels with other anomalies often enough to change the workup.
+And a normal **cord insertion** rules out the velamentous and marginal
+insertions that cause trouble in the third trimester.
+
+### The dating now agrees to the day
+
+| | The chart | The app |
+| --- | --- | --- |
+| LMP | **14 August 2026** | 14 August 2026 |
+| EDC | **21 May 2027** | 21 May 2027 |
+| Age of gestation | **18w5d** | 18w5d |
+
+The 21 May change made on 10 December was not a preference after all — the
+clinic's own chart had moved to the same date. The two now match exactly.
+
+### The biometry, and why the spread is not a finding
+
+| | Measurement | Measures as | Percentile |
+| --- | --- | --- | --- |
+| Biparietal diameter | 4.4 cm | 19w3d | **82%** |
+| Head circumference | 16.1 cm | 18w6d | 52% |
+| Abdominal circumference | 13.0 cm | 18w4d | 40% |
+| **Femur length** | **2.5 cm** | **17w6d** | **14%** |
+
+**Average ultrasound age: 18w4d. Dating age: 18w5d. One day apart.** That is the
+number that matters, and it is the one the four measurements were taken to
+produce.
+
+**Three reasons the spread is ordinary:**
+
+**The composite is what is measured; the parts are noisy.** Four measurements,
+each taken once, each with its own error and its own reference curve. An eleven
+day spread between the largest and smallest is unremarkable at this gestation.
+
+**The head numbers disagree because of shape, not size.** Biparietal diameter
+measures the width across; head circumference measures the whole outline. A high
+BPD against a mid HC describes a rounder, wider head. **HC is the more reliable
+of the two precisely because it does not depend on shape**, and HC sat at the
+52nd percentile. The same pattern appeared on 27 November.
+
+**The femur is not short.** A short femur means **below the 5th percentile**, and
+there is a serious argument in the literature that even that over-diagnoses and
+the threshold should be −2SD. **14% is nearly three times above the line.** It is
+a small femur inside the normal range, which is what the lower half of a normal
+range is for.
+
+And the thing a genuinely short femur would point at — growth restriction — is
+absent on its own terms: abdominal circumference at the 40th percentile,
+estimated weight at the 21st, and the report's own conclusion, *estimated fetal
+weight is appropriate for gestational age.*
+
+### The weight, checked independently
+
+**Report: 238 g (0 lb 8 oz) ± 34 g, 21st percentile by Hadlock.**
+
+Recomputing Hadlock's four-parameter formula from the four raw measurements
+gives **228 g**; the three-parameter variant gives **231 g**. Both sit inside the
+report's own ± 34 g band. **The figure is sound.** This is worth stating plainly
+because an earlier Hadlock recomputation in this log was wrong and had to be
+retracted — that one was run on a fetus too small for the formula, with
+measurements it did not have. This one has all four parameters at a gestation
+the formula was built for.
+
+### The placenta — two changes, both good
+
+**"High-lying" is new, and it answers a question that had been open.** It means
+the placenta sits well clear of the cervix. **Placenta praevia is ruled out**,
+which is one of the main reasons this scan exists.
+
+**Grade 1 is on schedule, not early.** Grannum grade 0 runs to roughly 18 weeks
+and grade 1 from about 18 to 29. At 18w5d this is the expected transition.
+**Premature calcification means grade 3 before 36 weeks** — not remotely this.
+Worth knowing too that placental grading has been dropped from obstetric
+practice in several countries because it correlates so weakly with outcome.
+
+**It is still anterior**, which remains the reason movement is not being felt
+yet and will be felt later than the books say.
+
+### Fluid, heart rate, position
+
+**Deepest vertical pocket 4.8 cm** against a normal range of 2 to 8 —
+comfortably mid-normal, and reported as normohydramnios. **Fetal heart rate 155**
+on the report, with the Doppler strip on the film sheet reading 161. Both normal
+for 18 weeks. **Cephalic presentation**, which means nothing at all this early —
+he will turn many more times.
+
+### The subchorionic hemorrhage, again unmentioned
+
+**Second consecutive scan with no mention of it.** It was 0.082 mL in September,
+absent in October, back at 0.136 mL on 30 October, unmentioned on 27 November
+and unmentioned again now. One silence is inference; two is close to a finding.
+**Still inferred from absence rather than stated**, and still worth one question.
+
+### The one real gap — ask about the heart
+
+**The survey lists "4-chamber view of the heart" and nothing else cardiac.**
+
+ISUOG's guideline says the cardiac screening examination should include fetal
+situs, the four-chamber view, **the outflow tracts and the great-vessel views**,
+and states directly that this raises detection of major malformations above what
+the four-chamber view alone achieves. One review puts the four-chamber view alone
+at roughly **30% sensitivity, rising to 69–83% once the outflow tracts are
+added.**
+
+*Honest caveat: a single-centre study found extended views added nothing — but
+it compared against a baseline that already included the outflow tracts.*
+
+> **To ask Dra. Villafria: were the outflow tracts and the three-vessel-trachea
+> view examined?** They may well have been and simply not itemised on the form,
+> or a dedicated cardiac view may be planned. This is a question, not an alarm —
+> but it is the only incomplete corner of an otherwise clean report.
+
+*Sources: Makati Medical Center second/third-trimester ultrasound report, 23 December 2026, 10:16. Hadlock recomputation performed here from the report's own four measurements. Grannum grading timings from [Radiopaedia](https://radiopaedia.org/articles/placental-grading). Short-femur thresholds from [the PLoS ONE tertiary-centre cohort](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0128820). Cardiac view guidance from the [ISUOG practice guidelines](https://isuog.org). Verified 2026-12-24. Confidence: high on the findings, the arithmetic and the dating agreement; the head-shape explanation is geometry rather than diagnosis; the hemorrhage being resolved is still inferred from its absence rather than stated; the cardiac-view point is a gap in the report's wording, which is not the same as a gap in the examination.*
 
 ---
 
