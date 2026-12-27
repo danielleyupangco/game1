@@ -49,6 +49,7 @@ const SCAN_FILMS = image('scan-2026-09-18-films.jpg');
 const SCANS = [
   ['scan-2026-12-23-face.jpg', '23 December', '18w5d', 'His face in 3D, a hand up beside it. The anomaly scan — all twelve checks normal again.'],
   ['scan-2026-12-23-films.jpg', '23 December', '18w5d', 'The whole sheet from that morning: the biometry, the heartbeat trace at 161, and the 3D views along the bottom.'],
+  ['scan-2026-12-23-report.jpg', '23 December', '18w5d', 'The report itself. Name, patient number and date of birth blacked out — the page is on a public link.'],
   ['scan-2026-11-27-profile.jpg', '27 November', '14w6d', 'Lying curled, head to the left. The anatomy scan — all twelve checks normal.'],
   ['scan-2026-11-27-monitor.jpg', '27 November', '14w6d', 'The same visit, from the screen in the room.'],
   ['scan-2026-11-27-films.jpg', '27 November', '14w6d', 'All six films from that morning, including the heartbeat trace at 158.'],
